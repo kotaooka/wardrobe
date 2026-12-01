@@ -514,7 +514,7 @@ function renderSize(){
       extra:`cm表記。インチはcmに換算`,
       warn: trend });
     const ins = vote(bottoms.filter(i=>i.length), i=>i.length);
-    if(ins.top) boxes += `<div class="sbox"><h3>股下（丈）</h3><div class="rec">${esc(ins.top.label)}<small>cm</small></div>${barsHTML(ins.rows,(a,b)=>Number(a.label)-Number(b.label))}<div class="note">感動パンツなど丈を選んだ商品から</div></div>`;
+    if(ins.top) boxes += `<div class="sbox"><h3>股下（丈）</h3><div class="rec">${esc(ins.top.label)}<small>cm</small></div>${barsHTML(ins.rows,(a,b)=>Number(a.label)-Number(b.label))}<div class="note">丈（股下）を選んで買ったパンツから</div></div>`;
   }
   boxes += sizeBox('下着', g('under'), lbl);
   boxes += sizeBox('靴下', g('socks'), i=>i.size, {order:(a,b)=>a.label.localeCompare(b.label,'ja',{numeric:true})});

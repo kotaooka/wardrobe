@@ -3,6 +3,16 @@
 ユニクロ / GU の購入履歴 PDF から、持っている服の一覧と適正サイズを割り出すアプリ。
 後から写真付きで服を追加したり、手放した服を外したりできます。
 
+**すぐ試す:** https://kotaooka.github.io/wardrobe/ （空のワードローブ。入力したデータはその端末のブラウザにだけ保存されます）
+
+![ワードローブ一覧](docs/wardrobe.jpg)
+
+| 適正サイズ | 服の詳細（評価・手放した・編集） |
+|---|---|
+| ![適正サイズ](docs/size.jpg) | ![服の詳細](docs/detail.jpg) |
+
+<sub>スクリーンショットは架空のデータです（[docs/screenshot-demo.js](docs/screenshot-demo.js)）。</sub>
+
 ## できること
 
 - **ワードローブ**: 商品写真つきの一覧。カテゴリ・ブランド・色で絞り込み。同じ物は「×3」のようにまとめて表示
@@ -43,7 +53,8 @@ PDF なしで `template.html` を開くと、空のワードローブとして�
 | ファイル | 内容 |
 |---|---|
 | `wardrobe.py` | PDF を読んで `wardrobe.html` と `data/purchases.json` を作る |
-| `template.html` | アプリ本体（購入データ埋め込み前） |
+| `template.html` | アプリ本体（購入データ埋め込み前）。GitHub Pages ではこれを公開 |
+| `docs/` | README のスクリーンショットと、それを撮るための架空データ |
 
 `wardrobe.html` と `data/` には自分の購入履歴が入るため、`.gitignore` で公開対象から外しています。
 
