@@ -62,3 +62,9 @@ PDF なしで `template.html` を開くと、空のワードローブとして�
 
 - ユニクロ・GU の公式ツールではありません。購入履歴ページの表示が変わると読み取れなくなることがあります
 - PDF に入っている商品画像を縮小して埋め込みます。生成した `wardrobe.html` は個人で使う範囲にとどめてください
+
+## ライセンス
+
+[MIT](LICENSE)
+
+`wardrobe.py` が使う [PyMuPDF](https://github.com/pymupdf/PyMuPDF) は AGPL-3.0（または商用ライセンス）です。このリポジトリには含めておらず、`pip install` で各自入れる形です。
