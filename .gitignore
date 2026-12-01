@@ -1,0 +1,11 @@
+# 個人の購入履歴が入る生成物
+wardrobe.html
+data/
+*.pdf
+*.json
+!package.json
+
+# ローカル環境
+.venv/
+.claude/
+__pycache__/
