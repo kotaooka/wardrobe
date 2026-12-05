@@ -1,4 +1,3 @@
-// README 用スクショの架空データ。template.html を開いた状態でこのファイルを読み込むと表示が差し替わる（保存はしない）
 (() => {
   const HEX = { WHITE:'#f4f4f1', 'OFF WHITE':'#ebe4d6', BLACK:'#222', NAVY:'#26324f', GRAY:'#9b9b98', 'DARK GRAY':'#56585a',
     BEIGE:'#cfb58f', BROWN:'#7d5539', 'DARK BROWN':'#4a3224', BLUE:'#5d86c2', OLIVE:'#6b6a3a', CREAM:'#efe4c9' };

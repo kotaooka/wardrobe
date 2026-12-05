@@ -172,7 +172,6 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <script>
 const SEED = /*__DATA__*/[];
 
-/* ---------- 分類・色・サイズの辞書 ---------- */
 const CATS = ['アウター','ニット','スウェット','シャツ','Tシャツ・カットソー','インナー','ボトムス','セットアップ・ルームウェア','下着','靴下','靴','バッグ','小物','寝具・雑貨','その他'];
 const RULES = [
   ['寝具・雑貨', /シーツ|マクラ|ピロー|タオル|ブランケット/],
@@ -209,7 +208,6 @@ const COLOR_ORDER = COLORS.map(c=>c[1]);
 const LETTERS = ['XXS','XS','S','M','L','XL','XXL','3XL','4XL'];
 const letterRank = s => LETTERS.indexOf((s||'').toUpperCase());
 
-/* ---------- IndexedDB ---------- */
 let db;
 function openDB(){
   return new Promise((res,rej)=>{
@@ -258,7 +256,6 @@ async function remove(it){
   if(it.source==='purchase'){ const r=(await getMeta('removedSeedIds'))||[]; r.push(it.id); await setMeta('removedSeedIds',r); }
 }
 
-/* ---------- 共通 ---------- */
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate = d=>d?d.replace(/-/g,'.'):'';
@@ -267,7 +264,6 @@ function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); 
 const phHTML = it=> it.image ? `<img src="${it.image}" alt="" loading="lazy">` : `<span>写真なし</span>`;
 const groupKey = it=>[it.brand,it.name,it.colorName,it.size,it.length].join('|');
 
-/* ---------- ワードローブ ---------- */
 const state = { cat:'すべて', q:'', brand:'', status:'own', sort:'new' };
 function buildFilters(){
   const brands=[...new Set(ITEMS.map(i=>i.brand).filter(Boolean))];
@@ -306,7 +302,6 @@ function renderGrid(){
   if(!cats.includes(state.cat)) state.cat='すべて';
   $('#catChips').innerHTML = cats.map(c=>`<button class="chip ${c===state.cat?'on':''}" data-cat="${esc(c)}">${esc(c)}<small>${c==='すべて'?list.length:counts[c]}</small></button>`).join('');
   const shown = list.filter(i=>state.cat==='すべて'||i.category===state.cat);
-  // 同じ物（名前・色・サイズ・状態）はまとめて ×N 表示
   const groups = new Map();
   for(const it of shown){ const k=groupKey(it)+'|'+it.status; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(it); }
   let arr = [...groups.values()].map(g=>{ g.sort((a,b)=>(b.date||'').localeCompare(a.date||'')); return g; });
@@ -332,7 +327,6 @@ function renderGrid(){
   }).join('');
 }
 
-/* ---------- 詳細ダイアログ ---------- */
 const FIT = [['','未評価'],['ok','ぴったり'],['small','小さい'],['big','大きい']];
 function openDetail(ids){
   const units = ids.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);
@@ -383,7 +377,6 @@ function openDetail(ids){
   if(!$('#dlg').open) $('#dlg').showModal();
 }
 
-/* ---------- 追加・編集フォーム ---------- */
 let pendingPhoto;
 function openForm(base, units){
   const editing = !!base;
@@ -450,7 +443,6 @@ function shrink(file, max){
   });
 }
 
-/* ---------- 適正サイズ ---------- */
 const HALF_LIFE_Y = 2;
 function weight(it){
   if(it.fit==='small'||it.fit==='big') return 0;
@@ -499,7 +491,6 @@ function renderSize(){
   const vReg=vote(topsReg,lbl), vBig=vote(topsBig,lbl);
   boxes += sizeBox('トップス（ふつうのシルエット）', topsReg, lbl, {
     extra: vBig.top ? `<br>オーバーサイズ・ルームウェアは <b>${esc(vBig.top.label)}</b> を多く選んでいます（${vBig.rows.map(r=>r.label+':'+r.n+'点').join(' / ')}）。` : '' });
-  // カテゴリ別の内訳
   const sub = ['アウター','シャツ','ニット','スウェット','Tシャツ・カットソー'].map(c=>{const v=vote(tops.filter(i=>i.category===c),lbl); return v.top?`${c} <b>${v.top.label}</b>`:''}).filter(Boolean);
   if(sub.length) boxes += `<div class="sbox"><h3>トップスの種類別</h3><div style="display:grid;gap:4px;margin-top:6px">${sub.map(s=>`<div>${s}</div>`).join('')}</div>
     <div class="note">${outerNote(tops)}</div></div>`;
@@ -559,7 +550,6 @@ function groupFamilies(items){
   const fams=[...m.values()];
   for(const f of fams){
     f.list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-    // 14日以内に別サイズを購入 → 交換の可能性
     for(let a=0;a<f.list.length;a++) for(let b=a+1;b<f.list.length;b++){
       const A=f.list[a],B=f.list[b]; if(!A.date||!B.date||A.size===B.size) continue;
       const days=(new Date(B.date)-new Date(A.date))/864e5;
@@ -580,14 +570,12 @@ function renderFamilies(all){
   }).join('');
 }
 
-/* ---------- 購入履歴 ---------- */
 function renderHistory(){
   const list=[...ITEMS].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('#histTable').innerHTML = `<tr><th>日付</th><th>ブランド</th><th>商品</th><th>カラー</th><th>サイズ</th><th>購入場所</th><th>状態</th></tr>`+
     list.map(i=>`<tr><td style="white-space:nowrap">${fmtDate(i.date)}</td><td>${esc(i.brand)}</td><td>${esc(i.name)}</td><td>${esc(i.colorName)}</td><td style="white-space:nowrap">${esc(sizeText(i))}</td><td>${esc(i.store||(i.source==='manual'?'手動追加':''))}</td><td>${i.status==='gone'?'手放した':'所有'}</td></tr>`).join('');
 }
 
-/* ---------- バックアップ ---------- */
 function openMenu(){
   $('#dlgBody').innerHTML = `<h3>データの保存と読み込み</h3>
     <p class="note">データはこのブラウザの中だけに保存されています。ブラウザのデータを消すと消えるので、ときどき書き出しておくと安心です。別のPCやブラウザへ移すときも、書き出したファイルを読み込みます。</p>
@@ -613,7 +601,6 @@ $('#importInput').addEventListener('change', async e=>{
   }catch{ toast('バックアップファイルを読めませんでした'); }
 });
 
-/* ---------- イベント ---------- */
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
   for(const s of ['wardrobe','size','history']) $('#tab-'+s).hidden = s!==t.dataset.tab;
