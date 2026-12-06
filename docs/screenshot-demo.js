@@ -1,10 +1,9 @@
-// README 用スクショの架空データ。template.html を開いた状態でこのファイルを読み込むと表示が差し替わる（保存はしない）
 (() => {
   const HEX = { WHITE:'#f4f4f1', 'OFF WHITE':'#ebe4d6', BLACK:'#222', NAVY:'#26324f', GRAY:'#9b9b98', 'DARK GRAY':'#56585a',
     BEIGE:'#cfb58f', BROWN:'#7d5539', 'DARK BROWN':'#4a3224', BLUE:'#5d86c2', OLIVE:'#6b6a3a', CREAM:'#efe4c9' };
   function pic(kind, color){
     const c=document.createElement('canvas'); c.width=300; c.height=400; const g=c.getContext('2d');
-    g.fillStyle='#ece9e3'; g.fillRect(0,0,300,400);
+    g.fillStyle='#ffffff'; g.fillRect(0,0,300,400);
     g.fillStyle=HEX[color]||'#888'; g.strokeStyle='rgba(0,0,0,.18)'; g.lineWidth=3; g.beginPath();
     if(kind==='top'){ g.moveTo(100,90);g.lineTo(40,130);g.lineTo(62,190);g.lineTo(92,176);g.lineTo(92,330);g.lineTo(208,330);g.lineTo(208,176);g.lineTo(238,190);g.lineTo(260,130);g.lineTo(200,90);g.quadraticCurveTo(150,125,100,90); }
     else if(kind==='long'){ g.moveTo(100,80);g.lineTo(50,110);g.lineTo(28,320);g.lineTo(60,326);g.lineTo(92,170);g.lineTo(92,330);g.lineTo(208,330);g.lineTo(208,170);g.lineTo(240,326);g.lineTo(272,320);g.lineTo(250,110);g.lineTo(200,80);g.quadraticCurveTo(150,112,100,80); }
@@ -39,5 +38,6 @@
     status:'own', fit:'', note:'' }; });
   ITEMS.find(i=>i.name==='スウェットパンツ').status='gone';
   buildFilters(); render();
+  if (typeof closeDetail === 'function' && document.querySelector('#detail').open) closeDetail();
   return ITEMS.length;
 })();

@@ -2,177 +2,589 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>マイワードローブ</title>
+<meta name="description" content="ユニクロ・GU の購入履歴から、持っている服の一覧と適正サイズを出すアプリ">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <style>
 :root{
-  --bg:#f6f4f0; --panel:#ffffff; --ink:#22201c; --sub:#6f6a62; --line:#e4e0d8;
-  --accent:#2f5d50; --accent-ink:#fff; --soft:#eef3f1; --warn:#a4542a; --warn-soft:#f8ece4;
-  --chip:#efece6; --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.05);
+  --stage:#F4F4F4; --bg:#FFFFFF; --ink:#000000; --red:#E00000;
+  --sub:#6B6B6B; --line:#E6E6E6; --line-strong:#DADADA; --tint:#F4F4F4; --red-tint:#FDECEC;
+  --glass:rgba(255,255,255,.8); --scrim:rgba(0,0,0,.28); --spot:#FFFFFF; --pstage:#F4F4F4; --pspot:#FFFFFF;
+  --shadow:0 24px 64px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06);
+  --jp:"Noto Sans JP", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --ease:cubic-bezier(0.2,0,0,1); --ease-in:cubic-bezier(0.3,0,1,1); --ease-out:cubic-bezier(0.05,0.7,0.1,1);
+  --hh:64px; color-scheme:light dark;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#171715; --panel:#22211f; --ink:#ece9e3; --sub:#a39e95; --line:#36342f;
-    --accent:#7fb8a6; --accent-ink:#10201b; --soft:#1f2b27; --warn:#e29a72; --warn-soft:#33241c;
-    --chip:#2c2b28; --shadow:none; }
+  :root{ --stage:#1D1D1F; --bg:#111112; --ink:#F5F5F5; --red:#FF5C52;
+    --sub:#A3A3A8; --line:#2A2A2D; --line-strong:#3A3A3E; --tint:#1D1D1F; --red-tint:#3A1D1B;
+    --glass:rgba(17,17,18,.84); --scrim:rgba(0,0,0,.5); --spot:#2C2C30; --pstage:#D6D6D9; --pspot:#ECECEE; --shadow:0 24px 64px rgba(0,0,0,.6); }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--jp);overflow-x:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:12px;padding:12px 0 8px;flex-wrap:wrap}
-h1{font-size:19px;margin:0;letter-spacing:.02em}
-.top .sp{flex:1}
-.tabs{display:flex;gap:4px}
-.tab{border:0;background:none;padding:8px 12px;border-bottom:2px solid transparent;color:var(--sub);cursor:pointer;font-weight:600}
-.tab.on{color:var(--ink);border-color:var(--accent)}
-.btn{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--sub)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
-.btn.danger{color:var(--warn)}
-.btn.sm{padding:4px 9px;font-size:13px}
-main{padding:16px 0 60px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-.stat b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
-.stat span{color:var(--sub);font-size:12.5px}
-.colorbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:8px;border:1px solid var(--line)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
-.filters input[type=search]{flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.filters select{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.chip{border:1px solid transparent;background:var(--chip);padding:4px 11px;border-radius:999px;cursor:pointer;font-size:13.5px}
-.chip.on{background:var(--accent);color:var(--accent-ink)}
-.chip small{opacity:.7;margin-left:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative}
-.card:hover{border-color:var(--sub)}
-.card.gone{opacity:.45}
-.ph{aspect-ratio:3/4;background:var(--chip);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}
-.card .meta{padding:8px 10px 10px;font-size:13px}
-.card .nm{font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
-.card .sub{color:var(--sub);display:flex;gap:6px;align-items:center;margin-top:3px;flex-wrap:wrap}
-.sw{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.2);flex:none}
-.qty{position:absolute;top:8px;right:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:12px;padding:1px 8px;border-radius:999px}
-.badge{position:absolute;top:8px;left:8px;background:var(--panel);font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line)}
-.sizepill{background:var(--soft);color:var(--accent);font-weight:700;padding:0 6px;border-radius:5px}
-.empty{padding:40px;text-align:center;color:var(--sub)}
-/* size tab */
-.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
-.sbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.sbox h3{margin:0 0 2px;font-size:14px;color:var(--sub);font-weight:600}
-.rec{font-size:32px;font-weight:800;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
-.rec small{font-size:14px;color:var(--sub);font-weight:500;margin-left:6px}
-.bars{margin-top:8px;display:grid;gap:4px}
-.bar{display:grid;grid-template-columns:64px 1fr 38px;align-items:center;gap:8px;font-size:13px}
-.bar i{display:block;height:9px;border-radius:5px;background:var(--accent);min-width:2px}
+button{cursor:pointer}
+button:disabled{cursor:default}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+[hidden]{display:none !important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+.top{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
+.top .in{max-width:1440px;margin:0 auto;height:var(--hh);display:flex;align-items:center;gap:32px;padding:0 32px}
+.logo{font-weight:700;font-size:18px;letter-spacing:.06em;margin:0;white-space:nowrap}
+.tabs{display:flex;gap:4px;height:100%}
+.tabs button{border:0;background:none;padding:0 16px;height:100%;font-size:15px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 90ms}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--bg);border-radius:999px;font-size:14px;white-space:nowrap;text-decoration:none;transition:background-color 90ms,border-color 90ms,opacity 90ms}
+.btn:hover{background:var(--stage)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.btn.primary:hover{opacity:.85}
+.btn:disabled{opacity:.35}
+.btn.ghost{border-color:transparent;background:none}
+.btn.ghost:hover{background:var(--stage)}
+.btn.danger{color:var(--red);border-color:transparent;background:none;padding:0 12px}
+.btn.danger:hover{background:var(--red-tint)}
+.btn.sm{min-height:36px;padding:0 16px;font-size:13px}
+.iconbtn{width:44px;padding:0}
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:264px;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px 0;z-index:40;transform-origin:top right;overflow:hidden}
+.menu button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 16px;font-size:14px}
+.menu button:hover{background:var(--stage)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:8px 0}
+.menu.open{animation:pop 140ms var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+
+.page{max-width:1440px;margin:0 auto;padding:0 32px 96px}
+.stats{display:grid;grid-template-columns:repeat(3,auto) minmax(180px,1fr);border-bottom:1px solid var(--line);min-height:81px}
+.stat{padding:16px 24px 16px 0;margin-right:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.stat b{font-size:24px;line-height:1.2;font-weight:700}
+.stat b small{font-size:14px;font-weight:400;color:var(--sub);margin:0 4px}
+.stat span{font-size:12px;color:var(--sub)}
+.colorbar{display:flex;height:8px;margin-top:8px;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.colorbar i{display:block;height:100%}
+
+.search{position:relative;display:block}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--sub);pointer-events:none}
+.search input{width:100%;min-height:44px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg);padding:0 16px 0 40px;font-size:14px;-webkit-appearance:none;appearance:none}
+.search input:focus{border-color:var(--ink)}
+.msearch{display:none}
+
+.shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding-top:24px}
+.side{position:sticky;top:calc(var(--hh) + 24px);align-self:start;max-height:calc(100vh - var(--hh) - 48px);overflow:auto;padding:0 4px 0 0;scrollbar-width:thin}
+.side h2{font-size:15px;font-weight:700;margin:0 0 12px}
+.side .search{margin-bottom:16px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:none;min-height:44px;font-size:13px;color:var(--sub);border-right:1px solid var(--line-strong);padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+.facet{border-top:1px solid var(--line)}
+.facet summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:16px 0;font-size:14px;font-weight:700;cursor:pointer}
+.facet summary::-webkit-details-marker{display:none}
+.facet summary .on{font-weight:400;color:var(--sub);font-size:12px;margin-left:8px;margin-right:auto}
+.facet summary svg{transition:transform 160ms var(--ease);width:16px;height:16px}
+.facet[open] summary svg{transform:rotate(180deg)}
+.opts{display:flex;flex-direction:column;padding:0 0 16px}
+.opt{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;font-size:14px;text-align:left;min-height:44px}
+.opt .box{width:16px;height:16px;border:1px solid var(--line-strong);border-radius:4px;flex:none;display:grid;place-items:center;transition:background-color 120ms,border-color 120ms}
+.opt[aria-pressed="true"] .box{background:var(--ink);border-color:var(--ink)}
+.opt[aria-pressed="true"] .box::after{content:"";width:8px;height:4px;border:solid var(--bg);border-width:0 0 1.6px 1.6px;transform:translateY(-1px) rotate(-45deg)}
+.opt[aria-pressed="true"]{font-weight:700}
+.opt .lab{flex:1;min-width:0}
+.opt .n{color:var(--sub);font-size:13px;font-weight:400}
+.opt:disabled{opacity:.4}
+.opt:not(:disabled):hover .lab{text-decoration:underline;text-underline-offset:3px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);display:inline-block}
+.dot.none{background:conic-gradient(#e0823d,#e6c84a,#3e7a52,#3f6fae,#7b5aa6,#e8a6b5,#e0823d)}
+@media (prefers-color-scheme: dark){ .dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)} }
+.opts.colors .opt .dot{width:20px;height:20px}
+.opts.colors .opt[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+
+.rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px;margin-bottom:24px}
+.count{font-size:15px;white-space:nowrap;margin:0}
+.count b{font-size:24px;font-weight:700;margin-right:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);color:var(--ink);background:var(--stage);border-radius:999px;padding:0 8px 0 12px;min-height:32px;font-size:13px}
+.chip svg{width:14px;height:14px}
+.chip:hover{border-color:var(--ink)}
+.chip .dot{width:12px;height:12px}
+.clear{border:0;background:none;font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;padding:8px 4px}
+.clear:hover{color:var(--ink)}
+.sortsel{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.sortsel select{-webkit-appearance:none;appearance:none;border:1px solid var(--line-strong);background:var(--bg);border-radius:999px;min-height:44px;padding:0 32px 0 16px;font-size:14px;color:var(--ink)}
+.sortsel svg{position:absolute;right:12px;width:14px;height:14px;pointer-events:none;color:var(--ink)}
+.views{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.views button{width:44px;height:44px;border:0;background:none;color:var(--sub);display:grid;place-items:center;border-right:1px solid var(--line-strong);transition:color 120ms,background-color 120ms}
+.views button:last-child{border-right:0}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.views svg{width:18px;height:18px}
+
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:32px 24px;--cols:3;min-height:50vh;align-content:start}
+.grid[data-view="small"]{--cols:6;gap:24px 12px}
+.grid[data-view="list"]{grid-template-columns:1fr;gap:0}
+.card{position:relative;min-width:0}
+.card a{display:block;text-decoration:none;color:inherit;border-radius:4px}
+.ph{position:relative;aspect-ratio:3/4;background:radial-gradient(120% 80% at 50% 30%, var(--pspot) 0%, var(--pstage) 62%);overflow:hidden}
+.ph img{position:absolute;inset:6% 8%;width:84%;height:88%;object-fit:contain;mix-blend-mode:multiply;transition:transform 420ms var(--ease)}
+@media (hover:hover){ .card a:hover .ph img{transform:scale(1.045)} }
+.noimg{position:absolute;inset:0;display:grid;place-items:center;color:#6B6B6B;font-size:12px}
+.qty{position:absolute;left:0;top:0;background:#FFFFFF;color:#000000;font-size:12px;font-weight:700;padding:2px 8px;border-radius:0 0 12px 0}
+.gonetag{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:0 12px 0 0}
+@media (prefers-color-scheme: dark){ .gonetag{color:#1b1213} }
+.card.gone .ph img{opacity:.45}
+.meta{padding:12px 0 0;font-size:14px;line-height:1.45}
+.nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card a:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--sub);min-width:0}
+.row .cl{display:flex;align-items:center;gap:8px;min-width:0}
+.row .dot{width:12px;height:12px}
+.row .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.size{margin-left:auto;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink);padding:0 8px;font-size:13px;line-height:20px;white-space:nowrap}
+.size .ln{color:var(--sub)}
+.when{font-size:12px;color:var(--sub);margin-top:4px}
+.grid[data-view="small"] .meta{font-size:12.5px;padding-top:8px}
+.grid[data-view="small"] .cn,.grid[data-view="small"] .when{display:none}
+.grid[data-view="small"] .row{margin-top:4px}
+.grid[data-view="small"] .size{font-size:12px;line-height:18px;padding:0 4px}
+.grid[data-view="list"] .card{border-bottom:1px solid var(--line)}
+.grid[data-view="list"] .card a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0}
+.grid[data-view="list"] .meta{padding:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 88px 176px;align-items:center;gap:16px}
+.grid[data-view="list"] .nm{-webkit-line-clamp:1}
+.grid[data-view="list"] .row{display:contents}
+.grid[data-view="list"] .size{margin-left:0;justify-self:start}
+.grid[data-view="list"] .when{margin:0;text-align:right;font-size:13px;white-space:nowrap}
+.grid[data-view="list"] .qty{font-size:10px;padding:0 4px;border-radius:0 0 8px 0}
+.grid[data-view="list"] .gonetag{font-size:9px;padding:0 4px;border-radius:0 8px 0 0}
+.empty{grid-column:1/-1;padding:64px 16px;text-align:center;color:var(--sub);border:1px dashed var(--line-strong);border-radius:16px}
+.empty p{margin:0 0 16px}
+.empty .et{color:var(--ink);font-size:18px;font-weight:700;margin-bottom:8px}
+.eacts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.phead{padding:32px 0 24px}
+.ptitle{font-size:24px;font-weight:700;margin:0 0 8px;letter-spacing:.02em}
+.ptitle small{font-size:14px;font-weight:400;color:var(--sub);margin-left:8px}
+.lead{font-size:14px;color:var(--sub);margin:0;max-width:72ch}
+.sec{font-size:18px;font-weight:700;margin:48px 0 8px}
+.sec + .lead{margin-bottom:16px}
+.sec + div{margin-top:16px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:16px}
+.sbox{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--bg)}
+.sbox h3{margin:0 0 8px;font-size:13px;color:var(--sub);font-weight:700}
+.rec{font-size:40px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.rec small{font-size:13px;color:var(--sub);font-weight:400;margin-left:8px}
+.bars{margin-top:16px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:64px 1fr 40px;align-items:center;gap:8px;font-size:13px}
+.bar i{display:block;height:8px;border-radius:999px;background:var(--ink);min-width:2px}
 .bar span:last-child{color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
-.note{font-size:13px;color:var(--sub);margin-top:8px}
-.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:13px;margin-top:8px}
-h2{font-size:16px;margin:26px 0 10px}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
-th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--sub);font-weight:600;background:var(--chip)}
+.sublist{display:grid;gap:4px;margin-top:8px;font-size:14px}
+.sublist b{display:inline-block;margin-left:4px}
+.note{font-size:13px;color:var(--sub);margin-top:16px;line-height:1.6}
+.note b{color:var(--ink)}
+.warnbox{background:var(--red-tint);color:var(--red);border-radius:12px;padding:8px 12px;font-size:13px;margin-top:12px}
+.chart{padding:16px}
+.chart svg text{fill:var(--sub);font-size:11px;font-family:var(--jp)}
 .tscroll{overflow-x:auto}
-.fam .arrow{color:var(--sub);margin:0 3px}
-svg text{fill:var(--sub);font-size:11px}
-/* dialog */
-dialog{border:0;border-radius:14px;padding:0;background:var(--panel);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-.dlg{padding:18px}
-.dlg h3{margin:0 0 12px;font-size:17px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.form label{display:flex;flex-direction:column;font-size:12.5px;color:var(--sub);gap:3px}
-.form label.full{grid-column:1/-1}
-.form input,.form select,.form textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
-.photo{grid-column:1/-1;display:flex;gap:12px;align-items:center}
-.photo .ph{width:120px;flex:none;border-radius:10px;cursor:pointer;border:1px dashed var(--sub)}
-.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.acts .sp{flex:1}
-.units{display:grid;gap:6px;margin:10px 0}
-.unit{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;flex-wrap:wrap}
-.unit.gone{opacity:.55}
-.detail{display:flex;gap:14px}
-.detail .ph{width:150px;flex:none;border-radius:10px}
-.kv{font-size:13.5px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-content:start}
-.kv dt{color:var(--sub)}
-.kv dd{margin:0}
-.fitsel{display:inline-flex;gap:3px}
-.fitsel button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:1px 7px;font-size:12px;cursor:pointer}
-.fitsel button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
-.toast.on{opacity:1}
-@media (max-width:560px){
-  .grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{color:var(--sub);font-weight:700;font-size:12px;border-bottom-color:var(--ink);white-space:nowrap}
+.tbl tbody tr:hover{background:var(--stage)}
+.tbl .d,.tbl .s{white-space:nowrap}
+.tbl .d{font-variant-numeric:tabular-nums}
+.tbl .gone{color:var(--red);font-weight:700}
+.tbl .fb{display:block;font-size:12px;color:var(--sub)}
+.arrow{color:var(--sub);margin:0 4px}
+.sizepill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:0 12px;font-weight:700;white-space:nowrap}
+.fam .warnbox{margin-top:8px}
+
+.mbar,.tabbar,.fab{display:none}
+
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;max-height:none}
+dialog::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:dIn 320ms var(--ease-out)}
+dialog[open]::backdrop{animation:fadeIn 320ms var(--ease-out)}
+dialog.closing{animation:dOut 200ms var(--ease-in) forwards}
+dialog.closing::backdrop{animation:fadeOut 200ms var(--ease-in) forwards}
+dialog:focus-visible{outline:none}
+@keyframes dIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes dOut{to{opacity:0;transform:translateY(12px)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+
+.detail{width:min(1080px,calc(100vw - 64px));height:min(720px,calc(100vh - 64px));box-shadow:var(--shadow);overflow:hidden;border-radius:16px}
+.dwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"photo nav" "photo body" "photo acts";height:100%}
+.dphoto{grid-area:photo}.dnav{grid-area:nav}.dscroll{grid-area:body}.dacts{grid-area:acts}
+.dmain,.dinfo{display:contents}
+.dphoto{position:relative;background:radial-gradient(120% 80% at 50% 30%, var(--pspot) 0%, var(--pstage) 62%);min-height:0;overflow:hidden;touch-action:pan-y}
+.dphoto img{position:absolute;inset:8% 10%;width:80%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform 240ms var(--ease)}
+.dphoto .qty{font-size:14px;padding:4px 12px}
+.dnav{display:flex;align-items:center;gap:4px;padding:12px 16px 12px 32px;border-bottom:1px solid var(--line)}
+.dnav .pos{font-size:14px;color:var(--sub);margin-right:auto}
+.dnav .pos b{color:var(--ink);font-weight:700}
+.dscroll{overflow:auto;padding:32px 32px 24px}
+.dbrand{font-size:13px;color:var(--sub);margin:0}
+.dname{font-size:26px;line-height:1.35;font-weight:700;margin:4px 0 8px;letter-spacing:.01em}
+.dcat{font-size:13px;color:var(--sub);margin:0 0 24px}
+.spec{display:grid;grid-template-columns:72px 1fr;gap:12px;margin:0 0 32px;font-size:14px;align-items:center}
+.spec dt{color:var(--sub)}
+.spec dd{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spec .dot{width:20px;height:20px}
+.spec .fine{color:var(--sub);font-size:13px}
+.sizebox{min-width:48px;height:40px;padding:0 16px;display:inline-grid;place-items:center;border:1.5px solid var(--ink);border-radius:999px;font-size:18px;font-weight:700}
+.units h3{font-size:14px;margin:0 0 4px;font-weight:700}
+.units h3 span{font-weight:400;color:var(--sub);margin-left:4px}
+.unit{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:12px}
+.unit:last-child{border-bottom:1px solid var(--line)}
+.uhead{display:flex;align-items:center;gap:12px;font-size:14px;flex-wrap:wrap}
+.uhead .st{color:var(--sub);font-size:13px}
+.uhead .gone{color:var(--red);font-weight:700;font-size:12px;border:1px solid var(--red);border-radius:999px;padding:0 8px;line-height:20px}
+.ucontrols{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fit{display:inline-grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line-strong);border-radius:999px;overflow:hidden}
+.fit button{border:0;background:none;min-height:44px;padding:0 16px;font-size:13px;color:var(--sub);border-right:1px solid var(--line-strong);transition:color 120ms,background-color 120ms}
+.fit button:last-child{border-right:0}
+.fit button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+.gonebtn{border:1px solid var(--ink);background:none;min-height:44px;padding:0 16px;font-size:13px;border-radius:999px;display:inline-flex;align-items:center;gap:8px}
+.gonebtn:hover{background:var(--stage)}
+.gonebtn[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+.dacts{display:flex;gap:8px;align-items:center;padding:16px 32px;border-top:1px solid var(--line)}
+.dbody.swapL{animation:swapL 180ms var(--ease)}
+.dbody.swapR{animation:swapR 180ms var(--ease)}
+@keyframes swapL{from{opacity:0;transform:translateX(-16px)}}
+@keyframes swapR{from{opacity:0;transform:translateX(16px)}}
+
+.sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-height:86vh;display:flex;flex-direction:column;border-radius:20px 20px 0 0}
+.sheet:not([open]){display:none}
+.sheet[open]{animation:sheetIn 340ms var(--ease-out)}
+.sheet.closing{animation:sheetOut 220ms var(--ease-in) forwards}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+@keyframes sheetOut{to{transform:translateY(100%)}}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 24px;border-bottom:1px solid var(--line)}
+.shead h2{font-size:16px;margin:0}
+.sbody{overflow:auto;padding:16px 24px;flex:1}
+.sfoot{display:grid;grid-template-columns:1fr 2fr;gap:12px;padding:12px 24px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sortlist{display:flex;flex-direction:column}
+.sortlist button{border:0;background:none;text-align:left;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.sortlist button[aria-pressed="true"]{font-weight:700}
+
+.small-dlg{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-shadow:var(--shadow);border-radius:16px;overflow:auto}
+.small-dlg .in{padding:32px}
+.small-dlg h2{font-size:20px;margin:0 0 8px}
+.small-dlg .lead{margin:0 0 24px}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px;flex-wrap:wrap}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub);font-weight:700}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea,.imptext{min-height:44px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:400;width:100%;min-width:0}
+.form input:focus,.form select:focus,.form textarea:focus,.imptext:focus{border-color:var(--ink)}
+.form textarea{resize:vertical}
+.photo{grid-column:1/-1;display:flex;gap:16px;align-items:center}
+.photo .ph{width:120px;flex:none;border-radius:12px;cursor:pointer;border:1px dashed var(--line-strong);padding:0}
+.photo .side2{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.photo .fine{font-size:12px;color:var(--sub)}
+.steps{margin:0 0 24px;padding:0;list-style:none;counter-reset:st;display:grid;gap:16px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:14px;line-height:1.6}
+.steps li::before{content:counter(st);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}
+.bmrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.bm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--stage);border:1.5px dashed var(--ink);font-weight:700;font-size:14px;text-decoration:none;cursor:grab}
+.bm svg{width:18px;height:18px}
+.fine{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.6}
+.flabel{display:block;font-size:12px;color:var(--sub);font-weight:700;margin:0 0 4px}
+.imptext{font-family:ui-monospace,Consolas,monospace;font-size:12px;resize:vertical;min-height:88px}
+.improw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.impinfo{font-size:14px}
+.impinfo b{font-size:18px;margin:0 4px}
+.err{color:var(--red);background:var(--red-tint);border-radius:12px;padding:8px 12px;font-size:13px;margin:12px 0 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--stage);padding:0 4px;border-radius:4px}
+
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:12px 20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 160ms var(--ease-in),transform 160ms var(--ease-in);z-index:100;border-radius:999px;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0);transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+
+::view-transition-group(hero){animation-duration:420ms;animation-timing-function:var(--ease)}
+
+@media (max-width:1100px){
+  .grid{--cols:2}
+  .grid[data-view="small"]{--cols:4}
+  .stats{grid-template-columns:repeat(3,auto) minmax(120px,1fr)}
+  .stat{padding-right:16px;margin-right:16px}
+  .grid[data-view="list"] .meta{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 72px}
+  .grid[data-view="list"] .when{display:none}
+  .shop{gap:32px}
+}
+@media (max-width:767px){
+  :root{--hh:56px}
+  .top .in{padding:0 8px 0 16px;gap:8px}
+  .logo{font-size:17px}
+  .top .tabs,.top .addbtn{display:none}
+  .page{padding:0 16px calc(112px + env(safe-area-inset-bottom))}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;padding:12px 0;min-height:121px}
+  .stat{padding:0;margin:0;border:0}
+  .stat span{white-space:nowrap}
+  .stat:last-child{grid-column:1/-1;padding-top:12px}
+  .stat b{font-size:20px}
+  .stat span{font-size:11px}
+  .msearch{display:block;margin-top:12px}
+  .shop{display:block;padding-top:0}
+  .side{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:var(--hh);z-index:15;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);padding:12px 16px;margin:0 -16px;border-bottom:1px solid var(--line)}
+  .mbar .btn{min-height:44px;font-size:14px;padding:0 12px}
+  .mbar .badge{font-weight:700;background:var(--ink);color:var(--bg);font-size:12px;min-width:20px;height:20px;border-radius:999px;display:inline-grid;place-items:center;padding:0 4px}
+  .mbar .sval{color:var(--sub);font-size:13px}
+  .rhead{margin:12px 0 16px;gap:8px 12px}
+  .rhead .sortsel{display:none}
+  .views{margin-left:auto}
+  .chips{order:3;width:100%}
+  .chips:empty{display:none}
+  .grid{--cols:1;gap:32px}
+  .grid[data-view="small"]{--cols:3;gap:16px 8px}
+  .grid[data-view="small"] .meta{font-size:12px}
+  .grid[data-view="small"] .nm{-webkit-line-clamp:1}
+  .grid[data-view="small"] .size{font-size:11px;padding:0 4px;line-height:16px}
+  .grid[data-view="list"] .card a{grid-template-columns:56px minmax(0,1fr);gap:12px;padding:8px 0}
+  .grid[data-view="list"] .meta{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+  .grid[data-view="list"] .nm{grid-column:1/2}
+  .grid[data-view="list"] .size{grid-row:1/3;grid-column:2}
+  .grid[data-view="list"] .when{display:block;text-align:left;font-size:12px;grid-column:1}
+  .grid[data-view="list"] .cl{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{border:0;background:none;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--sub)}
+  .tabbar button[aria-current="page"]{color:var(--ink);font-weight:700}
+  .tabbar svg{width:22px;height:22px}
+  .fab{display:inline-flex;position:fixed;right:16px;bottom:calc(56px + 16px + env(safe-area-inset-bottom));z-index:29;min-height:48px;padding:0 20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .toast{bottom:calc(136px + env(safe-area-inset-bottom))}
+  .phead{padding:24px 0 16px}
+  .ptitle{font-size:20px}
+  .sec{margin-top:32px}
+  .sbox{padding:16px}
+  .rec{font-size:32px}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl tbody tr:hover{background:none}
+  .tbl td{border:0;padding:0}
+  .hist tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .hist .d{order:0;font-size:13px;color:var(--sub)}
+  .hist .stt{order:1;margin-left:auto;font-size:12px}
+  .hist .stt:not(.gone){display:none}
+  .hist .n{order:2;flex-basis:100%;font-weight:700}
+  .hist .b,.hist .c,.hist .s,.hist .p{order:3;font-size:13px;color:var(--sub)}
+  .famt tr{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .famt .fn{grid-column:1}
+  .famt .fc{display:none}
+  .famt .fx{grid-column:2;grid-row:1;align-self:start}
+  .famt .fs{grid-column:1/-1;font-size:13px}
+  .detail{width:100vw;height:100dvh;max-height:100dvh;margin:0;inset:0;border-radius:0}
+  .detail[open]{animation:sheetIn 360ms var(--ease-out)}
+  .detail.closing{animation:sheetOut 240ms var(--ease-in) forwards}
+  .dwrap{display:flex;flex-direction:column;height:100%}
+  .dinfo{display:contents}
+  .dnav{order:-2;padding:4px 4px 4px 8px}
+  .dnav .pos{order:1;margin:0 auto}
+  .dnav .closebtn{order:0}
+  .dnav .prev{order:2}.dnav .next{order:3}
+  .dmain{display:block;order:-1;flex:1;overflow:auto}
+  .dmain:focus{outline:none}
+  .dphoto{aspect-ratio:4/3;max-height:44vh;width:100%}
+  .dscroll{overflow:visible;padding:24px 16px 8px}
+  .dname{font-size:22px}
+  .dacts{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .dacts .btn{flex:1;padding:0 12px}
+  .dacts .btn.danger{flex:none}
+  .small-dlg .in{padding:24px 16px}
   .form{grid-template-columns:1fr}
-  .detail{flex-direction:column}
-  .detail .ph{width:100%;max-width:240px}
-  .tab{padding:8px 8px}
+}
+@media (prefers-reduced-transparency: reduce){
+  .top,.tabbar,.mbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){ .top,.tabbar,.mbar{background:var(--bg)} }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after,::backdrop{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}
+  .ph img,.dphoto img{transition:none}
 }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="top">
-    <h1>マイワードローブ</h1>
-    <nav class="tabs">
-      <button class="tab on" data-tab="wardrobe">ワードローブ</button>
-      <button class="tab" data-tab="size">適正サイズ</button>
-      <button class="tab" data-tab="history">購入履歴</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-big" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="14"/><rect x="11" y="3" width="6" height="14"/></symbol>
+  <symbol id="i-small" viewBox="0 0 20 20"><rect x="3" y="3" width="3.5" height="5.5"/><rect x="8.25" y="3" width="3.5" height="5.5"/><rect x="13.5" y="3" width="3.5" height="5.5"/><rect x="3" y="11.5" width="3.5" height="5.5"/><rect x="8.25" y="11.5" width="3.5" height="5.5"/><rect x="13.5" y="11.5" width="3.5" height="5.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 20 20"><rect x="3" y="3.5" width="3.5" height="4"/><rect x="3" y="12.5" width="3.5" height="4"/><path d="M9.5 5.5h7.5M9.5 14.5h7.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="15.5" cy="10" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3 5.5h14M5.5 10h9M8 14.5h4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 20 20"><path d="M6.5 4v12M3.5 13l3 3 3-3M13.5 16V4M10.5 7l3-3 3 3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5L17 17"/></symbol>
+  <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 8.5a2 2 0 1 1 2-2c0 1-1 1.4-2 2v1.2L21 16a1.2 1.2 0 0 1-.7 2.2H3.7A1.2 1.2 0 0 1 3 16l9-6.3"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M12 7v7M9 11l3 3 3-3"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <h1 class="logo">マイワードローブ</h1>
+    <nav class="tabs" aria-label="画面">
+      <button type="button" data-tab="wardrobe" aria-current="page">ワードローブ</button>
+      <button type="button" data-tab="size">適正サイズ</button>
+      <button type="button" data-tab="history">購入履歴</button>
     </nav>
     <span class="sp"></span>
-    <button class="btn primary" id="addBtn">＋ 服を追加</button>
-    <button class="btn" id="menuBtn" title="バックアップ">⋯</button>
-  </div>
-</div></header>
-
-<main class="wrap">
-  <section id="tab-wardrobe">
-    <div class="stats" id="stats"></div>
-    <div class="filters">
-      <input type="search" id="q" placeholder="名前・色・サイズで検索">
-      <select id="fBrand"></select>
-      <select id="fStatus">
-        <option value="own">持っている服</option>
-        <option value="gone">手放した服</option>
-        <option value="all">すべて</option>
-      </select>
-      <select id="fSort">
-        <option value="new">新しい順</option>
-        <option value="old">古い順</option>
-        <option value="cat">カテゴリ順</option>
-        <option value="color">色順</option>
-      </select>
+    <button type="button" class="btn primary addbtn" data-add>＋ 服を追加</button>
+    <div class="menuwrap">
+      <button type="button" class="btn ghost iconbtn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" title="メニュー"><svg class="i"><use href="#i-more"/></svg><span class="vh">メニュー</span></button>
+      <div class="menu" id="menu" hidden>
+        <button type="button" data-menu="import"><svg class="i"><use href="#i-import"/></svg>購入履歴を取り込む</button>
+        <hr>
+        <button type="button" data-menu="export"><svg class="i"><use href="#i-down"/></svg>バックアップを書き出す</button>
+        <button type="button" data-menu="restore"><svg class="i"><use href="#i-up"/></svg>バックアップを読み込む</button>
+      </div>
     </div>
-    <div class="chips" id="catChips"></div>
-    <div class="grid" id="grid"></div>
+  </div>
+</header>
+
+<main class="page">
+  <section id="tab-wardrobe">
+    <div class="stats" id="stats" aria-label="集計"></div>
+    <label class="search msearch"><span class="vh">検索</span><svg class="i"><use href="#i-search"/></svg><input type="search" id="qm" class="qin" placeholder="名前・色・サイズで検索" autocomplete="off"></label>
+    <div class="mbar">
+      <button type="button" class="btn" id="mFilter"><svg class="i"><use href="#i-filter"/></svg>絞り込み<span class="badge" id="mBadge" hidden></span></button>
+      <button type="button" class="btn" id="mSort"><svg class="i"><use href="#i-sort"/></svg>並び順<span class="sval" id="mSortVal"></span></button>
+    </div>
+    <div class="shop">
+      <aside class="side" aria-label="絞り込み">
+        <h2>絞り込み</h2>
+        <label class="search"><span class="vh">検索</span><svg class="i"><use href="#i-search"/></svg><input type="search" id="q" class="qin" placeholder="名前・色・サイズで検索" autocomplete="off"></label>
+        <div id="sideFacets"></div>
+      </aside>
+      <div class="results">
+        <div class="rhead">
+          <p class="count" aria-live="polite"><b id="count" class="num">0</b>点</p>
+          <div class="chips" id="chips"></div>
+          <span class="sp"></span>
+          <label class="sortsel">並び順
+            <select id="sortSel"></select><svg class="i"><use href="#i-chev"/></svg>
+          </label>
+          <div class="views" role="group" aria-label="写真の大きさ">
+            <button type="button" data-view="large" title="大きい写真" aria-label="大きい写真"><svg class="i"><use href="#i-big"/></svg></button>
+            <button type="button" data-view="small" title="小さい写真" aria-label="小さい写真"><svg class="i"><use href="#i-small"/></svg></button>
+            <button type="button" data-view="list" title="リスト" aria-label="リスト"><svg class="i"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+        <div class="grid" id="grid" data-view="large"></div>
+      </div>
+    </div>
   </section>
 
   <section id="tab-size" hidden>
-    <p class="note" style="margin-top:0">購入したサイズを、最近買ったものほど重く数えて割り出しています（2年で重みが半分）。服の詳細画面で「ぴったり／小さい／大きい」を付けると、合わなかった服は計算から外れ、ぴったりの服は重く数えます。</p>
+    <div class="phead">
+      <h2 class="ptitle">適正サイズ</h2>
+      <p class="lead">購入したサイズを、最近買ったものほど重く数えて割り出しています（2年で重みが半分）。服の詳細画面で「ぴったり／小さい／大きい」を付けると、合わなかった服は計算から外れ、ぴったりの服は重く数えます。</p>
+    </div>
     <div class="sizes" id="sizeBoxes"></div>
-    <h2>ウエストの推移</h2>
+    <h2 class="sec">ウエストの推移</h2>
     <div id="waistChart"></div>
-    <h2>商品ごとの購入サイズ</h2>
-    <p class="note" style="margin-top:-4px">同じ商品を買い直すときの目安。短期間に別サイズを買ったものには印を付けています（交換・返品の可能性）。</p>
-    <div class="tscroll"><table id="famTable"></table></div>
+    <h2 class="sec">商品ごとの購入サイズ</h2>
+    <p class="lead">同じ商品を買い直すときの目安。短期間に別サイズを買ったものには印を付けています（交換・返品の可能性）。</p>
+    <div class="tscroll"><table class="tbl famt" id="famTable"></table></div>
   </section>
 
   <section id="tab-history" hidden>
-    <div class="tscroll"><table id="histTable"></table></div>
+    <div class="phead">
+      <h2 class="ptitle">購入履歴<small id="histCount" class="num"></small></h2>
+      <p class="lead">取り込んだ購入と、手で追加した服を新しい順に並べています。</p>
+    </div>
+    <div class="tscroll"><table class="tbl hist" id="histTable"></table></div>
   </section>
 </main>
 
-<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<button type="button" class="btn primary fab" data-add>＋ 服を追加</button>
+<nav class="tabbar" aria-label="画面">
+  <button type="button" data-tab="wardrobe" aria-current="page"><svg class="i"><use href="#i-hanger"/></svg>ワードローブ</button>
+  <button type="button" data-tab="size"><svg class="i"><use href="#i-ruler"/></svg>適正サイズ</button>
+  <button type="button" data-tab="history"><svg class="i"><use href="#i-receipt"/></svg>購入履歴</button>
+</nav>
+
+<dialog class="detail" id="detail" aria-label="服の詳細">
+  <div class="dwrap">
+    <div class="dmain" tabindex="-1">
+      <div class="dphoto" id="dPhoto"></div>
+      <div class="dscroll dbody" id="dBody"></div>
+    </div>
+    <div class="dinfo">
+      <div class="dnav">
+        <span class="pos num" id="dPos"></span>
+        <button type="button" class="btn ghost iconbtn prev" id="dPrev" title="前の服（←）" aria-label="前の服"><svg class="i"><use href="#i-left"/></svg></button>
+        <button type="button" class="btn ghost iconbtn next" id="dNext" title="次の服（→）" aria-label="次の服"><svg class="i"><use href="#i-right"/></svg></button>
+        <button type="button" class="btn ghost iconbtn closebtn" data-close title="閉じる" aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="dacts">
+        <button type="button" class="btn danger" data-act="delete">削除</button>
+        <span class="sp"></span>
+        <button type="button" class="btn" data-act="dup">もう1着追加</button>
+        <button type="button" class="btn" data-act="edit">編集</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="filterSheet" aria-label="絞り込み">
+  <div class="shead"><h2>絞り込み</h2><button type="button" class="btn ghost iconbtn" data-close aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sbody" id="sheetFacets"></div>
+  <div class="sfoot"><button type="button" class="btn" data-clear>すべて解除</button><button type="button" class="btn primary" data-close id="sheetApply">表示する</button></div>
+</dialog>
+
+<dialog class="sheet" id="sortSheet" aria-label="並び順">
+  <div class="shead"><h2>並び順</h2><button type="button" class="btn ghost iconbtn" data-close aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sbody"><div class="sortlist" id="sortList"></div></div>
+</dialog>
+
+<dialog class="small-dlg" id="formDlg" aria-labelledby="formTitle"><div class="in" id="formBody"></div></dialog>
+
+<dialog class="small-dlg" id="importDlg" aria-labelledby="impTitle">
+  <div class="in">
+    <h2 id="impTitle">購入履歴を取り込む</h2>
+    <p class="lead">ユニクロ・GU の購入履歴を読み取り、まだ入っていない服だけを足します。読み取った内容はこのブラウザの中だけを通り、どこにも送りません。</p>
+    <ol class="steps">
+      <li><div>下のボタンを<b>ブックマークバーへドラッグ</b>して登録します（はじめの 1 回だけ）。
+        <div class="bmrow"><a class="bm" id="bmLink" href="#" draggable="true"><svg class="i"><use href="#i-bookmark"/></svg>ワードローブに取り込む</a><button type="button" class="btn sm" id="bmCopy">コードをコピー</button></div>
+        <p class="fine">スマホでは、好きなページをブックマークに登録し、その URL を「コードをコピー」でコピーした文字に書き換えます。</p></div></li>
+      <li><div>ユニクロ／GU の<b>購入履歴のページ</b>をログインした状態で開き、登録したブックマークを押します。</div></li>
+      <li><div>件数が出たら「コピーしてアプリを開く」を押します。このアプリが開いたら「クリップボードから貼り付け」を押し、「追加する」で取り込みます。</div></li>
+    </ol>
+    <label class="flabel" for="impText">取り込む内容</label>
+    <textarea id="impText" class="imptext" rows="3" placeholder="ここに貼り付け" spellcheck="false"></textarea>
+    <div class="improw">
+      <button type="button" class="btn sm" id="impPaste">クリップボードから貼り付け</button>
+      <span class="impinfo" id="impInfo" aria-live="polite"></span>
+    </div>
+    <p class="err" id="impErr" role="alert" hidden></p>
+    <p class="fine">ブックマークが動かないときは、購入履歴のページを PDF に保存し、<code>wardrobe.py</code> でアプリに埋め込む方法も使えます（README を参照）。</p>
+    <div class="acts"><button type="button" class="btn" data-close>閉じる</button><button type="button" class="btn primary" id="impGo" disabled>追加する</button></div>
+  </div>
+</dialog>
+
 <input type="file" id="photoInput" accept="image/*" hidden>
-<input type="file" id="importInput" accept="application/json,.json" hidden>
-<div class="toast" id="toast"></div>
+<input type="file" id="restoreInput" accept="application/json,.json" hidden>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 const SEED = /*__DATA__*/[];
 
-/* ---------- 分類・色・サイズの辞書 ---------- */
 const CATS = ['アウター','ニット','スウェット','シャツ','Tシャツ・カットソー','インナー','ボトムス','セットアップ・ルームウェア','下着','靴下','靴','バッグ','小物','寝具・雑貨','その他'];
 const RULES = [
   ['寝具・雑貨', /シーツ|マクラ|ピロー|タオル|ブランケット/],
@@ -196,20 +608,22 @@ const SIZE_GROUP = {
   'セットアップ・ルームウェア':'tops','ボトムス':'bottoms','下着':'under','靴下':'socks','靴':'shoes'
 };
 const COLORS = [
-  [/OFF WHITE|オフホワイト/,'#ece6da'],[/WHITE|ホワイト|白/,'#f7f7f5'],[/NATURAL|ナチュラル|CREAM|クリーム|IVORY/,'#efe4c9'],
-  [/LIGHT GRAY|ライトグレー/,'#c9c9c6'],[/DARK GRAY|ダークグレー|CHARCOAL|チャコール/,'#57585a'],[/GRAY|GREY|グレー/,'#9b9b98'],
-  [/BLACK|ブラック|黒/,'#1d1d1d'],[/NAVY|ネイビー|紺/,'#232f4b'],[/LIGHT BLUE|ライトブルー|SAX/,'#9cbbdc'],[/BLUE|ブルー|青/,'#3f6fae'],
-  [/DARK BROWN|ダークブラウン/,'#4a3224'],[/BROWN|ブラウン|茶/,'#7d5539'],[/BEIGE|ベージュ|KHAKI|カーキ/,'#cdb48f'],
-  [/OLIVE|オリーブ/,'#6b6a3a'],[/GREEN|グリーン|緑/,'#3e7a52'],[/WINE|ワイン|BORDEAUX/,'#6a2334'],[/RED|レッド|赤/,'#c0392b'],
-  [/PINK|ピンク/,'#e8a6b5'],[/ORANGE|オレンジ/,'#e0823d'],[/YELLOW|イエロー|黄/,'#e6c84a'],[/PURPLE|パープル|紫/,'#7b5aa6'],
-  [/SILVER|シルバー/,'#c0c0c0'],[/GOLD|ゴールド/,'#c9a54b'],
+  [/OFF WHITE|オフホワイト/,'#ece6da','オフホワイト'],[/WHITE|ホワイト|白/,'#f7f7f5','ホワイト'],[/NATURAL|ナチュラル|CREAM|クリーム|IVORY/,'#efe4c9','ナチュラル'],
+  [/LIGHT GRAY|ライトグレー/,'#c9c9c6','ライトグレー'],[/DARK GRAY|ダークグレー|CHARCOAL|チャコール/,'#57585a','ダークグレー'],[/GRAY|GREY|グレー/,'#9b9b98','グレー'],
+  [/BLACK|ブラック|黒/,'#1d1d1d','ブラック'],[/NAVY|ネイビー|紺/,'#232f4b','ネイビー'],[/LIGHT BLUE|ライトブルー|SAX/,'#9cbbdc','ライトブルー'],[/BLUE|ブルー|青/,'#3f6fae','ブルー'],
+  [/DARK BROWN|ダークブラウン/,'#4a3224','ダークブラウン'],[/BROWN|ブラウン|茶/,'#7d5539','ブラウン'],[/BEIGE|ベージュ|KHAKI|カーキ/,'#cdb48f','ベージュ'],
+  [/OLIVE|オリーブ/,'#6b6a3a','オリーブ'],[/GREEN|グリーン|緑/,'#3e7a52','グリーン'],[/WINE|ワイン|BORDEAUX/,'#6a2334','ワイン'],[/RED|レッド|赤/,'#c0392b','レッド'],
+  [/PINK|ピンク/,'#e8a6b5','ピンク'],[/ORANGE|オレンジ/,'#e0823d','オレンジ'],[/YELLOW|イエロー|黄/,'#e6c84a','イエロー'],[/PURPLE|パープル|紫/,'#7b5aa6','パープル'],
+  [/SILVER|シルバー/,'#c0c0c0','シルバー'],[/GOLD|ゴールド/,'#c9a54b','ゴールド'],
 ];
 function colorHex(c){ c=(c||'').toUpperCase(); for(const [re,h] of COLORS) if(re.test(c)) return h; return null; }
 const COLOR_ORDER = COLORS.map(c=>c[1]);
+const OTHER_COLOR = 'その他の色';
+function colorFamily(c){ if(!c) return ''; const u=c.toUpperCase(); for(const [re,,l] of COLORS) if(re.test(u)) return l; return OTHER_COLOR; }
+const familyHex = l => (COLORS.find(c=>c[2]===l)||[])[1];
 const LETTERS = ['XXS','XS','S','M','L','XL','XXL','3XL','4XL'];
 const letterRank = s => LETTERS.indexOf((s||'').toUpperCase());
 
-/* ---------- IndexedDB ---------- */
 let db;
 function openDB(){
   return new Promise((res,rej)=>{
@@ -227,22 +641,28 @@ const setMeta = (k,v)=>tx('meta','readwrite',s=>{s.put(v,k)});
 
 let ITEMS = [];
 let memoryOnly = false;
+let REMOVED = new Set();
 
 async function init(){
+  readURL();
   try{ db = await openDB(); }catch(e){ memoryOnly = true; }
   if(memoryOnly){
     ITEMS = SEED.map(fromSeed);
     toast('このブラウザでは保存できないため、変更は閉じると消えます');
   } else {
     ITEMS = await getAll();
-    const removed = new Set((await getMeta('removedSeedIds')) || []);
+    REMOVED = new Set((await getMeta('removedSeedIds')) || []);
     const have = new Set(ITEMS.map(i=>i.id));
-    const fresh = SEED.filter(s=>!have.has(s.id) && !removed.has(s.id)).map(fromSeed);
+    const fresh = SEED.filter(s=>!have.has(s.id) && !REMOVED.has(s.id)).map(fromSeed);
     for(const it of fresh) await putItem(it);
     ITEMS.push(...fresh);
     if(fresh.length && have.size) toast(`購入履歴から ${fresh.length} 件を追加しました`);
   }
-  buildFilters(); render();
+  buildFilters(); applyTab(state.tab); render();
+  const d = new URL(location.href).searchParams.get('detail');
+  if(d && ITEMS.some(i=>i.id===d)) openDetailBase(d);
+  if(location.hash==='#import'){ try{ history.replaceState(history.state,'',location.href.split('#')[0]); }catch{} openImport(); }
+  document.documentElement.dataset.ready = '1';
 }
 function fromSeed(s){
   return { id:s.id, source:'purchase', brand:s.brand==='UNIQLO'?'ユニクロ':s.brand, name:s.name, category:guessCategory(s.name),
@@ -255,33 +675,91 @@ async function remove(it){
   ITEMS = ITEMS.filter(x=>x.id!==it.id);
   if(memoryOnly) return;
   await delItem(it.id);
-  if(it.source==='purchase'){ const r=(await getMeta('removedSeedIds'))||[]; r.push(it.id); await setMeta('removedSeedIds',r); }
+  if(it.source==='purchase'){ const r=(await getMeta('removedSeedIds'))||[]; r.push(it.id); await setMeta('removedSeedIds',r); REMOVED.add(it.id); }
 }
 
-/* ---------- 共通 ---------- */
 const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate = d=>d?d.replace(/-/g,'.'):'';
 const sizeText = it=>[it.size, it.length?`丈${it.length}`:''].filter(Boolean).join(' / ');
-function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600); }
-const phHTML = it=> it.image ? `<img src="${it.image}" alt="" loading="lazy">` : `<span>写真なし</span>`;
+const today = ()=>new Date().toISOString().slice(0,10);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 767px)');
+let toastTimer;
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
 const groupKey = it=>[it.brand,it.name,it.colorName,it.size,it.length].join('|');
+const imgHTML = (it, alt='') => it.image ? `<img src="${esc(it.image)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : `<span class="noimg">写真なし</span>`;
+const dotHTML = c => { const h=colorHex(c); return h?`<span class="dot" style="background:${h}"></span>`:''; };
 
-/* ---------- ワードローブ ---------- */
-const state = { cat:'すべて', q:'', brand:'', status:'own', sort:'new' };
+const FACETS = [['cat','カテゴリ'],['color','色'],['brand','ブランド'],['size','サイズ']];
+const SORTS = [['new','新しい順'],['old','古い順'],['cat','カテゴリ順'],['color','色順']];
+const STATUSES = [['own','持っている'],['gone','手放した'],['all','すべて']];
+const TABS = ['wardrobe','size','history'];
+const VIEWS = ['large','small','list'];
+const VIEW_KEY = 'wardrobe-view';
+const val = (it,f)=> f==='cat'?it.category : f==='color'?colorFamily(it.colorName) : f==='brand'?(it.brand||'') : (it.size||'');
+const sizeRank = s=>{ const i=letterRank(s); if(i>=0) return i; const n=parseFloat(s); return isNaN(n)?9999:(/-/.test(s)?5000+n:1000+n); };
+const COLOR_LABELS = [...new Set(COLORS.map(c=>c[2])), OTHER_COLOR];
+const facetOrder = { cat:(a,b)=>CATS.indexOf(a)-CATS.indexOf(b), color:(a,b)=>COLOR_LABELS.indexOf(a)-COLOR_LABELS.indexOf(b),
+  brand:(a,b)=>a.localeCompare(b,'ja'), size:(a,b)=>sizeRank(a)-sizeRank(b)||a.localeCompare(b,'ja',{numeric:true}) };
+
+function loadView(){ try{ const v=localStorage.getItem(VIEW_KEY); if(VIEWS.includes(v)) return v; }catch{} return phone.matches?'small':'large'; }
+const state = { tab:'wardrobe', status:'own', sort:'new', q:'', view:loadView(),
+  f:{ cat:new Set(), color:new Set(), brand:new Set(), size:new Set() }, groups:[], open:null };
+const openState = { cat:true, color:true, brand:true, size:true };
+
+function readURL(){
+  const p = new URL(location.href).searchParams;
+  if(TABS.includes(p.get('tab'))) state.tab = p.get('tab');
+  if(STATUSES.some(s=>s[0]===p.get('status'))) state.status = p.get('status');
+  if(SORTS.some(s=>s[0]===p.get('sort'))) state.sort = p.get('sort');
+  state.q = p.get('q') || '';
+  for(const [f] of FACETS) state.f[f] = new Set(p.getAll(f).filter(Boolean));
+  $$('.qin').forEach(i=>i.value=state.q);
+}
+function writeURL(){
+  const u = new URL(location.href);
+  for(const k of ['tab','status','sort','q',...FACETS.map(f=>f[0])]) u.searchParams.delete(k);
+  if(state.tab!=='wardrobe') u.searchParams.set('tab',state.tab);
+  if(state.status!=='own') u.searchParams.set('status',state.status);
+  if(state.sort!=='new') u.searchParams.set('sort',state.sort);
+  if(state.q.trim()) u.searchParams.set('q',state.q);
+  for(const [f] of FACETS) for(const v of state.f[f]) u.searchParams.append(f,v);
+  if(u.href!==location.href) try{ history.replaceState(history.state,'',u.href); }catch{}
+}
+
 function buildFilters(){
-  const brands=[...new Set(ITEMS.map(i=>i.brand).filter(Boolean))];
-  $('#fBrand').innerHTML = `<option value="">すべてのブランド</option>`+brands.map(b=>`<option>${esc(b)}</option>`).join('');
-  $('#fBrand').value = brands.includes(state.brand)?state.brand:'';
+  for(const [f] of FACETS){ const have=new Set(ITEMS.map(i=>val(i,f))); for(const v of [...state.f[f]]) if(!have.has(v)) state.f[f].delete(v); }
 }
-function filtered(){
+function pass(it, skip){
+  if(state.status!=='all' && it.status!==state.status) return false;
   const q = state.q.trim().toLowerCase();
-  return ITEMS.filter(it=>
-    (state.status==='all' || it.status===state.status) &&
-    (!state.brand || it.brand===state.brand) &&
-    (!q || [it.name,it.colorName,it.size,it.category,it.brand,it.note].join(' ').toLowerCase().includes(q)));
+  if(q && ![it.name,it.colorName,colorFamily(it.colorName),it.size,it.category,it.brand,it.note].join(' ').toLowerCase().includes(q)) return false;
+  for(const [f] of FACETS) if(f!==skip && state.f[f].size && !state.f[f].has(val(it,f))) return false;
+  return true;
 }
-function render(){ renderStats(); renderGrid(); if(!$('#tab-size').hidden) renderSize(); if(!$('#tab-history').hidden) renderHistory(); }
+function buildGroups(){
+  const groups = new Map();
+  for(const it of ITEMS.filter(i=>pass(i))){ const k=groupKey(it)+'|'+it.status; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(it); }
+  const arr = [...groups.values()].map(g=>{ g.sort((a,b)=>(b.date||'').localeCompare(a.date||'')); return g; });
+  const latest = g=>g[0].date||'';
+  const sorters = {
+    new:(a,b)=>latest(b).localeCompare(latest(a)),
+    old:(a,b)=>latest(a).localeCompare(latest(b)),
+    cat:(a,b)=>CATS.indexOf(a[0].category)-CATS.indexOf(b[0].category)||latest(b).localeCompare(latest(a)),
+    color:(a,b)=>(COLOR_ORDER.indexOf(colorHex(a[0].colorName))-COLOR_ORDER.indexOf(colorHex(b[0].colorName)))||latest(b).localeCompare(latest(a)),
+  };
+  return arr.sort(sorters[state.sort]);
+}
+
+function render(){
+  renderStats(); renderFacets(); renderChips(); renderGrid(); renderSort();
+  if(!$('#tab-size').hidden) renderSize();
+  if(!$('#tab-history').hidden) renderHistory();
+  writeURL();
+}
+function renderList(){ renderFacets(); renderChips(); renderGrid(); writeURL(); }
 
 function renderStats(){
   const own = ITEMS.filter(i=>i.status==='own');
@@ -293,151 +771,300 @@ function renderStats(){
   const tops = wear.filter(i=>SIZE_GROUP[i.category]==='tops').length;
   const bottoms = wear.filter(i=>i.category==='ボトムス').length;
   const recent = ITEMS.filter(i=>i.date && i.date >= new Date(Date.now()-365*864e5).toISOString().slice(0,10)).length;
+  const label = h=>(COLORS.find(c=>c[1]===h)||[])[2]||'';
   $('#stats').innerHTML = `
-    <div class="stat"><b>${wear.length}</b><span>持っている服・小物</span></div>
-    <div class="stat"><b>${tops} <small style="font-size:14px;color:var(--sub)">/</small> ${bottoms}</b><span>トップス / ボトムス</span></div>
-    <div class="stat"><b>${recent}</b><span>この1年で買った数</span></div>
-    <div class="stat"><span>色の割合</span><div class="colorbar">${cols.map(([h,n])=>`<i title="${n}点" style="flex:${n/total};background:${h}"></i>`).join('')}</div></div>`;
+    <div class="stat"><b class="num">${wear.length}</b><span>持っている服・小物</span></div>
+    <div class="stat"><b class="num">${tops}<small>/</small>${bottoms}</b><span>トップス / ボトムス</span></div>
+    <div class="stat"><b class="num">${recent}</b><span>この1年で買った数</span></div>
+    <div class="stat"><span>色の割合</span><div class="colorbar" role="img" aria-label="${esc(cols.map(([h,n])=>label(h)+' '+n+'点').join('、')||'なし')}">${cols.map(([h,n])=>`<i title="${esc(label(h))} ${n}点" style="flex:${n/total};background:${h}"></i>`).join('')}</div></div>`;
+}
+
+function facetHTML(){
+  let h = `<div class="seg" role="group" aria-label="状態">${STATUSES.map(([v,l])=>`<button type="button" data-status="${v}" aria-pressed="${state.status===v}">${l}</button>`).join('')}</div>`;
+  for(const [f,label] of FACETS){
+    const counts = {};
+    for(const it of ITEMS){ const v=val(it,f); if(!v) continue; counts[v]=counts[v]||0; if(pass(it,f)) counts[v]++; }
+    for(const v of state.f[f]) if(!(v in counts)) counts[v]=0;
+    const vals = Object.keys(counts).sort(facetOrder[f]);
+    if(!vals.length) continue;
+    const sel = state.f[f];
+    const onTxt = sel.size ? `<span class="on">${sel.size}件選択</span>` : '';
+    const opt = v=>{
+      const on = sel.has(v), dis = !on && !counts[v];
+      const lead = f==='color' ? (familyHex(v)?`<span class="dot" style="background:${familyHex(v)}"></span>`:'<span class="dot none"></span>') : '<span class="box"></span>';
+      return `<button type="button" class="opt" data-f="${f}" data-v="${esc(v)}" aria-pressed="${on}" ${dis?'disabled':''}>${lead}<span class="lab">${esc(v)}</span><span class="n num">${counts[v]}</span></button>`;
+    };
+    h += `<details class="facet" data-facet="${f}" ${openState[f]?'open':''}><summary>${label}${onTxt}<svg class="i"><use href="#i-chev"/></svg></summary>
+      <div class="opts${f==='color'?' colors':''}">${vals.map(opt).join('')}</div></details>`;
+  }
+  return h;
+}
+function renderFacets(){
+  $('#sideFacets').innerHTML = facetHTML();
+  if($('#filterSheet').open){ const sb=$('#sheetFacets'), y=sb.scrollTop; sb.innerHTML=facetHTML(); sb.scrollTop=y; }
+}
+function renderChips(){
+  const chips = [];
+  for(const [f] of FACETS) for(const v of state.f[f]){
+    const lead = f==='color' ? (familyHex(v)?`<span class="dot" style="background:${familyHex(v)}"></span>`:'<span class="dot none"></span>') : '';
+    chips.push(`<button type="button" class="chip" data-f="${f}" data-v="${esc(v)}" aria-label="${esc(v)} の条件を外す">${lead}${esc(v)}<svg class="i"><use href="#i-x"/></svg></button>`);
+  }
+  $('#chips').innerHTML = chips.length ? chips.join('')+`<button type="button" class="clear" data-clear>すべて解除</button>` : '';
+  const n = FACETS.reduce((a,[f])=>a+state.f[f].size,0);
+  $('#mBadge').hidden = !n; $('#mBadge').textContent = n;
+}
+function cardHTML(g){
+  const it=g[0], gone=it.status==='gone';
+  const label = `${it.name} ${it.colorName||''} ${it.size||''}${g.length>1?` ${g.length}着`:''}`;
+  return `<article class="card${gone?' gone':''}">
+    <a href="?detail=${encodeURIComponent(it.id)}" data-id="${esc(it.id)}" aria-label="${esc(label)}">
+      <div class="ph">${imgHTML(it)}${g.length>1?`<span class="qty num">×${g.length}</span>`:''}${gone?'<span class="gonetag">手放した</span>':''}</div>
+      <div class="meta">
+        <div class="nm">${esc(it.name)}</div>
+        <div class="row"><span class="cl">${dotHTML(it.colorName)}<span class="cn">${esc(it.colorName||'')}</span></span>${it.size?`<span class="size num">${esc(it.size)}${it.length?` <span class="ln">/${esc(it.length)}</span>`:''}</span>`:''}</div>
+        <div class="when">${[it.date?`<span class="num">${fmtDate(it.date).slice(0,7)}</span> 購入`:'',esc(it.brand||''),it.source==='manual'?'手動で追加':''].filter(Boolean).join('・')}</div>
+      </div>
+    </a></article>`;
 }
 function renderGrid(){
-  const list = filtered();
-  const counts = {}; for(const i of list) counts[i.category]=(counts[i.category]||0)+1;
-  const cats = ['すべて', ...CATS.filter(c=>counts[c])];
-  if(!cats.includes(state.cat)) state.cat='すべて';
-  $('#catChips').innerHTML = cats.map(c=>`<button class="chip ${c===state.cat?'on':''}" data-cat="${esc(c)}">${esc(c)}<small>${c==='すべて'?list.length:counts[c]}</small></button>`).join('');
-  const shown = list.filter(i=>state.cat==='すべて'||i.category===state.cat);
-  // 同じ物（名前・色・サイズ・状態）はまとめて ×N 表示
-  const groups = new Map();
-  for(const it of shown){ const k=groupKey(it)+'|'+it.status; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(it); }
-  let arr = [...groups.values()].map(g=>{ g.sort((a,b)=>(b.date||'').localeCompare(a.date||'')); return g; });
-  const latest = g=>g[0].date||'';
-  const sorters = {
-    new:(a,b)=>latest(b).localeCompare(latest(a)),
-    old:(a,b)=>latest(a).localeCompare(latest(b)),
-    cat:(a,b)=>CATS.indexOf(a[0].category)-CATS.indexOf(b[0].category)||latest(b).localeCompare(latest(a)),
-    color:(a,b)=>(COLOR_ORDER.indexOf(colorHex(a[0].colorName))-COLOR_ORDER.indexOf(colorHex(b[0].colorName)))||latest(b).localeCompare(latest(a)),
-  };
-  arr.sort(sorters[state.sort]);
-  if(!arr.length){ $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1">該当する服がありません</div>`; return; }
-  $('#grid').innerHTML = arr.map(g=>{
-    const it=g[0]; const h=colorHex(it.colorName);
-    return `<div class="card ${it.status==='gone'?'gone':''}" data-ids="${esc(g.map(x=>x.id).join('\n'))}">
-      <div class="ph">${phHTML(it)}</div>
-      ${g.length>1?`<span class="qty">×${g.length}</span>`:''}
-      ${it.source==='manual'?`<span class="badge">手動追加</span>`:''}
-      <div class="meta"><div class="nm">${esc(it.name)}</div>
-      <div class="sub">${h?`<span class="sw" style="background:${h}"></span>`:''}${esc(it.colorName||'')}
-        ${it.size?`<span class="sizepill">${esc(it.size)}${it.length?'・'+esc(it.length):''}</span>`:''}</div>
-      <div class="sub">${esc(it.brand||'')}${it.date?' · '+fmtDate(it.date).slice(0,7):''}</div></div></div>`;
-  }).join('');
+  state.groups = buildGroups();
+  const pieces = state.groups.reduce((a,g)=>a+g.length,0);
+  $('#count').textContent = pieces;
+  $('#sheetApply').textContent = `${pieces}点を表示`;
+  const grid = $('#grid');
+  grid.dataset.view = state.view;
+  if(!ITEMS.length){
+    grid.innerHTML = `<div class="empty"><p class="et">まだ服がありません</p><p>ユニクロ・GU の購入履歴を取り込むか、手で服を追加してください。</p><div class="eacts"><button type="button" class="btn primary" data-open-import>購入履歴を取り込む</button><button type="button" class="btn" data-add>＋ 服を追加</button></div></div>`;
+    return;
+  }
+  grid.innerHTML = state.groups.length ? state.groups.map(cardHTML).join('')
+    : `<div class="empty"><p>条件に合う服がありません</p><button type="button" class="btn" data-clear-all>条件をすべて解除</button></div>`;
+}
+function renderSort(){
+  $('#sortSel').innerHTML = SORTS.map(([v,l])=>`<option value="${v}" ${state.sort===v?'selected':''}>${l}</option>`).join('');
+  $('#sortList').innerHTML = SORTS.map(([v,l])=>`<button type="button" data-sort="${v}" aria-pressed="${state.sort===v}">${l}${state.sort===v?'<svg class="i"><use href="#i-check"/></svg>':''}</button>`).join('');
+  $('#mSortVal').textContent = SORTS.find(s=>s[0]===state.sort)[1];
 }
 
-/* ---------- 詳細ダイアログ ---------- */
-const FIT = [['','未評価'],['ok','ぴったり'],['small','小さい'],['big','大きい']];
-function openDetail(ids){
-  const units = ids.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean);
-  if(!units.length) return;
-  const it = units[0]; const h=colorHex(it.colorName);
-  $('#dlgBody').innerHTML = `
-    <div class="detail"><div class="ph">${phHTML(it)}</div>
-    <div><h3>${esc(it.name)}</h3><dl class="kv">
-      <dt>カテゴリ</dt><dd>${esc(it.category)}</dd>
-      <dt>ブランド</dt><dd>${esc(it.brand||'—')}</dd>
-      <dt>カラー</dt><dd>${h?`<span class="sw" style="background:${h}"></span> `:''}${esc(it.colorName||'—')}</dd>
-      <dt>サイズ</dt><dd>${esc(sizeText(it)||'—')}${it.gender&&it.gender!=='MEN'?` <span style="color:var(--sub)">(${esc(it.gender)})</span>`:''}</dd>
-      ${it.code?`<dt>商品番号</dt><dd>${esc(it.code)}</dd>`:''}
+function syncViewButtons(){ $$('.views button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===state.view)); }
+function setView(v){
+  if(v===state.view) return;
+  try{ localStorage.setItem(VIEW_KEY, v); }catch{}
+  const grid = $('#grid');
+  const cards = [...grid.querySelectorAll('.card')];
+  const vis = r=>r.bottom>-200 && r.top<innerHeight+200;
+  const first = new Map(cards.map(c=>[c,{ ph:c.querySelector('.ph').getBoundingClientRect(), card:c.getBoundingClientRect() }]));
+  state.view = v; grid.dataset.view = v; syncViewButtons();
+  if(reduce.matches) return;
+  for(const c of cards){
+    const f=first.get(c), ph=c.querySelector('.ph'), meta=c.querySelector('.meta');
+    const l=ph.getBoundingClientRect(), lc=c.getBoundingClientRect();
+    if(!vis(f.ph) && !vis(l)) continue;
+    const s = f.ph.width/l.width;
+    ph.animate([{ transformOrigin:'0 0', transform:`translate(${f.ph.left-l.left}px,${f.ph.top-l.top}px) scale(${s})` },{ transformOrigin:'0 0', transform:'none' }], { duration:300, easing:'cubic-bezier(0.2,0,0,1)' });
+    meta.animate([{ opacity:0, transform:`translate(${f.card.left-lc.left}px,${f.card.top-lc.top}px)` },{ opacity:1, transform:'none' }], { duration:300, easing:'cubic-bezier(0.2,0,0,1)' });
+  }
+}
+
+function applyTab(tab){
+  state.tab = tab;
+  $$('[data-tab]').forEach(b=>b.dataset.tab===tab ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  for(const s of TABS) $('#tab-'+s).hidden = s!==tab;
+}
+
+function openDlg(d){ if(!d.open){ d.classList.remove('closing'); d.showModal(); if(d.id==='detail'){ d.tabIndex=-1; d.focus(); } } }
+function closeDlg(d, done){
+  if(!d.open) return;
+  if(reduce.matches){ d.close(); done && done(); return; }
+  let finished = false;
+  const finish = ()=>{ if(finished) return; finished=true; d.classList.remove('closing'); d.close(); done && done(); };
+  d.classList.add('closing');
+  d.addEventListener('animationend', function h(e){ if(e.target!==d) return; d.removeEventListener('animationend',h); finish(); });
+  setTimeout(finish, 400);
+}
+const closeAny = d => d.id==='detail' ? closeDetail() : closeDlg(d);
+$$('dialog').forEach(d=>{
+  d.addEventListener('cancel', e=>{ e.preventDefault(); closeAny(d); });
+  d.addEventListener('click', e=>{
+    if(e.target===d){ const r=d.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) closeAny(d); }
+    if(e.target.closest('[data-close]')) closeAny(d);
+  });
+});
+
+const FIT = [['ok','ぴったり'],['small','小さい'],['big','大きい']];
+function groupOf(id){
+  const g = state.groups.find(g=>g.some(i=>i.id===id));
+  if(g) return g;
+  const it = ITEMS.find(i=>i.id===id); if(!it) return null;
+  return ITEMS.filter(i=>groupKey(i)===groupKey(it) && i.status===it.status).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+function openDetail(id, dir){
+  const d = $('#detail');
+  if(dir || d.open || !document.startViewTransition || reduce.matches) return openDetailBase(id, dir);
+  const img = document.querySelector(`.card a[data-id="${CSS.escape(id)}"] img`);
+  if(!img) return openDetailBase(id, dir);
+  img.style.viewTransitionName = 'hero';
+  d.style.animation = 'none';
+  const t = document.startViewTransition(()=>{
+    img.style.viewTransitionName = '';
+    openDetailBase(id, dir);
+    const di = $('#dPhoto img'); if(di) di.style.viewTransitionName = 'hero';
+  });
+  t.finished.finally(()=>{ const di=$('#dPhoto img'); if(di) di.style.viewTransitionName=''; d.style.animation=''; });
+}
+function openDetailBase(id, dir){
+  const g = groupOf(id); if(!g || !g.length) return;
+  const it = g[0]; state.open = it.id;
+  const idx = state.groups.findIndex(x=>x.some(i=>i.id===it.id));
+  $('#dPos').innerHTML = idx>=0 ? `<b>${idx+1}</b> / ${state.groups.length}` : '';
+  $('#dPrev').disabled = !(idx>0); $('#dNext').disabled = !(idx>=0 && idx<state.groups.length-1);
+  $('#dPhoto').innerHTML = `${it.image?`<img src="${esc(it.image)}" alt="${esc(it.name)}（${esc(it.colorName||'')}）">`:'<span class="noimg">写真なし</span>'}${g.length>1?`<span class="qty num">×${g.length}</span>`:''}`;
+  const b = $('#dBody');
+  b.innerHTML = `
+    <p class="dbrand">${esc(it.brand||'ブランドなし')}</p>
+    <h2 class="dname">${esc(it.name)}</h2>
+    <p class="dcat">${esc(it.category)}</p>
+    <dl class="spec">
+      <dt>カラー</dt><dd>${dotHTML(it.colorName)}${esc(it.colorName||'—')}${colorFamily(it.colorName)&&colorFamily(it.colorName)!==OTHER_COLOR?` <span class="fine">${esc(colorFamily(it.colorName))}</span>`:''}</dd>
+      <dt>サイズ</dt><dd>${it.size?`<span class="sizebox num">${esc(it.size)}</span>`:'—'}${it.length?`<span class="fine">丈（股下） <span class="num" style="color:var(--ink);font-size:15px">${esc(it.length)}</span> cm</span>`:''}${it.gender&&it.gender!=='MEN'?`<span class="fine">${esc(it.gender)}</span>`:''}</dd>
+      ${it.code?`<dt>商品番号</dt><dd class="num">${esc(it.code)}</dd>`:''}
       ${it.note?`<dt>メモ</dt><dd>${esc(it.note)}</dd>`:''}
-      ${it.imageApprox?`<dt></dt><dd style="color:var(--sub);font-size:12px">写真は別カラーのものです</dd>`:''}
-    </dl></div></div>
-    <div class="units">${units.map(u=>`
-      <div class="unit ${u.status==='gone'?'gone':''}" data-id="${esc(u.id)}">
-        <span>${u.date?fmtDate(u.date):'日付なし'}${u.store?` · <span style="color:var(--sub)">${esc(u.store)}</span>`:''}${u.status==='gone'?' · 手放した':''}</span>
-        <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <span class="fitsel">${FIT.map(([v,l])=>`<button data-fit="${v}" class="${(u.fit||'')===v?'on':''}">${l}</button>`).join('')}</span>
-          <button class="btn sm" data-act="toggle">${u.status==='gone'?'持っているに戻す':'手放した'}</button>
-        </span></div>`).join('')}
-    </div>
-    <div class="acts">
-      <button class="btn danger" data-act="delete">削除</button><span class="sp"></span>
-      <button class="btn" data-act="dup">もう1着追加</button>
-      <button class="btn" data-act="edit">編集</button>
-      <button class="btn primary" data-act="close">閉じる</button>
+      ${it.imageApprox?`<dt></dt><dd class="fine">写真は別カラーのものです</dd>`:''}
+    </dl>
+    <div class="units"><h3>購入の記録<span class="num">${g.length}着</span></h3>
+    ${g.map(u=>`<div class="unit" data-id="${esc(u.id)}">
+      <div class="uhead"><span class="num">${u.date?fmtDate(u.date):'日付なし'}</span><span class="st">${esc(u.store||(u.source==='manual'?'手動で追加':''))}</span>${u.status==='gone'?'<span class="gone">手放した</span>':''}</div>
+      <div class="ucontrols">
+        <div class="fit" role="group" aria-label="サイズの評価">${FIT.map(([v,l])=>`<button type="button" data-fit="${v}" aria-pressed="${(u.fit||'')===v}">${l}</button>`).join('')}</div>
+        <button type="button" class="gonebtn" data-gone aria-pressed="${u.status==='gone'}">${u.status==='gone'?'持っているに戻す':'手放した'}</button>
+      </div></div>`).join('')}
     </div>`;
-  const body = $('#dlgBody');
-  body.onclick = async e=>{
-    const b = e.target.closest('button'); if(!b) return;
-    const row = b.closest('.unit'); const u = row && ITEMS.find(i=>i.id===row.dataset.id);
-    if(b.dataset.fit!==undefined && u){ u.fit=b.dataset.fit; await save(u); openDetail(ids); render(); return; }
-    const act=b.dataset.act;
-    if(act==='toggle'&&u){ u.status = u.status==='gone'?'own':'gone'; await save(u); openDetail(ids); render(); toast(u.status==='gone'?'手放した服に移しました':'持っている服に戻しました'); }
-    if(act==='close') $('#dlg').close();
-    if(act==='edit') openForm(it, units);
-    if(act==='dup'){ const c={...it,id:'m-'+Date.now(),source:'manual',date:new Date().toISOString().slice(0,10),store:'',status:'own',fit:''}; await save(c); $('#dlg').close(); render(); toast('1着追加しました'); }
-    if(act==='delete'){
-      const n=units.length;
-      if(!confirm(`「${it.name}」${n>1?`（${n}着すべて）`:''}をワードローブから削除します。元に戻せません。\n持っていないだけなら「手放した」を使うと記録は残ります。`)) return;
-      for(const u2 of units) await remove(u2);
-      $('#dlg').close(); buildFilters(); render(); toast('削除しました');
-    }
-  };
-  if(!$('#dlg').open) $('#dlg').showModal();
+  if(dir && !reduce.matches){ b.classList.remove('swapL','swapR'); void b.offsetWidth; b.classList.add(dir<0?'swapL':'swapR'); }
+  try{ const url=new URL(location.href); url.searchParams.set('detail', it.id); history.replaceState(history.state,'',url.href); }catch{}
+  openDlg($('#detail'));
 }
+function closeDetail(){
+  closeDlg($('#detail'), ()=>{
+    try{ const url=new URL(location.href); url.searchParams.delete('detail'); history.replaceState(history.state,'',url.href); }catch{}
+    const a = document.querySelector(`.card a[data-id="${CSS.escape(state.open||'')}"]`); a && a.focus({ preventScroll:true });
+  });
+}
+function step(d){
+  const idx = state.groups.findIndex(x=>x.some(i=>i.id===state.open));
+  const n = state.groups[idx+d]; if(idx<0 || !n) return;
+  openDetail(n[0].id, d);
+}
+$('#dPrev').onclick = ()=>step(-1);
+$('#dNext').onclick = ()=>step(1);
+$('#detail').addEventListener('keydown', e=>{
+  if(e.target.matches('input,select,textarea')) return;
+  if(e.key==='ArrowLeft'){ e.preventDefault(); step(-1); }
+  if(e.key==='ArrowRight'){ e.preventDefault(); step(1); }
+});
+const swipe = { on:false };
+$('#dPhoto').addEventListener('pointerdown', e=>{ if(e.pointerType==='mouse') return; Object.assign(swipe,{ on:true, x:e.clientX, y:e.clientY, dx:0, lock:null }); });
+$('#dPhoto').addEventListener('pointermove', e=>{
+  if(!swipe.on) return;
+  const dx=e.clientX-swipe.x, dy=e.clientY-swipe.y;
+  if(!swipe.lock && (Math.abs(dx)>8 || Math.abs(dy)>8)) swipe.lock = Math.abs(dx)>Math.abs(dy)?'x':'y';
+  if(swipe.lock!=='x') return;
+  swipe.dx = dx;
+  const img = $('#dPhoto img'); if(img){ img.style.transition='none'; img.style.transform=`translateX(${dx}px)`; }
+});
+function endSwipe(go){
+  if(!swipe.on) return; swipe.on=false;
+  const img = $('#dPhoto img'); if(img){ img.style.transition=''; img.style.transform=''; }
+  if(go && swipe.lock==='x' && Math.abs(swipe.dx)>56) step(swipe.dx<0?1:-1);
+}
+$('#dPhoto').addEventListener('pointerup', ()=>endSwipe(true));
+$('#dPhoto').addEventListener('pointercancel', ()=>endSwipe(false));
 
-/* ---------- 追加・編集フォーム ---------- */
+$('#detail').addEventListener('click', async e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  const row = btn.closest('.unit'), u = row && ITEMS.find(i=>i.id===row.dataset.id);
+  if(btn.dataset.fit && u){
+    u.fit = (u.fit||'')===btn.dataset.fit ? '' : btn.dataset.fit;
+    await save(u);
+    row.querySelectorAll('[data-fit]').forEach(x=>x.setAttribute('aria-pressed', u.fit===x.dataset.fit));
+    if(!$('#tab-size').hidden) renderSize();
+    toast(u.fit ? `「${FIT.find(f=>f[0]===u.fit)[1]}」と記録しました` : '評価を外しました');
+    return;
+  }
+  if(btn.hasAttribute('data-gone') && u){
+    u.status = u.status==='gone' ? 'own' : 'gone';
+    await save(u); render(); openDetailBase(u.id);
+    toast(u.status==='gone' ? '手放した服に移しました' : '持っている服に戻しました');
+    return;
+  }
+  const act = btn.dataset.act, g = groupOf(state.open); if(!act || !g) return;
+  const it = g[0];
+  if(act==='edit') openForm(it, g);
+  if(act==='dup'){
+    const c = { ...it, id:'m-'+Date.now(), source:'manual', date:today(), store:'', status:'own', fit:'' };
+    await save(c); render(); openDetailBase(c.id); toast('1着追加しました');
+  }
+  if(act==='delete'){
+    const n = g.length;
+    if(!confirm(`「${it.name}」${n>1?`（${n}着すべて）`:''}をワードローブから削除します。元に戻せません。\n持っていないだけなら「手放した」を使うと記録は残ります。`)) return;
+    for(const x of g) await remove(x);
+    closeDetail(); buildFilters(); render(); toast('削除しました');
+  }
+});
+
 let pendingPhoto;
 function openForm(base, units){
   const editing = !!base;
-  const it = base || { brand:'', name:'', category:'Tシャツ・カットソー', colorName:'', size:'', length:'', date:new Date().toISOString().slice(0,10), note:'', image:null };
+  const it = base || { brand:'', name:'', category:'Tシャツ・カットソー', colorName:'', size:'', length:'', date:today(), note:'', image:null };
   pendingPhoto = it.image;
-  const brands=[...new Set(ITEMS.map(i=>i.brand).filter(Boolean))];
-  const colors=[...new Set(ITEMS.map(i=>i.colorName).filter(Boolean))];
-  const sizes=[...new Set(ITEMS.map(i=>i.size).filter(Boolean))];
-  $('#dlgBody').innerHTML = `
-    <h3>${editing?'服を編集':'服を追加'}</h3>
-    <form class="form" id="itemForm">
-      <div class="photo"><div class="ph" id="formPh">${pendingPhoto?`<img src="${pendingPhoto}">`:'<span>写真を選ぶ</span>'}</div>
-        <div style="display:flex;flex-direction:column;gap:6px">
-          <button type="button" class="btn" id="pickPhoto">写真を選ぶ・撮る</button>
-          ${pendingPhoto?`<button type="button" class="btn sm" id="clearPhoto">写真を外す</button>`:''}
-          <span class="note" style="margin:0">スマホでは撮影もできます</span></div></div>
+  const uniq = k=>[...new Set(ITEMS.map(i=>i[k]).filter(Boolean))];
+  $('#formBody').innerHTML = `
+    <h2 id="formTitle">${editing?'服を編集':'服を追加'}</h2>
+    <form class="form" id="itemForm" novalidate>
+      <div class="photo"><button type="button" class="ph" id="formPh" aria-label="写真を選ぶ">${pendingPhoto?`<img src="${esc(pendingPhoto)}" alt="">`:'<span class="noimg">写真を選ぶ</span>'}</button>
+        <div class="side2">
+          <button type="button" class="btn sm" id="pickPhoto">写真を選ぶ・撮る</button>
+          ${pendingPhoto?'<button type="button" class="btn sm ghost" id="clearPhoto">写真を外す</button>':''}
+          <span class="fine">スマホでは撮影もできます</span></div></div>
       <label class="full">名前<input name="name" required value="${esc(it.name)}" placeholder="例: オックスフォードシャツ"></label>
       <label>カテゴリ<select name="category">${CATS.map(c=>`<option ${c===it.category?'selected':''}>${c}</option>`).join('')}</select></label>
       <label>ブランド<input name="brand" list="dlBrand" value="${esc(it.brand)}"></label>
       <label>カラー<input name="colorName" list="dlColor" value="${esc(it.colorName)}" placeholder="例: NAVY / ネイビー"></label>
       <label>サイズ<input name="size" list="dlSize" value="${esc(it.size)}" placeholder="例: M / 82 / 25-27"></label>
-      <label>丈（股下）<input name="length" value="${esc(it.length)}" placeholder="任意"></label>
+      <label>丈（股下）<input name="length" value="${esc(it.length)}" placeholder="任意" inputmode="decimal"></label>
       <label>購入日<input type="date" name="date" value="${esc(it.date)}"></label>
       <label class="full">メモ<textarea name="note" rows="2">${esc(it.note||'')}</textarea></label>
-      <datalist id="dlBrand">${brands.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
-      <datalist id="dlColor">${colors.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
-      <datalist id="dlSize">${sizes.map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+      <datalist id="dlBrand">${uniq('brand').map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+      <datalist id="dlColor">${uniq('colorName').map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
+      <datalist id="dlSize">${uniq('size').map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
     </form>
-    ${editing&&units.length>1?`<p class="note">同じグループの ${units.length} 着すべてに反映します（購入日は個別のまま）。</p>`:''}
-    <div class="acts"><span class="sp"></span>
-      <button class="btn" id="cancelForm">キャンセル</button>
-      <button class="btn primary" id="saveForm">保存</button></div>`;
+    ${editing&&units.length>1?`<p class="fine">同じグループの ${units.length} 着すべてに反映します（購入日は個別のまま）。</p>`:''}
+    <div class="acts">
+      <button type="button" class="btn" data-close>キャンセル</button>
+      <button type="button" class="btn primary" id="saveForm">保存</button></div>`;
   const f = $('#itemForm');
-  f.name.addEventListener('input',()=>{ if(!editing) f.category.value = guessCategory(f.name.value); });
+  f.name.addEventListener('input', ()=>{ if(!editing) f.category.value = guessCategory(f.name.value); });
   $('#pickPhoto').onclick = $('#formPh').onclick = ()=>$('#photoInput').click();
-  const cp=$('#clearPhoto'); if(cp) cp.onclick=()=>{ pendingPhoto=null; $('#formPh').innerHTML='<span>写真を選ぶ</span>'; cp.remove(); };
-  $('#cancelForm').onclick = ()=> editing ? openDetail(units.map(u=>u.id)) : $('#dlg').close();
+  const cp = $('#clearPhoto'); if(cp) cp.onclick = ()=>{ pendingPhoto=null; $('#formPh').innerHTML='<span class="noimg">写真を選ぶ</span>'; cp.remove(); };
+  f.addEventListener('submit', e=>{ e.preventDefault(); $('#saveForm').click(); });
   $('#saveForm').onclick = async ()=>{
     if(!f.reportValidity()) return;
     const v = Object.fromEntries(new FormData(f));
     const common = { name:v.name.trim(), category:v.category, brand:v.brand.trim(), colorName:v.colorName.trim(), size:v.size.trim(), length:v.length.trim(), note:v.note.trim(), image:pendingPhoto, imageApprox: pendingPhoto===it.image ? !!it.imageApprox : false };
+    if(!common.name){ f.name.focus(); return; }
     if(editing){
       for(const u of units){ Object.assign(u, common); if(units.length===1) u.date=v.date; await save(u); }
-      buildFilters(); render(); openDetail(units.map(u=>u.id)); toast('保存しました');
+      closeDlg($('#formDlg')); buildFilters(); render(); openDetailBase(units[0].id); toast('保存しました');
     } else {
       await save({ id:'m-'+Date.now(), source:'manual', gender:'', code:'', store:'', status:'own', fit:'', date:v.date, ...common });
-      $('#dlg').close(); buildFilters(); render(); toast('追加しました');
+      closeDlg($('#formDlg')); buildFilters(); render(); toast('追加しました');
     }
   };
-  if(!$('#dlg').open) $('#dlg').showModal();
+  openDlg($('#formDlg'));
+  if(!editing) setTimeout(()=>f.name.focus(), 0);
 }
 $('#photoInput').addEventListener('change', async e=>{
   const file=e.target.files[0]; e.target.value=''; if(!file) return;
-  try{ pendingPhoto = await shrink(file, 720); $('#formPh').innerHTML=`<img src="${pendingPhoto}">`; }
+  try{ pendingPhoto = await shrink(file, 720); $('#formPh').innerHTML=`<img src="${pendingPhoto}" alt="">`; }
   catch{ toast('この写真は読み込めませんでした'); }
 });
 function shrink(file, max){
@@ -450,7 +1077,6 @@ function shrink(file, max){
   });
 }
 
-/* ---------- 適正サイズ ---------- */
 const HALF_LIFE_Y = 2;
 function weight(it){
   if(it.fit==='small'||it.fit==='big') return 0;
@@ -496,18 +1122,16 @@ function renderSize(){
   const topsReg=tops.filter(i=>!big.test(i.name)&&isLetter(i.size)), topsBig=tops.filter(i=>big.test(i.name)&&isLetter(i.size));
   const lbl = i=>isLetter(i.size)?i.size.toUpperCase():null;
   let boxes='';
-  const vReg=vote(topsReg,lbl), vBig=vote(topsBig,lbl);
+  const vBig=vote(topsBig,lbl);
   boxes += sizeBox('トップス（ふつうのシルエット）', topsReg, lbl, {
     extra: vBig.top ? `<br>オーバーサイズ・ルームウェアは <b>${esc(vBig.top.label)}</b> を多く選んでいます（${vBig.rows.map(r=>r.label+':'+r.n+'点').join(' / ')}）。` : '' });
-  // カテゴリ別の内訳
   const sub = ['アウター','シャツ','ニット','スウェット','Tシャツ・カットソー'].map(c=>{const v=vote(tops.filter(i=>i.category===c),lbl); return v.top?`${c} <b>${v.top.label}</b>`:''}).filter(Boolean);
-  if(sub.length) boxes += `<div class="sbox"><h3>トップスの種類別</h3><div style="display:grid;gap:4px;margin-top:6px">${sub.map(s=>`<div>${s}</div>`).join('')}</div>
+  if(sub.length) boxes += `<div class="sbox"><h3>トップスの種類別</h3><div class="sublist">${sub.map(s=>`<div>${s}</div>`).join('')}</div>
     <div class="note">${outerNote(tops)}</div></div>`;
   const bl=bottoms.filter(i=>isLetter(i.size));
   boxes += sizeBox('ボトムス（S/M/L表記）', bl, lbl, {extra:'<br>イージーパンツやワイドパンツなど'});
   const bw=bottoms.filter(i=>waistCm(i));
   if(bw.length){
-    const recentW = bw.filter(i=>i.date && (Date.now()-new Date(i.date))/(365.25*864e5) < 1.5);
     const trend = trendText(bw);
     boxes += sizeBox('ボトムス（ウエスト）', bw, i=>{const w=waistCm(i); return w?String(w.cm):null}, {
       order:(a,b)=>Number(a.label)-Number(b.label),
@@ -539,18 +1163,18 @@ function trendText(bw){
 }
 function renderWaist(bw){
   const pts=bw.filter(i=>i.date).map(i=>({t:new Date(i.date).getTime(),cm:waistCm(i).cm,it:i})).sort((a,b)=>a.t-b.t);
-  if(pts.length<2){ $('#waistChart').innerHTML='<p class="note">ウエスト表記のパンツが2本以上あると推移を表示します。</p>'; return; }
+  if(pts.length<2){ $('#waistChart').innerHTML='<p class="lead">ウエスト表記のパンツが2本以上あると推移を表示します。</p>'; return; }
   const W=720,H=190,P={l:36,r:14,t:14,b:26};
   const t0=pts[0].t, t1=pts.at(-1).t||t0+1; const cms=pts.map(p=>p.cm);
   const lo=Math.min(...cms)-3, hi=Math.max(...cms)+3;
   const x=t=>P.l+(t-t0)/((t1-t0)||1)*(W-P.l-P.r), y=c=>P.t+(hi-c)/(hi-lo)*(H-P.t-P.b);
   const years=[]; for(let yy=new Date(t0).getFullYear()+1; yy<=new Date(t1).getFullYear(); yy++) years.push(yy);
   const ticks=[]; for(let c=Math.ceil(lo/3)*3;c<=hi;c+=3) ticks.push(c);
-  $('#waistChart').innerHTML = `<div class="sbox" style="padding:8px"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="ウエストサイズの推移">
+  $('#waistChart').innerHTML = `<div class="sbox chart"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="ウエストサイズの推移">
     ${ticks.map(c=>`<line x1="${P.l}" x2="${W-P.r}" y1="${y(c)}" y2="${y(c)}" stroke="var(--line)"/><text x="${P.l-6}" y="${y(c)+4}" text-anchor="end">${c}</text>`).join('')}
     ${years.map(yy=>{const xx=x(new Date(yy,0,1).getTime());return `<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${H-P.b}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${xx}" y="${H-8}" text-anchor="middle">${yy}</text>`}).join('')}
-    <polyline fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2" points="${pts.map(p=>x(p.t)+','+y(p.cm)).join(' ')}"/>
-    ${pts.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.cm)}" r="5" fill="var(--accent)"><title>${fmtDate(p.it.date)} ${esc(p.it.name)} ${esc(waistCm(p.it).label)}</title></circle>`).join('')}
+    <polyline fill="none" stroke="var(--ink)" stroke-opacity=".35" stroke-width="2" points="${pts.map(p=>x(p.t)+','+y(p.cm)).join(' ')}"/>
+    ${pts.map(p=>`<circle cx="${x(p.t)}" cy="${y(p.cm)}" r="5" fill="var(--ink)"><title>${fmtDate(p.it.date)} ${esc(p.it.name)} ${esc(waistCm(p.it).label)}</title></circle>`).join('')}
   </svg></div>`;
 }
 function groupFamilies(items){
@@ -559,7 +1183,6 @@ function groupFamilies(items){
   const fams=[...m.values()];
   for(const f of fams){
     f.list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-    // 14日以内に別サイズを購入 → 交換の可能性
     for(let a=0;a<f.list.length;a++) for(let b=a+1;b<f.list.length;b++){
       const A=f.list[a],B=f.list[b]; if(!A.date||!B.date||A.size===B.size) continue;
       const days=(new Date(B.date)-new Date(A.date))/864e5;
@@ -570,64 +1193,252 @@ function groupFamilies(items){
 }
 function renderFamilies(all){
   const fams=groupFamilies(all.filter(i=>SIZE_GROUP[i.category])).sort((a,b)=>(b.list.at(-1).date||'').localeCompare(a.list.at(-1).date||''));
-  $('#famTable').innerHTML = `<tr><th>商品</th><th>カテゴリ</th><th>買ったサイズ（古い→新しい）</th><th>次に買うなら</th></tr>` + fams.map(f=>{
+  $('#famTable').innerHTML = `<thead><tr><th>商品</th><th>カテゴリ</th><th>買ったサイズ（古い→新しい）</th><th>次に買うなら</th></tr></thead><tbody>` + fams.map(f=>{
     const seq=[]; for(const i of f.list){ const s=sizeText(i); const last=seq.at(-1); if(last&&last.s===s) last.n++; else seq.push({s,n:1,d:i.date}); }
-    const next = f.exchange ? f.list.at(-1).size : f.list.at(-1).size;
-    return `<tr class="fam"><td>${esc(f.name)}<div class="note" style="margin:0">${esc(f.brand||'')}</div></td><td>${esc(f.cat)}</td>
-      <td>${seq.map(x=>`<span title="${fmtDate(x.d)}">${esc(x.s)}${x.n>1?`×${x.n}`:''}</span>`).join('<span class="arrow">→</span>')}
-      ${f.exchange?`<div class="warnbox" style="margin-top:4px">${esc(f.exchange)}</div>`:''}</td>
-      <td><span class="sizepill">${esc(sizeText(f.list.at(-1)))}</span></td></tr>`;
-  }).join('');
+    return `<tr class="fam"><td class="fn">${esc(f.name)}<span class="fb">${esc(f.brand||'')}</span></td><td class="fc">${esc(f.cat)}</td>
+      <td class="fs">${seq.map(x=>`<span title="${fmtDate(x.d)}">${esc(x.s)}${x.n>1?`×${x.n}`:''}</span>`).join('<span class="arrow">→</span>')}
+      ${f.exchange?`<div class="warnbox">${esc(f.exchange)}</div>`:''}</td>
+      <td class="fx"><span class="sizepill">${esc(sizeText(f.list.at(-1)))}</span></td></tr>`;
+  }).join('') + '</tbody>';
 }
 
-/* ---------- 購入履歴 ---------- */
 function renderHistory(){
   const list=[...ITEMS].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('#histTable').innerHTML = `<tr><th>日付</th><th>ブランド</th><th>商品</th><th>カラー</th><th>サイズ</th><th>購入場所</th><th>状態</th></tr>`+
-    list.map(i=>`<tr><td style="white-space:nowrap">${fmtDate(i.date)}</td><td>${esc(i.brand)}</td><td>${esc(i.name)}</td><td>${esc(i.colorName)}</td><td style="white-space:nowrap">${esc(sizeText(i))}</td><td>${esc(i.store||(i.source==='manual'?'手動追加':''))}</td><td>${i.status==='gone'?'手放した':'所有'}</td></tr>`).join('');
+  $('#histCount').textContent = `${list.length}件`;
+  $('#histTable').innerHTML = `<thead><tr><th>日付</th><th>ブランド</th><th>商品</th><th>カラー</th><th>サイズ</th><th>購入場所</th><th>状態</th></tr></thead><tbody>`+
+    list.map(i=>`<tr><td class="d">${fmtDate(i.date)}</td><td class="b">${esc(i.brand)}</td><td class="n">${esc(i.name)}</td><td class="c">${esc(i.colorName)}</td><td class="s">${esc(sizeText(i))}</td><td class="p">${esc(i.store||(i.source==='manual'?'手動で追加':''))}</td><td class="stt${i.status==='gone'?' gone':''}">${i.status==='gone'?'手放した':'所有'}</td></tr>`).join('') + '</tbody>';
 }
 
-/* ---------- バックアップ ---------- */
-function openMenu(){
-  $('#dlgBody').innerHTML = `<h3>データの保存と読み込み</h3>
-    <p class="note">データはこのブラウザの中だけに保存されています。ブラウザのデータを消すと消えるので、ときどき書き出しておくと安心です。別のPCやブラウザへ移すときも、書き出したファイルを読み込みます。</p>
-    <div class="acts" style="justify-content:flex-start">
-      <button class="btn primary" id="exportBtn">バックアップを書き出す</button>
-      <button class="btn" id="importBtn">バックアップを読み込む</button></div>
-    <div class="acts"><span class="sp"></span><button class="btn" id="closeMenu">閉じる</button></div>`;
-  $('#exportBtn').onclick=()=>{
-    const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),items:ITEMS},null,0)],{type:'application/json'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`wardrobe-backup-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href);
-  };
-  $('#importBtn').onclick=()=>$('#importInput').click();
-  $('#closeMenu').onclick=()=>$('#dlg').close();
-  $('#dlg').showModal();
+function exportBackup(){
+  const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),items:ITEMS},null,0)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`wardrobe-backup-${today()}.json`; document.body.append(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  toast('バックアップを書き出しました');
 }
-$('#importInput').addEventListener('change', async e=>{
+$('#restoreInput').addEventListener('change', async e=>{
   const file=e.target.files[0]; e.target.value=''; if(!file) return;
   try{
     const data=JSON.parse(await file.text()); const items=data.items; if(!Array.isArray(items)) throw 0;
     if(!confirm(`${items.length} 件を読み込みます。同じIDの服は上書きされます。よろしいですか？`)) return;
     for(const it of items) if(it&&it.id) await save(it);
-    buildFilters(); render(); $('#dlg').close(); toast(`${items.length} 件を読み込みました`);
+    buildFilters(); render(); toast(`${items.length} 件を読み込みました`);
   }catch{ toast('バックアップファイルを読めませんでした'); }
 });
 
-/* ---------- イベント ---------- */
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
-  for(const s of ['wardrobe','size','history']) $('#tab-'+s).hidden = s!==t.dataset.tab;
-  render();
+async function wardrobeBookmarklet(appUrl){
+  const ID = 'wardrobe-import-overlay';
+  const old = document.getElementById(ID); if (old) old.remove();
+  const box = document.createElement('div');
+  box.id = ID;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'マイワードローブへの取り込み');
+  box.style.cssText = 'position:fixed;top:16px;right:16px;z-index:2147483647;width:min(360px,calc(100vw - 32px));box-sizing:border-box;background:#fff;color:#000;border:1px solid #dadada;border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.18);padding:24px;font:14px/1.6 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;text-align:left;letter-spacing:0';
+  const title = document.createElement('p');
+  title.style.cssText = 'margin:0 0 8px;font-weight:700;font-size:16px;color:#000';
+  title.textContent = 'マイワードローブへ取り込み';
+  const msg = document.createElement('p');
+  msg.style.cssText = 'margin:0 0 16px;white-space:pre-wrap;color:#000';
+  const acts = document.createElement('div');
+  acts.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap';
+  const button = (label, primary) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.style.cssText = 'min-height:44px;padding:0 20px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;border:1px solid #000;margin:0;' + (primary ? 'background:#000;color:#fff' : 'background:#fff;color:#000');
+    return b;
+  };
+  const close = button('閉じる', false);
+  close.onclick = () => box.remove();
+  acts.append(close);
+  box.append(title, msg, acts);
+  document.body.append(box);
+  const say = t => { msg.textContent = t; };
+  const host = location.hostname;
+  if (!/(^|\.)(uniqlo\.com|gu-global\.com)$/.test(host)) {
+    say('ユニクロ・GU の購入履歴のページで押してください。ログインした状態で「購入履歴」を開いてから使います。');
+    return;
+  }
+  const brand = /(^|\.)gu-global\.com$/.test(host) ? 'GU' : 'UNIQLO';
+  const jst = s => { const n = Number(s); if (!n) return ''; return new Date((n > 1e12 ? n : n * 1000) + 9 * 3600 * 1000).toISOString().slice(0, 10); };
+  const items = [];
+  let offset = null, total = 0, guard = 0;
+  say('購入履歴を読み込んでいます…');
+  try {
+    for (;;) {
+      const url = location.origin + '/jp/api/commerce/v5/ja/purchases?limit=25' + (offset == null ? '' : '&offset=' + encodeURIComponent(offset));
+      const r = await fetch(url, { credentials: 'include', headers: { accept: 'application/json' } });
+      if (r.status === 401 || r.status === 403) throw new Error('login');
+      if (!r.ok) throw new Error('api');
+      const j = await r.json();
+      if (!j || j.status !== 'ok' || !j.result || !Array.isArray(j.result.items)) throw new Error('api');
+      const list = j.result.items, pg = j.result.pagination || {};
+      total = Number(pg.total) || total;
+      for (const p of list) {
+        const gender = p.sizeGender && p.sizeGender !== 'NO_GENDER' ? String(p.sizeGender) : '';
+        const label = String((p.size && p.size.name) || '');
+        const len = p.pld && p.pld.name && p.pld.name !== '-' ? String(p.pld.name) : '';
+        const img = p.image ? String(p.image) + (String(p.image).includes('?') ? '&' : '?') + 'width=600' : null;
+        items.push({ brand, name: String(p.ecName || ''), code: String(p.l1Id || ''), colorCode: String((p.color && p.color.displayCode) || ''),
+          colorName: String((p.color && p.color.name) || ''), size: gender ? gender + ' ' + label : label, gender, sizeLabel: label,
+          length: len, date: jst(p.orderedAt), store: String(p.storeName || ''), quantity: Number(p.quantity) || 1, image: img });
+      }
+      say(items.length + (total ? ' / ' + total : '') + ' 件を読み込みました…');
+      const next = pg.nextPageToken;
+      if (!list.length || (total && items.length >= total) || next == null || next === '' || String(next) === String(offset) || ++guard > 400) break;
+      offset = next;
+    }
+  } catch (e) {
+    say(e && e.message === 'login'
+      ? '購入履歴を読めませんでした。ログインしてから、購入履歴のページでもう一度押してください。'
+      : '購入履歴を読めませんでした。ログインしているか確かめてください。それでも読めないときはサイトの仕組みが変わった可能性があるので、購入履歴のページを PDF に保存して wardrobe.py で取り込んでください。');
+    return;
+  }
+  if (!items.length) { say('購入履歴が 0 件でした。ログインしているか確かめてください。'); return; }
+  const json = JSON.stringify({ app: 'wardrobe-import', version: 1, brand, items });
+  const web = /^https?:\/\//.test(appUrl);
+  const target = appUrl + '#import';
+  say(items.length + '件を集めました。' + (web ? '' : '\nコピーしたら、アプリのタブに戻って「購入履歴を取り込む」に貼り付けてください。'));
+  const go = button(web ? 'コピーしてアプリを開く' : 'コピーする', true);
+  acts.prepend(go);
+  go.onclick = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(json); ok = true; } catch (e) { ok = false; }
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = json;
+      ta.readOnly = true;
+      ta.style.cssText = 'display:block;width:100%;box-sizing:border-box;height:96px;margin:0 0 16px;font:12px/1.4 ui-monospace,Consolas,monospace;color:#000;background:#f4f4f4;border:1px solid #dadada;border-radius:8px;padding:8px';
+      box.insertBefore(ta, acts);
+      ta.focus();
+      ta.select();
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (!ok) {
+        say('自動でコピーできませんでした。下の欄の文字をすべてコピー（Ctrl+C／長押し）してから、アプリの「購入履歴を取り込む」に貼り付けてください。');
+        go.remove();
+        if (web) { const a = document.createElement('a'); a.href = target; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'アプリを開く'; a.style.cssText = 'color:#000;font-weight:700;align-self:center'; acts.prepend(a); }
+        return;
+      }
+    }
+    if (!web) { say('コピーしました。アプリのタブに戻り、「購入履歴を取り込む」で貼り付けてください。'); return; }
+    say('コピーしました。開いたアプリで「クリップボードから貼り付け」を押してください。');
+    const w = window.open(target, '_blank');
+    if (!w) location.href = target;
+  };
+}
+const appUrl = ()=>location.href.split(/[?#]/)[0];
+const bookmarkletHref = ()=>'javascript:' + encodeURIComponent(`void (${wardrobeBookmarklet.toString().replace(/\n\s*/g,'\n')})(${JSON.stringify(appUrl())})`);
+
+let importRows = [];
+function parseImport(text){
+  let data;
+  try{ data = JSON.parse(text); }catch{ throw new Error('貼り付けた内容を読めませんでした。ブックマークの「コピーしてアプリを開く」でコピーした内容を、そのまま貼り付けてください。'); }
+  if(!data || typeof data!=='object' || data.app!=='wardrobe-import' || !Array.isArray(data.items)) throw new Error('取り込みの形式ではありません。ブックマークでコピーした内容を、そのまま貼り付けてください。');
+  if(data.version!==1) throw new Error('この取り込みの形式には対応していません。');
+  if(!data.items.length) throw new Error('購入の記録が 0 件でした。購入履歴のページでログインしているか確かめてください。');
+  const ok = it=>it && typeof it.name==='string' && it.name.trim() && /^\d{4}-\d{2}-\d{2}$/.test(it.date||'') && (it.brand==='UNIQLO'||it.brand==='GU');
+  if(!data.items.every(ok)) throw new Error('購入の記録の形が違います（商品名・購入日・ブランドが足りません）。');
+  const str = v=>v==null?'':String(v);
+  const rows = data.items.map(it=>({ brand:it.brand, name:it.name.trim(), code:str(it.code), colorCode:str(it.colorCode), colorName:str(it.colorName),
+    gender:str(it.gender), sizeLabel:str(it.sizeLabel), size:str(it.size)||[str(it.gender),str(it.sizeLabel)].filter(Boolean).join(' '),
+    length:str(it.length), date:it.date, store:str(it.store), discontinued:false,
+    image: typeof it.image==='string' && /^(https:\/\/|data:image\/)/.test(it.image) ? it.image : null, imageApprox:false }));
+  for(const it of rows){
+    if(it.image) continue;
+    for(const same of [true,false]){
+      const src = rows.find(o=>o.image && o.code===it.code && (!same || o.colorCode===it.colorCode));
+      if(src){ it.image=src.image; it.imageApprox=!same; break; }
+    }
+  }
+  rows.sort((a,b)=>b.date.localeCompare(a.date));
+  const seen = {};
+  for(const it of rows){
+    const base = [it.brand,it.code,it.colorCode,it.size,it.length,it.date].join('|');
+    seen[base] = (seen[base]||0)+1;
+    it.id = `${base}|${seen[base]}`;
+  }
+  return rows;
+}
+function previewImport(){
+  const text = $('#impText').value.trim();
+  const err = $('#impErr'), info = $('#impInfo');
+  importRows = [];
+  err.hidden = true; err.textContent = ''; info.innerHTML = ''; $('#impGo').disabled = true;
+  if(!text) return;
+  try{
+    const rows = parseImport(text);
+    const have = new Set(ITEMS.map(i=>i.id));
+    importRows = rows.filter(r=>!have.has(r.id) && !REMOVED.has(r.id));
+    info.innerHTML = `新しく追加<b class="num">${importRows.length}</b>件／取り込み済み<b class="num">${rows.length-importRows.length}</b>件`;
+    $('#impGo').disabled = !importRows.length;
+  }catch(e){ err.textContent = e.message; err.hidden = false; }
+}
+function openImport(){
+  $('#bmLink').href = bookmarkletHref();
+  $('#impText').value = ''; previewImport();
+  openDlg($('#importDlg'));
+}
+$('#impText').addEventListener('input', previewImport);
+$('#impPaste').onclick = async ()=>{
+  try{ const t = await navigator.clipboard.readText(); if(t){ $('#impText').value = t; previewImport(); } }
+  catch{ toast('クリップボードを読めませんでした。欄に貼り付けてください'); $('#impText').focus(); }
+};
+$('#impGo').onclick = async ()=>{
+  const rows = importRows; if(!rows.length) return;
+  $('#impGo').disabled = true;
+  const fresh = rows.map(fromSeed);
+  for(const it of fresh){ if(!memoryOnly) await putItem(it); ITEMS.push(it); }
+  importRows = [];
+  closeDlg($('#importDlg')); buildFilters(); render(); toast(`${fresh.length} 件を追加しました`);
+};
+$('#bmLink').addEventListener('click', e=>{ e.preventDefault(); toast('このボタンはブックマークバーへドラッグして登録します'); });
+$('#bmCopy').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(bookmarkletHref()); toast('ブックマーク用のコードをコピーしました'); }
+  catch{ toast('コピーできませんでした'); }
+};
+
+function closeMenu(focus){ const m=$('#menu'); if(m.hidden) return; m.hidden=true; $('#menuBtn').setAttribute('aria-expanded',false); if(focus) $('#menuBtn').focus(); }
+function setQuery(v, from){ state.q = v; $$('.qin').forEach(i=>{ if(i!==from) i.value=v; }); renderList(); }
+$$('.qin').forEach(i=>i.addEventListener('input', ()=>setQuery(i.value, i)));
+
+document.addEventListener('click', e=>{
+  const t = e.target;
+  const opt = t.closest('.opt[data-f], .chip[data-f]');
+  if(opt){
+    const s=state.f[opt.dataset.f], v=opt.dataset.v; s.has(v)?s.delete(v):s.add(v);
+    const host = opt.closest('#sheetFacets, #sideFacets');
+    renderList();
+    if(host){ const n=host.querySelector(`[data-f="${opt.dataset.f}"][data-v="${CSS.escape(v)}"]`); n && n.focus(); }
+    return;
+  }
+  if(t.closest('[data-clear], [data-clear-all]')){ FACETS.forEach(([f])=>state.f[f].clear()); if(t.closest('[data-clear-all]')){ state.q=''; $$('.qin').forEach(i=>i.value=''); } renderList(); return; }
+  const st = t.closest('[data-status]');
+  if(st){ state.status=st.dataset.status; const host=st.closest('#sheetFacets, #sideFacets'); renderList(); if(host){ const n=host.querySelector(`[data-status="${st.dataset.status}"]`); n && n.focus(); } return; }
+  const card = t.closest('.card a');
+  if(card && !e.metaKey && !e.ctrlKey && !e.shiftKey){ e.preventDefault(); openDetail(card.dataset.id); return; }
+  const vb = t.closest('.views button'); if(vb){ setView(vb.dataset.view); return; }
+  const so = t.closest('[data-sort]'); if(so){ state.sort=so.dataset.sort; renderSort(); renderGrid(); writeURL(); closeDlg($('#sortSheet')); return; }
+  const tab = t.closest('[data-tab]');
+  if(tab){ applyTab(tab.dataset.tab); render(); window.scrollTo(0,0); return; }
+  if(t.closest('[data-add]')){ openForm(null, []); return; }
+  if(t.closest('[data-open-import]')){ openImport(); return; }
+  const mb = t.closest('#menuBtn'), menu = $('#menu');
+  if(mb){ const open=menu.hidden; menu.hidden=!open; menu.classList.toggle('open',open); mb.setAttribute('aria-expanded',open); if(open) menu.querySelector('button').focus(); return; }
+  const mi = t.closest('#menu button');
+  if(mi){
+    closeMenu(false);
+    if(mi.dataset.menu==='import') openImport();
+    if(mi.dataset.menu==='export') exportBackup();
+    if(mi.dataset.menu==='restore') $('#restoreInput').click();
+    return;
+  }
+  if(!menu.hidden && !t.closest('#menu')) closeMenu(false);
 });
-$('#q').oninput=e=>{state.q=e.target.value; renderGrid();};
-$('#fBrand').onchange=e=>{state.brand=e.target.value; renderGrid();};
-$('#fStatus').onchange=e=>{state.status=e.target.value; renderGrid();};
-$('#fSort').onchange=e=>{state.sort=e.target.value; renderGrid();};
-$('#catChips').onclick=e=>{const c=e.target.closest('.chip'); if(c){state.cat=c.dataset.cat; renderGrid();}};
-$('#grid').onclick=e=>{const c=e.target.closest('.card'); if(c) openDetail(c.dataset.ids.split('\n'));};
-$('#addBtn').onclick=()=>openForm(null,[]);
-$('#menuBtn').onclick=openMenu;
-$('#dlg').addEventListener('click',e=>{ if(e.target===$('#dlg')) $('#dlg').close(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('#menu').hidden) closeMenu(true); });
+document.addEventListener('toggle', e=>{ const d=e.target.closest && e.target.closest('details.facet'); if(d) openState[d.dataset.facet]=d.open; }, true);
+$('#sortSel').onchange = e=>{ state.sort=e.target.value; renderSort(); renderGrid(); writeURL(); };
+$('#mFilter').onclick = ()=>{ $('#sheetFacets').innerHTML = facetHTML(); openDlg($('#filterSheet')); };
+$('#mSort').onclick = ()=>openDlg($('#sortSheet'));
+syncViewButtons();
 init();
 </script>
 </body>
