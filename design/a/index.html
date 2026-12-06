@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>マイワードローブ（A案 ショーウィンドウ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+/* ===== A案 リッチ「ショーウィンドウ」 ===== */
+:root{
+  --floor:#E7E3DC;          /* 床石：地 */
+  --glass:rgba(250,248,244,.72); /* ガラス：浮いた面 */
+  --glass-solid:#F3F0EB;    /* ガラスの不透明版（透過を切る設定・濃くなったとき） */
+  --ink:#1B1A18;            /* 墨：文字 */
+  --ink-2:#5A5650;          /* 墨の弱：補足の文字（床石・撮影台の上で 4.5:1 以上） */
+  --brass:#9C7A45;          /* 真鍮：強調 */
+  --on-brass:#100E0B;       /* 真鍮の上の文字（墨よりわずかに濃くして 4.5:1 を確保） */
+  --stage:#D9D4CB;          /* 撮影台：写真の背景 */
+  --surface:#F3F0EB;        /* 不透明の面（シート・詳細） */
+  --line:rgba(27,26,24,.14);
+  --scrim:rgba(22,20,17,.46);
+  --shadow:0 18px 48px rgba(30,24,16,.18);
+  --serif:"Bodoni Moda","Zen Kaku Gothic New",serif;
+  --sans:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  --ease:cubic-bezier(0.2,0,0,1);
+  --ease-out:cubic-bezier(0.05,0.7,0.1,1);
+  --ease-in:cubic-bezier(0.3,0,1,1);
+  --tabbar-h:64px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --floor:#16171A; --glass:rgba(28,30,34,.66); --glass-solid:#1E2024; --ink:#EDEAE4; --ink-2:#A9A59D;
+    --brass:#C9A66B; --on-brass:#16171A; --stage:#24262B; --surface:#1D1F23;
+    --line:rgba(237,234,228,.14); --scrim:rgba(0,0,0,.6); --shadow:0 18px 48px rgba(0,0,0,.5);
+  }
+}
+/* 透過を切る設定・backdrop-filter 非対応では不透明の地色 */
+@media (prefers-reduced-transparency: reduce){ :root{ --glass:var(--glass-solid); } .glass{ backdrop-filter:none!important; -webkit-backdrop-filter:none!important; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){ :root{ --glass:var(--glass-solid); } }
+
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 16px/1.7 var(--sans);font-optical-sizing:auto;
+  padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom));overflow-x:hidden}
+@media (min-width:768px){ body{padding-bottom:0} }
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums tabular-nums;font-weight:400}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--surface);padding:8px 12px}
+.skip:focus{top:8px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ===== ガラスのヘッダー（ぼかし 1 層目） ===== */
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15)}
+.hdr{position:sticky;top:0;z-index:20;--p:0}
+.hdr::before{content:"";position:absolute;inset:0;background:var(--glass-solid);opacity:calc(var(--p) * .7);pointer-events:none}
+.hdr::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line);opacity:var(--p)}
+.hdr > *{position:relative}
+.hdr.shadowed{box-shadow:0 6px 24px rgba(20,16,10,calc(var(--p) * .12))}
+.bar1{display:flex;align-items:center;gap:8px;padding:8px 8px 4px 16px;min-height:52px}
+.mast{margin:0;font:400 28px/1 var(--serif);letter-spacing:.01em;flex:1;min-width:0}
+.mast span[aria-hidden]{display:block;padding-top:2px}
+.tabs{display:none;gap:4px}
+.tab{background:none;border:0;padding:12px 14px 10px;font-weight:700;font-size:15px;color:var(--ink-2);position:relative}
+.tab[aria-current=page]{color:var(--ink)}
+.tab[aria-current=page]::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:15px;white-space:nowrap;transition:background-color 90ms}
+.btn:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.btn.primary{background:var(--brass);color:var(--on-brass);border-color:transparent}
+.btn.primary:hover{background:color-mix(in srgb,var(--brass) 88%,var(--ink))}
+.btn-add{display:none}
+.icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink)}
+.icon-btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+@media (min-width:768px){
+  .bar1{padding:10px 16px 6px 24px;gap:16px}
+  .mast{flex:0 0 auto;font-size:32px;margin-right:12px}
+  .tabs{display:flex;flex:1}
+  .btn-add{display:inline-flex}
+}
+
+/* メニュー */
+.menu-wrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:260px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;z-index:40}
+.menu[hidden]{display:none}
+.menu button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:none;border:0;padding:12px 14px;border-radius:10px;font-size:15px}
+.menu button:hover,.menu button:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
+
+/* ===== 絞り込みのバー ===== */
+.bar2{display:flex;align-items:center;gap:8px;padding:4px 8px 8px 12px;min-width:0}
+@media (min-width:768px){ .bar2{padding:4px 16px 10px 24px;gap:12px} }
+.fbtn{flex:none}
+.fbtn .badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--brass);color:var(--on-brass);font:500 14px/1 var(--serif)}
+.fbtn .badge[hidden]{display:none}
+.fbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.chev{transition:transform 160ms var(--ease)}
+.qcolors{display:none;gap:4px;align-items:center;flex:none}
+@media (min-width:1024px){ .qcolors{display:flex} }
+.dot{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22);flex:none;display:inline-block}
+@media (prefers-color-scheme: dark){ .dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)} .cbar i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)} }
+.dotbtn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;background:none;padding:0;position:relative}
+.dotbtn[aria-pressed=true]::after{content:"";position:absolute;inset:2px;border-radius:50%;border:2px solid var(--brass)}
+.chips{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px;mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chips:empty{display:none}
+@media (max-width:767.98px){ .bar2{flex-wrap:wrap;row-gap:6px} .fbtn{margin-right:auto} .chips{order:5;flex:1 0 100%} }
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 12px;border-radius:999px;border:1.5px solid var(--brass);background:transparent;font-size:14px;font-weight:700;white-space:nowrap;flex:none}
+.chip .x{display:grid;place-items:center;width:22px;height:22px;border-radius:50%}
+.chip:hover .x{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.chip .dot{width:14px;height:14px}
+.clear{background:none;border:0;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;padding:6px 8px;flex:none}
+.count{flex:none;font-size:14px;color:var(--ink);display:none}
+.count .num{font-size:20px;margin-right:2px}
+@media (min-width:768px){ .count{display:block} }
+.views{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:2px}
+.views button{display:grid;place-items:center;width:38px;height:34px;border:0;border-radius:999px;background:none;color:var(--ink-2)}
+.views button[aria-pressed=true]{background:var(--brass);color:var(--on-brass)}
+
+/* ===== 集計 ===== */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px;align-items:start;padding:14px 16px 16px}
+.st{display:flex;flex-direction:column;min-width:0}
+.st .num{font-size:34px;line-height:1}
+.st .num small{font-size:20px;color:var(--ink-2);margin:0 2px}
+.st .lbl{font-size:13px;line-height:1.5;color:var(--ink-2);margin-top:6px}
+.st.colors{grid-column:1/-1}
+.cbar{display:flex;gap:2px;height:8px;margin-top:6px}
+.cbar i{display:block;height:100%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+@media (min-width:768px){ .stats{grid-template-columns:repeat(3,auto) 1fr;padding:18px 24px 20px;gap:4px 36px} .st .lbl{white-space:nowrap} .st.colors{grid-column:auto;align-self:end} }
+
+/* ===== 写真の格子 ===== */
+.grid{list-style:none;margin:0;padding:0;display:grid;gap:2px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.grid[data-view=large]{--cols:1}
+.grid[data-view=small]{--cols:3}
+.grid[data-view=list]{--cols:1}
+@media (min-width:600px){ .grid[data-view=large]{--cols:2} .grid[data-view=small]{--cols:4} }
+@media (min-width:1024px){ .grid[data-view=large]{--cols:3} .grid[data-view=small]{--cols:6} .grid[data-view=list]{--cols:2} }
+.tile{display:block;position:relative;color:inherit;text-decoration:none;background:var(--stage)}
+.tile:focus-visible{outline-offset:-3px;border-radius:0}
+.ph{aspect-ratio:3/4;background:var(--stage);display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.cap{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;padding:10px 16px 12px;background:var(--glass)}
+.cap .nm{font-weight:700;font-size:15px;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap .meta{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.5;min-width:0;overflow:hidden;white-space:nowrap}
+.cap .meta .dot{width:11px;height:11px}
+.cap .meta .sep{width:1px;height:11px;background:var(--line);margin:0 2px;flex:none}
+.cap .sz{grid-column:2;grid-row:1/3;font-size:32px;line-height:.95;text-align:right}
+.cap .sz .qty{display:block;font-size:15px;line-height:1.2;margin-top:2px;color:var(--ink)}
+.tile:hover .cap{background:color-mix(in srgb,var(--glass-solid) 92%,transparent);transition:background-color 80ms}
+.gone .ph img{opacity:.45}
+.gone-tag{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 5px;flex:none}
+/* 小さい写真 */
+.grid[data-view=small] .cap{padding:4px 8px 5px;grid-template-columns:1fr;background:var(--glass)}
+.grid[data-view=small] .cap .nm,.grid[data-view=small] .cap .meta{display:none}
+.grid[data-view=small] .cap .sz{grid-column:1;grid-row:1;font-size:18px;text-align:left;display:flex;justify-content:space-between;align-items:baseline}
+.grid[data-view=small] .cap .sz .qty{display:inline;font-size:13px;margin:0}
+/* リスト */
+.grid[data-view=list] .tile{display:grid;grid-template-columns:72px minmax(0,1fr);background:var(--surface);align-items:center}
+.grid[data-view=list] .ph{width:72px}
+.grid[data-view=list] .cap{position:static;background:none;padding:8px 16px}
+.grid[data-view=list] .cap .sz{font-size:26px}
+.grid[data-view=list] .cap .meta .date{display:inline}
+.cap .meta .date{display:none}
+
+.empty{padding:56px 24px;text-align:center}
+.empty p{margin:0 0 16px}
+
+/* ===== 下のタブバー（スマホ、ぼかし 2 層目） ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:stretch;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;font-size:12px;min-height:52px}
+.tabbar .tab[aria-current=page]::after{left:30%;right:30%;bottom:0}
+.tabbar .add{flex:none;align-self:center;min-height:48px;padding:0 18px;margin-left:4px}
+@media (min-width:768px){ .tabbar{display:none} }
+
+/* ===== 絞り込みの面（PC はバーの下に開く／スマホは下のシート） ===== */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:30;opacity:0;transition:opacity 300ms var(--ease)}
+.scrim.on{opacity:1}
+.scrim[hidden]{display:none}
+.fpanel{position:fixed;z-index:31;background:var(--surface);color:var(--ink);display:flex;flex-direction:column}
+.fpanel[hidden]{display:none}
+.fp-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 0 20px}
+.fp-head h2{margin:0;font-size:18px}
+.fp-body{overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 12px;display:grid;gap:18px}
+.fp-foot{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.fp-foot .btn.primary{flex:1;max-width:260px}
+.fgroup h3{margin:0 0 8px;font-size:14px;color:var(--ink-2);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:700}
+.opt .n{font-size:16px;color:var(--ink-2)}
+.opt[aria-pressed=true]{border:1.5px solid var(--brass);background:color-mix(in srgb,var(--brass) 14%,transparent)}
+.opt[aria-pressed=true] .n{color:var(--ink)}
+.opt:disabled{opacity:.4;cursor:default}
+.opt .dot{width:16px;height:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--brass);color:var(--on-brass)}
+.row2{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+select.sel{min-height:38px;border:1px solid var(--line);border-radius:999px;background:transparent;padding:0 14px;font-weight:700;font-size:14px}
+select.sel option{background:var(--surface);color:var(--ink)}
+@media (max-width:767.98px){
+  .fpanel{left:0;right:0;bottom:0;max-height:86dvh;border-radius:20px 20px 0 0;box-shadow:var(--shadow);transform:translateY(100%);transition:transform 360ms var(--ease-out)}
+  .fpanel.on{transform:none}
+  .fpanel.closing{transition:transform 260ms var(--ease-in)}
+  .fp-grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+}
+@media (min-width:768px){
+  .fpanel{left:24px;right:24px;top:var(--hdr-h,120px);max-height:calc(100dvh - var(--hdr-h,120px) - 24px);border-radius:0 0 18px 18px;box-shadow:var(--shadow);opacity:0;transform:translateY(-8px);transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
+  .fpanel.on{opacity:1;transform:none}
+  .fp-grab{display:none}
+  .fp-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px;padding-top:8px}
+  .fp-body .wide{grid-column:1/-1}
+}
+@media (min-width:1100px){ .fp-body{grid-template-columns:repeat(4,minmax(0,1fr))} }
+
+/* ===== 服の詳細 ===== */
+.detail{position:fixed;inset:0;z-index:50;display:grid;place-items:center;view-transition-name:dpanel}
+.detail[hidden]{display:none}
+.d-scrim{position:absolute;inset:0;background:var(--scrim)}
+.d-panel{position:relative;background:var(--surface);width:100%;height:100%;overflow-y:auto;overscroll-behavior:contain;outline:none}
+.d-photo{position:relative}
+.d-stage{position:relative;aspect-ratio:3/4;background:var(--stage);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.d-stage:active{cursor:grabbing}
+.d-track{position:absolute;inset:0;will-change:transform}
+.d-slide{position:absolute;inset:0;display:grid;place-items:center}
+.d-slide:nth-child(1){transform:translateX(-100%)}
+.d-slide:nth-child(3){transform:translateX(100%)}
+.d-slide img{width:100%;height:100%;object-fit:contain;display:block;-webkit-user-drag:none;pointer-events:none}
+.d-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 8px 0;pointer-events:none}
+.d-top > *{pointer-events:auto}
+.round{background:var(--glass-solid);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.round:hover{background:var(--glass-solid)}
+.d-count{font-size:17px;background:var(--glass-solid);padding:4px 12px;border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.d-nav{position:absolute;bottom:12px}
+.d-nav.prev{left:8px}.d-nav.next{right:8px}
+.d-nav:disabled{opacity:.35;cursor:default}
+.d-info{padding:20px 20px 32px;display:grid;gap:20px;transition:opacity 160ms var(--ease)}
+.d-info.fade{opacity:0;transition:none}
+.d-headline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:end}
+.d-name{margin:0;font-size:24px;line-height:1.4;font-weight:700}
+.d-brand{font-size:14px;color:var(--ink-2)}
+.d-size{grid-column:2;grid-row:1/3;text-align:right;line-height:.9}
+.d-size .num{font-size:64px;display:block}
+.d-size small{font-size:13px;color:var(--ink-2)}
+.d-facts{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0;font-size:15px}
+.d-facts dt{color:var(--ink-2)}
+.d-facts dd{margin:0;display:flex;align-items:center;gap:8px}
+.d-facts .dot{width:14px;height:14px}
+.d-sec h3{margin:0 0 8px;font-size:15px;display:flex;align-items:baseline;gap:8px}
+.d-sec h3 .num{font-size:22px}
+.buys{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.buy{background:var(--floor);padding:12px 14px;display:grid;gap:10px}
+.buy-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.buy-top .num{font-size:20px}
+.buy-top span:last-child{font-size:13px;color:var(--ink-2)}
+.buy-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.fit{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin:0}
+.fit legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fit label{position:relative}
+.fit input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.fit span{display:block;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:700;min-height:32px}
+.fit input:checked + span{background:var(--brass);color:var(--on-brass)}
+.fit input:focus-visible + span{outline:2px solid var(--brass);outline-offset:2px}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;position:relative}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .track{width:40px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:background-color 160ms var(--ease);box-shadow:inset 0 0 0 1px var(--line)}
+.sw .track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform 160ms var(--ease)}
+.sw input:checked + .track{background:var(--brass)}
+.sw input:checked + .track::after{transform:translateX(16px)}
+.sw input:focus-visible + .track{outline:2px solid var(--brass);outline-offset:2px}
+.d-actions{display:flex;flex-wrap:wrap;gap:8px}
+.d-actions .del{margin-left:auto;text-decoration:underline;text-underline-offset:3px;border:0}
+.confirm{background:var(--floor);padding:14px;display:grid;gap:10px}
+.confirm p{margin:0}
+.confirm div{display:flex;gap:8px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--ink-2);margin:0}
+@media (min-width:900px){
+  .detail{padding:24px}
+  .d-panel{width:min(1120px,100%);height:min(calc(100dvh - 48px),800px);display:grid;grid-template-columns:auto minmax(0,1fr);overflow:hidden;box-shadow:var(--shadow);border-radius:4px}
+  .d-photo{height:100%;aspect-ratio:3/4}
+  .d-stage{height:100%}
+  .d-nav{bottom:auto;top:calc(50% - 22px)}
+  .d-info{overflow-y:auto;padding:64px 36px 36px;align-content:start}
+  .d-top{left:auto;right:8px;width:calc(100% - 16px)}
+  .d-name{font-size:28px}
+}
+
+/* ===== その他の画面 ===== */
+.page{padding:20px 16px 40px;max-width:1100px}
+@media (min-width:768px){ .page{padding:28px 24px 48px} }
+.page h2{font-size:22px;margin:0 0 6px}
+.recs{display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:16px}
+.rec{background:var(--surface);padding:18px 20px}
+.rec h3{margin:0;font-size:15px;color:var(--ink-2)}
+.rec .num{font-size:56px;line-height:1.1;display:block}
+.hist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:2px}
+.hist li{background:var(--surface);display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 16px 6px 6px}
+.hist .ph{width:56px}
+.hist .num{font-size:20px}
+.month{font:400 26px/1 var(--serif);margin:24px 0 6px}
+
+/* ダイアログ（取り込み） */
+dialog.imp{border:0;padding:0;background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:var(--shadow);width:min(520px,calc(100% - 32px))}
+dialog.imp::backdrop{background:var(--scrim)}
+.imp-in{padding:20px;display:grid;gap:14px}
+.imp h2{margin:0;font-size:20px}
+.drop{border:1.5px dashed color-mix(in srgb,var(--ink) 40%,transparent);border-radius:12px;padding:28px 16px;text-align:center;display:grid;gap:10px;justify-items:center}
+.drop.over{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 10%,transparent)}
+.drop p{margin:0}
+.imp-foot{display:flex;justify-content:flex-end}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:var(--ink);color:var(--floor);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease),transform 200ms var(--ease);z-index:80;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (min-width:768px){ .toast{bottom:24px} }
+
+/* ===== View Transitions（一覧の写真 → 詳細） ===== */
+::view-transition-group(hero){animation-duration:520ms;animation-timing-function:var(--ease)}
+::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover;animation-duration:520ms}
+::view-transition-group(root){animation-duration:420ms}
+::view-transition-old(dpanel){animation:vt-fade-out 240ms var(--ease-in) both}
+::view-transition-new(dpanel){animation:vt-fade-in 420ms var(--ease-out) both}
+@keyframes vt-fade-in{from{opacity:0}}
+@keyframes vt-fade-out{to{opacity:0}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition-duration:0ms!important;animation-duration:0ms!important}
+  .d-track.anim{transition-duration:120ms!important} /* 指に付いてくる動きの着地だけ短く残す */
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#grid">一覧へ移動</a>
+
+<header class="hdr glass" id="hdr">
+  <div class="bar1">
+    <h1 class="mast"><span aria-hidden="true" lang="en">Wardrobe</span><span class="vh">マイワードローブ</span></h1>
+    <nav class="tabs" aria-label="画面">
+      <button class="tab" data-tab="wardrobe" aria-current="page">ワードローブ</button>
+      <button class="tab" data-tab="size">適正サイズ</button>
+      <button class="tab" data-tab="history">購入履歴</button>
+    </nav>
+    <button class="btn primary btn-add" data-act="add"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>服を追加</button>
+    <div class="menu-wrap">
+      <button class="icon-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" aria-label="メニュー">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg>
+      </button>
+      <div class="menu" id="menu" role="menu" hidden>
+        <button role="menuitem" data-act="import"><svg class="i" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M12 11v7 M9 15l3 3 3-3"/></svg>購入履歴 PDF を取り込む</button>
+        <hr>
+        <button role="menuitem" data-act="export"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4 M8 8l4-4 4 4 M5 14v6h14v-6"/></svg>バックアップを書き出す</button>
+        <button role="menuitem" data-act="restore"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11 M8 11l4 4 4-4 M5 14v6h14v-6"/></svg>バックアップを読み込む</button>
+      </div>
+    </div>
+  </div>
+  <div class="bar2" id="fbar">
+    <button class="btn fbtn" id="fbtn" aria-expanded="false" aria-controls="fpanel">
+      <svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>絞り込み<span class="badge" id="fbadge" hidden></span>
+      <svg class="i chev" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="qcolors" id="qcolors" role="group" aria-label="色で絞り込む"></div>
+    <div class="chips" id="chips" aria-label="選んだ条件" role="group"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="views" role="group" aria-label="写真の大きさ" id="views">
+      <button data-view="large" aria-pressed="true" title="大きい写真"><span class="vh">大きい写真</span><svg class="i" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="1"/></svg></button>
+      <button data-view="small" aria-pressed="false" title="小さい写真"><span class="vh">小さい写真</span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="4.5" height="6"/><rect x="10" y="4" width="4.5" height="6"/><rect x="16" y="4" width="4.5" height="6"/><rect x="4" y="13" width="4.5" height="6"/><rect x="10" y="13" width="4.5" height="6"/><rect x="16" y="13" width="4.5" height="6"/></svg></button>
+      <button data-view="list" aria-pressed="false" title="リスト"><span class="vh">リスト</span><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="4" height="4"/><rect x="4" y="15" width="4" height="4"/><path d="M11 7h9M11 17h9"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section id="v-wardrobe">
+    <div class="stats" id="stats" aria-label="集計"></div>
+    <ul class="grid" id="grid" data-view="large" aria-label="服の一覧"></ul>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+  <section id="v-size" class="page" hidden></section>
+  <section id="v-history" class="page" hidden></section>
+</main>
+
+<nav class="tabbar glass" id="tabbar" aria-label="画面">
+  <button class="tab" data-tab="wardrobe" aria-current="page"><svg class="i" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .6-2 1.6V10L3.5 16.5c-.8.6-.4 1.5.5 1.5h16c.9 0 1.3-.9.5-1.5L12 10"/></svg>ワードローブ</button>
+  <button class="tab" data-tab="size"><svg class="i" viewBox="0 0 24 24"><path d="M3 9h18v6H3z M7 9v3 M11 9v3 M15 9v3 M19 9v3"/></svg>適正サイズ</button>
+  <button class="tab" data-tab="history"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/></svg>購入履歴</button>
+  <button class="btn primary add" data-act="add"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>追加</button>
+</nav>
+
+<div class="scrim" id="fscrim" hidden></div>
+<section class="fpanel" id="fpanel" role="dialog" aria-modal="false" aria-labelledby="fp-title" hidden>
+  <div class="fp-grab" aria-hidden="true"></div>
+  <div class="fp-head"><h2 id="fp-title">絞り込み</h2><button class="icon-btn" data-fclose aria-label="絞り込みを閉じる"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fp-body" id="fpbody"></div>
+  <div class="fp-foot"><button class="clear" data-clear>すべて解除</button><button class="btn primary" data-fclose id="fshow">表示する</button></div>
+</section>
+
+<div class="detail" id="detail" hidden>
+  <div class="d-scrim" data-close></div>
+  <div class="d-panel" id="dpanel" role="dialog" aria-modal="true" aria-labelledby="d-name" tabindex="-1">
+    <div class="d-photo">
+      <div class="d-stage" id="dstage"><div class="d-track" id="dtrack"><div class="d-slide"></div><div class="d-slide"></div><div class="d-slide"></div></div></div>
+      <div class="d-top">
+        <button class="icon-btn round" data-close aria-label="詳細を閉じる"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span class="d-count num" id="dcount"></span>
+      </div>
+      <button class="icon-btn round d-nav prev" id="dprev" aria-label="前の服"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="icon-btn round d-nav next" id="dnext" aria-label="次の服"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="d-info" id="dinfo"></div>
+  </div>
+</div>
+
+<dialog class="imp" id="impDlg" aria-labelledby="imp-title">
+  <form method="dialog" class="imp-in">
+    <h2 id="imp-title">購入履歴 PDF を取り込む</h2>
+    <p class="note" style="font-size:14px">ユニクロ・GU のオンラインストアの「購入履歴」を PDF で保存したファイルから、服と購入日・サイズを読み込みます。</p>
+    <div class="drop" id="drop">
+      <svg class="i" viewBox="0 0 24 24" style="width:32px;height:32px"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M12 11v7 M9 15l3 3 3-3"/></svg>
+      <p>PDF をここにドロップ</p>
+      <label class="btn"><input type="file" accept="application/pdf" multiple class="vh" id="impFile">ファイルを選ぶ</label>
+      <p class="note" id="impMsg" aria-live="polite"></p>
+    </div>
+    <div class="imp-foot"><button class="btn" value="close">閉じる</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../data.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const TODAY = new Date('2026-12-05');
+
+/* ---------- データ ---------- */
+const items = window.DEMO.map(o => ({...o}));
+const COLOR_ORDER = Object.keys(window.DEMO_HEX);
+const CAT_ORDER = ['Tシャツ・カットソー','シャツ','ニット','スウェット','アウター','ボトムス','セットアップ・ルームウェア','下着','靴下'];
+const TOPS = new Set(['Tシャツ・カットソー','シャツ','ニット','スウェット']);
+const SIZE_ORDER = s => { const a = ['XS','S','M','L','XL','XXL'].indexOf(s); if (a >= 0) return a; const n = parseFloat(s); return isNaN(n) ? 999 : 100 + n; };
+const st = { cat:new Set(), color:new Set(), brand:new Set(), size:new Set(), status:'own', sort:'new', view:'large', tab:'wardrobe' };
+const FACETS = [['cat','category','カテゴリ'],['color','colorName','色'],['brand','brand','ブランド'],['size','size','サイズ']];
+const fmtDate = d => d.replaceAll('-', '.');
+
+function pass(it, skip){
+  if (st.status !== 'all' && it.status !== st.status) return false;
+  for (const [k, f] of FACETS) if (k !== skip && st[k].size && !st[k].has(it[f])) return false;
+  return true;
+}
+function groupsOf(list){
+  const m = new Map();
+  for (const it of list){
+    const key = [it.name, it.colorName, it.size, it.brand].join('|');
+    if (!m.has(key)) m.set(key, {key, id:it.id, items:[], ...it});
+    m.get(key).items.push(it);
+  }
+  const gs = [...m.values()];
+  for (const g of gs){ g.dates = g.items.map(i => i.date).sort(); g.gone = g.items.every(i => i.status === 'gone'); }
+  const cmp = {
+    new:(a,b) => b.dates.at(-1).localeCompare(a.dates.at(-1)),
+    old:(a,b) => a.dates[0].localeCompare(b.dates[0]),
+    cat:(a,b) => CAT_ORDER.indexOf(a.category) - CAT_ORDER.indexOf(b.category) || a.name.localeCompare(b.name, 'ja'),
+    color:(a,b) => COLOR_ORDER.indexOf(a.colorName) - COLOR_ORDER.indexOf(b.colorName) || a.name.localeCompare(b.name, 'ja'),
+  }[st.sort];
+  return gs.sort(cmp);
+}
+const visible = () => items.filter(i => pass(i));
+let groups = [];
+
+/* ---------- 集計 ---------- */
+function renderStats(){
+  const own = items.filter(i => i.status === 'own');
+  const tops = own.filter(i => TOPS.has(i.category)).length, bottoms = own.filter(i => i.category === 'ボトムス').length;
+  const yearAgo = new Date(TODAY); yearAgo.setFullYear(yearAgo.getFullYear() - 1);
+  const year = own.filter(i => new Date(i.date) >= yearAgo).length;
+  const cc = {}; own.forEach(i => cc[i.colorName] = (cc[i.colorName] || 0) + 1);
+  const cs = Object.entries(cc).sort((a,b) => b[1] - a[1]);
+  $('#stats').innerHTML = `
+    <div class="st"><span class="num">${own.length}</span><span class="lbl">持っている服</span></div>
+    <div class="st"><span class="num">${tops}<small>/</small>${bottoms}</span><span class="lbl">トップス／ボトムス</span></div>
+    <div class="st"><span class="num">${year}</span><span class="lbl">この1年で買った</span></div>
+    <div class="st colors"><div class="cbar" role="img" aria-label="色の割合：${cs.map(([c,n]) => `${c} ${n}点`).join('、')}">${cs.map(([c,n]) => `<i style="--c:${window.DEMO_HEX[c]};flex:${n}" title="${c} ${n}点"></i>`).join('')}</div><span class="lbl">色の割合</span></div>`;
+}
+
+/* ---------- 一覧 ---------- */
+function tileHTML(g){
+  const q = g.items.length > 1 ? `<span class="qty num">×${g.items.length}</span>` : '';
+  const label = `${g.name}、${g.colorName}、サイズ ${g.size}${g.items.length > 1 ? `、${g.items.length}着` : ''}${g.gone ? '、手放した' : ''}`;
+  return `<li><a class="tile${g.gone ? ' gone' : ''}" href="?detail=${g.id}" data-id="${g.id}" aria-label="${esc(label)}">
+    <div class="ph"><img src="${g.image}" alt="" loading="lazy" decoding="async"></div>
+    <div class="cap">
+      <span class="nm">${esc(g.name)}</span>
+      <span class="meta"><span class="dot" style="--c:${g.colorHex}"></span>${esc(g.colorName)}<span class="sep"></span>${esc(g.brand)}${g.gone ? ' <span class="gone-tag">手放した</span>' : ''}<span class="sep date"></span><span class="date num">${fmtDate(g.dates.at(-1))}</span></span>
+      <span class="sz num">${esc(g.size)}${q}</span>
+    </div></a></li>`;
+}
+function renderGrid(){
+  const vis = visible();
+  groups = groupsOf(vis);
+  const grid = $('#grid');
+  grid.dataset.view = st.view;
+  grid.innerHTML = groups.map(tileHTML).join('');
+  $('#count').innerHTML = `<span class="num">${vis.length}</span>点`;
+  const empty = $('#empty');
+  empty.hidden = groups.length > 0;
+  if (!groups.length) empty.innerHTML = items.length
+    ? `<p>条件に合う服がありません。条件を外すと表示されます。</p><button class="btn primary" data-clear>すべて解除</button>`
+    : `<p>まだ服がありません。購入履歴 PDF を取り込むと、買った服がまとめて入ります。</p><button class="btn primary" data-act="import">購入履歴 PDF を取り込む</button>`;
+}
+function renderChips(){
+  const chips = [];
+  for (const [k, , name] of FACETS) for (const v of st[k]){
+    const dot = k === 'color' ? `<span class="dot" style="--c:${window.DEMO_HEX[v]}"></span>` : '';
+    const txt = k === 'size' ? `サイズ ${v}` : v;
+    chips.push(`<button class="chip" data-k="${k}" data-v="${esc(v)}" aria-label="${esc(name)}「${esc(v)}」を外す">${dot}${esc(txt)}<span class="x" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>`);
+  }
+  if (chips.length) chips.push(`<button class="clear" data-clear>すべて解除</button>`);
+  $('#chips').innerHTML = chips.join('');
+  const n = FACETS.reduce((a, [k]) => a + st[k].size, 0) + (st.status !== 'own' ? 1 : 0);
+  const b = $('#fbadge'); b.hidden = !n; b.textContent = n;
+  // バーの色の丸（よく持っている色の上位 7）
+  const cc = {}; items.filter(i => pass(i, 'color')).forEach(i => cc[i.colorName] = (cc[i.colorName] || 0) + 1);
+  $('#qcolors').innerHTML = Object.entries(cc).sort((a,b) => b[1] - a[1]).slice(0, 7).map(([c, n]) =>
+    `<button class="dotbtn" data-k="color" data-v="${esc(c)}" aria-pressed="${st.color.has(c)}" title="${esc(c)}（${n}点）" aria-label="${esc(c)}（${n}点）"><span class="dot" style="--c:${window.DEMO_HEX[c]}"></span></button>`).join('');
+}
+function renderPanel(){
+  const body = $('#fpbody');
+  const keepScroll = body.scrollTop;
+  const optsFor = (k, f, order) => {
+    const counts = {}; items.filter(i => pass(i, k)).forEach(i => counts[i[f]] = (counts[i[f]] || 0) + 1);
+    const all = [...new Set(items.map(i => i[f]))].sort(order);
+    return all.map(v => {
+      const n = counts[v] || 0, on = st[k].has(v);
+      const dot = k === 'color' ? `<span class="dot" style="--c:${window.DEMO_HEX[v]}"></span>` : '';
+      return `<button class="opt" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${!n && !on ? 'disabled' : ''}>${dot}${esc(v)}<span class="n num">${n}</span></button>`;
+    }).join('');
+  };
+  body.innerHTML = `
+    <div class="fgroup wide row2">
+      <div><h3 id="h-status">状態</h3><div class="seg" role="group" aria-labelledby="h-status">${[['own','持っている'],['gone','手放した'],['all','すべて']].map(([v,t]) => `<button data-status="${v}" aria-pressed="${st.status === v}">${t}</button>`).join('')}</div></div>
+      <div><h3><label for="sortSel">並び順</label></h3><select class="sel" id="sortSel">${[['new','新しい順'],['old','古い順'],['cat','カテゴリ順'],['color','色順']].map(([v,t]) => `<option value="${v}" ${st.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    </div>
+    <div class="fgroup"><h3>カテゴリ</h3><div class="opts">${optsFor('cat','category',(a,b) => CAT_ORDER.indexOf(a) - CAT_ORDER.indexOf(b))}</div></div>
+    <div class="fgroup"><h3>色</h3><div class="opts">${optsFor('color','colorName',(a,b) => COLOR_ORDER.indexOf(a) - COLOR_ORDER.indexOf(b))}</div></div>
+    <div class="fgroup"><h3>ブランド</h3><div class="opts">${optsFor('brand','brand',(a,b) => a.localeCompare(b,'ja'))}</div></div>
+    <div class="fgroup"><h3>サイズ</h3><div class="opts">${optsFor('size','size',(a,b) => SIZE_ORDER(a) - SIZE_ORDER(b))}</div></div>`;
+  body.scrollTop = keepScroll;
+  $('#fshow').innerHTML = `<span class="num" style="font-size:18px">${visible().length}</span>&nbsp;点を表示`;
+}
+function renderAll(){ renderStats(); renderChips(); renderGrid(); if (!$('#fpanel').hidden) renderPanel(); }
+
+function toggleFacet(k, v){ st[k].has(v) ? st[k].delete(v) : st[k].add(v); renderAll(); }
+function clearAll(){ for (const [k] of FACETS) st[k].clear(); st.status = 'own'; renderAll(); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a');
+  if (!t) return;
+  if (t.matches('[data-k]')){
+    const focusSel = t.classList.contains('opt') ? `.opt[data-k="${t.dataset.k}"][data-v="${CSS.escape(t.dataset.v)}"]` : t.classList.contains('dotbtn') ? `.dotbtn[data-v="${CSS.escape(t.dataset.v)}"]` : null;
+    toggleFacet(t.dataset.k, t.dataset.v);
+    if (focusSel) $(focusSel)?.focus(); else ($('#chips .chip') || $('#fbtn')).focus();
+  }
+  else if (t.matches('[data-clear]')){ clearAll(); }
+  else if (t.matches('[data-status]')){ st.status = t.dataset.status; renderAll(); $(`[data-status="${st.status}"]`)?.focus(); }
+  else if (t.matches('#views button')){ st.view = t.dataset.view; document.querySelectorAll('#views button').forEach(b => b.setAttribute('aria-pressed', b === t)); renderGrid(); }
+  else if (t.matches('.tile')){ e.preventDefault(); openDetail(t.dataset.id, {tile:t}); }
+  else if (t.matches('[data-tab]')){ setTab(t.dataset.tab); }
+  else if (t.matches('[data-act]')){ act(t.dataset.act); }
+});
+document.addEventListener('change', e => { if (e.target.id === 'sortSel'){ st.sort = e.target.value; renderAll(); $('#sortSel').focus(); } });
+
+/* ---------- タブ ---------- */
+function setTab(tab){
+  st.tab = tab;
+  document.querySelectorAll('[data-tab]').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  $('#v-wardrobe').hidden = tab !== 'wardrobe';
+  $('#v-size').hidden = tab !== 'size';
+  $('#v-history').hidden = tab !== 'history';
+  $('#fbar').hidden = tab !== 'wardrobe';
+  if (tab === 'size') renderSize();
+  if (tab === 'history') renderHistory();
+  scrollTo({top:0});
+  measureHeader();
+}
+function renderSize(){
+  const own = items.filter(i => i.status === 'own');
+  const top = own.filter(i => TOPS.has(i.category) || i.category === 'アウター');
+  const mode = arr => { const c = {}; arr.forEach(v => c[v] = (c[v] || 0) + 1); return Object.entries(c).sort((a,b) => b[1] - a[1])[0]?.[0] || '—'; };
+  const waist = own.filter(i => i.category === 'ボトムス' && /^\d+$/.test(i.size)).sort((a,b) => b.date.localeCompare(a.date));
+  $('#v-size').innerHTML = `<h2>適正サイズ</h2><p class="note" style="font-size:14px">買ったサイズを、最近のものほど重く数えて割り出しています。</p>
+    <div class="recs">
+      <div class="rec"><h3>トップス</h3><span class="num">${mode(top.map(i => i.size))}</span><span class="note">${top.length}着から</span></div>
+      <div class="rec"><h3>ボトムス（ウエスト）</h3><span class="num">${waist[0]?.size || '—'}</span><span class="note">丈（股下）${waist[0]?.length || '—'}</span></div>
+      <div class="rec"><h3>靴下</h3><span class="num">${mode(own.filter(i => i.category === '靴下').map(i => i.size))}</span><span class="note">cm</span></div>
+    </div>`;
+}
+function renderHistory(){
+  const by = {}; [...items].sort((a,b) => b.date.localeCompare(a.date)).forEach(i => (by[i.date.slice(0,7)] ||= []).push(i));
+  $('#v-history').innerHTML = `<h2>購入履歴</h2>` + Object.entries(by).map(([m, arr]) => `<p class="month">${m.replace('-', '.')}</p><ul class="hist">${arr.map(i =>
+    `<li><div class="ph"><img src="${i.image}" alt=""></div><div><strong>${esc(i.name)}</strong><br><span class="note">${esc(i.colorName)}　${esc(i.brand)}　${fmtDate(i.date)}</span></div><span class="num">${esc(i.size)}</span></li>`).join('')}</ul>`).join('');
+}
+
+/* ---------- メニュー・取り込み・通知 ---------- */
+const menuBtn = $('#menuBtn'), menu = $('#menu');
+function setMenu(open){ menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open); if (open) menu.querySelector('button').focus(); }
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(menu.hidden); });
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.menu-wrap')) setMenu(false); });
+menu.addEventListener('keydown', e => {
+  const bs = [...menu.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown'){ e.preventDefault(); bs[(i + 1) % bs.length].focus(); }
+  if (e.key === 'ArrowUp'){ e.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
+  if (e.key === 'Escape'){ setMenu(false); menuBtn.focus(); }
+});
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function act(a){
+  setMenu(false);
+  if (a === 'import'){ $('#impMsg').textContent = ''; $('#impDlg').showModal(); }
+  else if (a === 'add') toast('服を追加する画面は、このモックアップでは省略しています');
+  else if (a === 'export') toast('バックアップを書き出しました（モックアップ）');
+  else if (a === 'restore') toast('バックアップの読み込みは、このモックアップでは省略しています');
+}
+const drop = $('#drop');
+const gotFiles = fs => { $('#impMsg').textContent = fs.length ? `${[...fs].map(f => f.name).join('、')} を選びました（モックアップのため読み込みは行いません）` : ''; };
+$('#impFile').addEventListener('change', e => gotFiles(e.target.files));
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); gotFiles(e.dataTransfer.files); });
+
+/* ---------- 絞り込みの面 ---------- */
+const fpanel = $('#fpanel'), fscrim = $('#fscrim'), fbtn = $('#fbtn');
+const isMobile = () => matchMedia('(max-width:767.98px)').matches;
+function openPanel(){
+  renderPanel(); fpanel.hidden = false; fbtn.setAttribute('aria-expanded', 'true');
+  if (isMobile()){ fscrim.hidden = false; fpanel.setAttribute('aria-modal', 'true'); $('#main').inert = true; $('#tabbar').inert = true; $('#hdr').inert = true; }
+  requestAnimationFrame(() => requestAnimationFrame(() => { fpanel.classList.add('on'); fscrim.classList.add('on'); }));
+  fpanel.querySelector('.fp-body button, .fp-body select')?.focus({preventScroll:true});
+}
+function closePanel(){
+  if (fpanel.hidden) return;
+  fbtn.setAttribute('aria-expanded', 'false');
+  fpanel.classList.remove('on'); fpanel.classList.add('closing'); fscrim.classList.remove('on');
+  $('#main').inert = false; $('#tabbar').inert = false; $('#hdr').inert = false; fpanel.setAttribute('aria-modal', 'false');
+  const done = () => { fpanel.hidden = true; fscrim.hidden = true; fpanel.classList.remove('closing'); };
+  RM.matches ? done() : setTimeout(done, isMobile() ? 260 : 300);
+  fbtn.focus({preventScroll:true});
+}
+fbtn.addEventListener('click', () => fpanel.hidden ? openPanel() : closePanel());
+fscrim.addEventListener('click', closePanel);
+fpanel.addEventListener('click', e => { if (e.target.closest('[data-fclose]')) closePanel(); });
+document.addEventListener('click', e => { if (!fpanel.hidden && !isMobile() && !e.target.closest('#fpanel, #fbar') && e.target.isConnected) closePanel(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !fpanel.hidden){ closePanel(); } });
+// スマホのシートは下へ引いて閉じられる
+(() => { let y0 = null;
+  fpanel.addEventListener('pointerdown', e => { if (isMobile() && e.target.closest('.fp-grab, .fp-head') && !e.target.closest('button')){ y0 = e.clientY; fpanel.setPointerCapture(e.pointerId); fpanel.style.transition = 'none'; } });
+  fpanel.addEventListener('pointermove', e => { if (y0 != null) fpanel.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  const end = e => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; fpanel.style.transition = ''; fpanel.style.transform = ''; if (dy > 90) closePanel(); };
+  fpanel.addEventListener('pointerup', end); fpanel.addEventListener('pointercancel', end);
+})();
+
+/* ---------- ヘッダーのガラス（スクロールで濃く） ---------- */
+const hdr = $('#hdr');
+function measureHeader(){ document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
+new ResizeObserver(measureHeader).observe(hdr);
+let ticking = false;
+function onScroll(){
+  ticking = false;
+  const y = scrollY;
+  const p = RM.matches ? (y > 40 ? 1 : 0) : Math.min(1, Math.max(0, y / 180));
+  hdr.style.setProperty('--p', p.toFixed(3));
+  hdr.classList.toggle('shadowed', p > 0);
+}
+addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+
+/* ---------- 服の詳細 ---------- */
+const detail = $('#detail'), dpanel = $('#dpanel'), dstage = $('#dstage'), dtrack = $('#dtrack'), dinfo = $('#dinfo');
+let nav = [], idx = 0, opener = null, pushed = false, ignorePop = false, confirmDel = false;
+const cur = () => nav[idx];
+const canVT = () => !!document.startViewTransition && !RM.matches;
+
+function findGroup(id){
+  let i = groups.findIndex(g => g.items.some(it => it.id === id));
+  if (i >= 0) return {list:groups, i};
+  const it = items.find(x => x.id === id); if (!it) return null;
+  const gs = groupsOf(items.filter(x => x.name === it.name && x.colorName === it.colorName && x.size === it.size && x.brand === it.brand));
+  return {list:gs, i:0};
+}
+function slideHTML(g){ return g ? `<img src="${g.image}" alt="${esc(g.name)}（${esc(g.colorName)}）" draggable="false">` : ''; }
+function renderSlides(){
+  const s = dtrack.children;
+  s[0].innerHTML = slideHTML(nav[idx - 1]); s[1].innerHTML = slideHTML(cur()); s[2].innerHTML = slideHTML(nav[idx + 1]);
+  s[0].setAttribute('aria-hidden', 'true'); s[2].setAttribute('aria-hidden', 'true');
+  $('#dprev').disabled = idx <= 0; $('#dnext').disabled = idx >= nav.length - 1;
+  $('#dcount').innerHTML = `${idx + 1}<span style="opacity:.6"> / </span>${nav.length}`;
+  $('#dcount').setAttribute('aria-label', `${nav.length}点中 ${idx + 1}点目`);
+}
+function renderInfo(){
+  const g = cur();
+  const rows = g.items.map(it => `
+    <li class="buy" data-id="${it.id}">
+      <div class="buy-top"><span class="num">${fmtDate(it.date)}</span><span>${esc(it.store)}</span></div>
+      <div class="buy-ctl">
+        <fieldset class="fit"><legend>${fmtDate(it.date)} に買った服の合い方</legend>
+          ${[['ok','ぴったり'],['small','小さい'],['big','大きい']].map(([v,t]) => `<label><input type="radio" name="fit-${it.id}" value="${v}" ${it.fit === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}
+        </fieldset>
+        <label class="sw"><input type="checkbox" data-gone ${it.status === 'gone' ? 'checked' : ''}><span class="track"></span>手放した</label>
+      </div>
+    </li>`).join('');
+  dinfo.innerHTML = `
+    <div class="d-headline">
+      <h2 class="d-name" id="d-name">${esc(g.name)}</h2>
+      <span class="d-brand">${esc(g.brand)}</span>
+      <div class="d-size"><span class="num">${esc(g.size)}</span><small>サイズ</small></div>
+    </div>
+    <dl class="d-facts">
+      <dt>カテゴリ</dt><dd>${esc(g.category)}</dd>
+      <dt>カラー</dt><dd><span class="dot" style="--c:${g.colorHex}"></span>${esc(g.colorName)}</dd>
+      ${g.length ? `<dt>丈（股下）</dt><dd><span class="num" style="font-size:18px">${esc(g.length)}</span>cm</dd>` : ''}
+      <dt>ブランド</dt><dd>${esc(g.brand)}</dd>
+    </dl>
+    <section class="d-sec" aria-labelledby="h-buys"><h3 id="h-buys">購入 <span class="num">${g.items.length}</span>着</h3><ul class="buys">${rows}</ul></section>
+    <div class="d-actions">
+      <button class="btn" data-dact="edit"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>編集</button>
+      <button class="btn" data-dact="dup"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>もう1着追加</button>
+      <button class="btn del" data-dact="del">削除</button>
+    </div>
+    ${confirmDel ? `<div class="confirm" role="alertdialog" aria-labelledby="cf-t"><p id="cf-t">「${esc(g.name)}（${esc(g.colorName)}・${esc(g.size)}）」の ${g.items.length} 着ぶんの記録を削除します。元に戻せません。</p><div><button class="btn primary" data-dact="del-yes">削除する</button><button class="btn" data-dact="del-no">残す</button></div></div>` : ''}
+    <p class="note">← → キー、または写真を横にスワイプして前後の服へ</p>`;
+}
+dinfo.addEventListener('change', e => {
+  const li = e.target.closest('.buy'); if (!li) return;
+  const it = items.find(i => i.id === li.dataset.id);
+  if (e.target.type === 'radio') it.fit = e.target.value;
+  if (e.target.matches('[data-gone]')){ it.status = e.target.checked ? 'gone' : 'own'; toast(e.target.checked ? '手放した服にしました' : '持っている服に戻しました'); }
+});
+dinfo.addEventListener('click', e => {
+  const b = e.target.closest('[data-dact]'); if (!b) return;
+  const g = cur(), a = b.dataset.dact;
+  if (a === 'edit') toast('編集の画面は、このモックアップでは省略しています');
+  if (a === 'dup'){
+    const base = g.items.at(-1), n = {...base, id:'demo-new-' + Date.now(), date:'2026-12-05', fit:'', status:'own'};
+    items.push(n); g.items.push(n); renderInfo(); toast('もう1着追加しました');
+    dinfo.querySelector('.buy:last-child')?.scrollIntoView({block:'nearest'});
+  }
+  if (a === 'del'){ confirmDel = true; renderInfo(); dinfo.querySelector('[data-dact="del-no"]').focus(); }
+  if (a === 'del-no'){ confirmDel = false; renderInfo(); dinfo.querySelector('[data-dact="del"]').focus(); }
+  if (a === 'del-yes'){
+    const ids = new Set(g.items.map(i => i.id));
+    for (let i = items.length - 1; i >= 0; i--) if (ids.has(items[i].id)) items.splice(i, 1);
+    confirmDel = false; toast(`「${g.name}」を削除しました`);
+    closeDetail({deleted:true});
+  }
+});
+
+function setBgInert(v){ ['#main','#hdr','#tabbar'].forEach(s => $(s).inert = v); }
+function showDetail(){ detail.hidden = false; setBgInert(true); document.documentElement.style.overflow = 'hidden'; }
+function hideDetail(){ detail.hidden = true; setBgInert(false); document.documentElement.style.overflow = ''; }
+
+function openDetail(id, {tile = null, push = true, instant = false} = {}){
+  closePanel();
+  const f = findGroup(id); if (!f) return;
+  nav = f.list; idx = f.i; confirmDel = false;
+  opener = tile || document.activeElement;
+  const fromPh = tile?.querySelector('.ph');
+  const update = () => {
+    if (fromPh) fromPh.style.viewTransitionName = '';
+    renderSlides(); renderInfo(); showDetail();
+    dstage.style.viewTransitionName = 'hero';
+    dpanel.scrollTop = 0;
+  };
+  if (push){ history.pushState({d:cur().id}, '', '?detail=' + cur().id); pushed = true; }
+  if (!instant && canVT() && fromPh){
+    fromPh.style.viewTransitionName = 'hero';
+    const vt = document.startViewTransition(update);
+    vt.finished.finally(() => { dstage.style.viewTransitionName = ''; dpanel.focus({preventScroll:true}); });
+  } else { update(); dstage.style.viewTransitionName = ''; dpanel.focus({preventScroll:true}); }
+}
+function closeDetail({fromPop = false, deleted = false} = {}){
+  if (detail.hidden) return;
+  const g = cur();
+  const tileFor = () => g && $(`#grid .tile[data-id="${g.id}"]`);
+  const update = () => {
+    dstage.style.viewTransitionName = '';
+    hideDetail();
+    if (deleted) renderAll(); else renderGrid();
+    const t = tileFor();
+    if (t){ const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) t.scrollIntoView({block:'center'}); if (!deleted) t.querySelector('.ph').style.viewTransitionName = 'hero'; }
+  };
+  if (!fromPop){
+    if (pushed){ ignorePop = true; history.back(); }
+    else history.replaceState(null, '', location.pathname);
+  }
+  pushed = false;
+  const after = () => { const t = tileFor(); if (t){ t.querySelector('.ph').style.viewTransitionName = ''; t.focus({preventScroll:true}); } else if (opener?.isConnected) opener.focus({preventScroll:true}); };
+  if (canVT()){
+    dstage.style.viewTransitionName = 'hero';
+    const vt = document.startViewTransition(update);
+    vt.finished.finally(after);
+  } else { update(); after(); }
+}
+addEventListener('popstate', e => {
+  if (ignorePop){ ignorePop = false; return; }
+  const id = e.state?.d;
+  if (id){ if (detail.hidden) openDetail(id, {push:false}); }
+  else closeDetail({fromPop:true});
+});
+detail.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDetail(); });
+$('#dprev').addEventListener('click', () => go(-1));
+$('#dnext').addEventListener('click', () => go(1));
+document.addEventListener('keydown', e => {
+  if (detail.hidden) return;
+  if (e.key === 'Escape'){ e.preventDefault(); closeDetail(); return; }
+  if (e.target.matches('input[type=radio], select, input[type=text]')) return;
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); }
+  if (e.key === 'ArrowRight'){ e.preventDefault(); go(1); }
+  if (e.key === 'Tab'){ // フォーカスを詳細の中に閉じ込める
+    const f = [...dpanel.querySelectorAll('button:not(:disabled), input, [tabindex="0"]')].filter(x => x.offsetParent);
+    if (!f.length) return;
+    if (e.shiftKey && (document.activeElement === f[0] || document.activeElement === dpanel)){ e.preventDefault(); f.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === f.at(-1)){ e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* 前後の服へ：写真が指に付いてくる */
+let busy = false;
+function settle(toPct, ms, cb){
+  dtrack.classList.add('anim');
+  dtrack.style.transition = `transform ${ms}ms var(--ease)`;
+  requestAnimationFrame(() => { dtrack.style.transform = `translateX(${toPct}%)`; });
+  let done = false;
+  const fin = () => { if (done) return; done = true; dtrack.removeEventListener('transitionend', fin); dtrack.classList.remove('anim'); dtrack.style.transition = 'none'; cb && cb(); };
+  dtrack.addEventListener('transitionend', fin);
+  setTimeout(fin, (RM.matches ? 120 : ms) + 80);
+}
+function commit(dir){
+  idx += dir; confirmDel = false;
+  dtrack.style.transform = 'translateX(0)';
+  renderSlides();
+  dinfo.classList.add('fade'); renderInfo();
+  requestAnimationFrame(() => dinfo.classList.remove('fade'));
+  history.replaceState({d:cur().id}, '', '?detail=' + cur().id);
+  busy = false;
+}
+function go(dir){
+  if (busy) return;
+  const target = idx + dir;
+  if (target < 0 || target >= nav.length){ // 端：少し動いて戻る
+    busy = true; settle(dir * -6, 120, () => settle(0, 200, () => { busy = false; })); return;
+  }
+  if (RM.matches){ commit(dir); return; }
+  busy = true; settle(-dir * 100, 380, () => commit(dir));
+}
+(() => {
+  let x0 = 0, y0 = 0, t0 = 0, dx = 0, dragging = false, down = false, pid = null;
+  dstage.addEventListener('pointerdown', e => {
+    if (busy || e.button !== 0) return;
+    down = true; dragging = false; x0 = e.clientX; y0 = e.clientY; t0 = performance.now(); dx = 0; pid = e.pointerId;
+  });
+  dstage.addEventListener('pointermove', e => {
+    if (!down || e.pointerId !== pid) return;
+    const mx = e.clientX - x0, my = e.clientY - y0;
+    if (!dragging){
+      if (Math.abs(mx) < 6 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) down = false; return; }
+      dragging = true; dstage.setPointerCapture(pid); dtrack.style.transition = 'none';
+    }
+    const w = dstage.clientWidth;
+    const atEdge = (mx > 0 && idx === 0) || (mx < 0 && idx === nav.length - 1);
+    dx = atEdge ? mx * .3 : mx;
+    dtrack.style.transform = `translateX(${dx / w * 100}%)`;
+  });
+  const end = e => {
+    if (!down) return; down = false;
+    if (!dragging) return; dragging = false;
+    const w = dstage.clientWidth, v = dx / Math.max(1, performance.now() - t0);
+    const dir = (dx < -w * .22 || v < -.5) ? 1 : (dx > w * .22 || v > .5) ? -1 : 0;
+    const ok = dir && idx + dir >= 0 && idx + dir < nav.length;
+    busy = true;
+    if (ok) settle(-dir * 100, 300, () => commit(dir));
+    else settle(0, 260, () => { busy = false; });
+  };
+  dstage.addEventListener('pointerup', end);
+  dstage.addEventListener('pointercancel', end);
+})();
+
+/* ---------- 起動 ---------- */
+renderAll();
+measureHeader();
+const q = new URLSearchParams(location.search).get('detail');
+if (q){ history.replaceState({d:q}, '', '?detail=' + q); openDetail(q, {push:false, instant:true}); pushed = false; }
+})();
+</script>
+</body>
+</html>

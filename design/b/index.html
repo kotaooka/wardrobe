@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>マイワードローブ — B 案 セレクトショップの EC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,500;87,700&family=M+PLUS+2:wght@400;700&display=swap">
+<style>
+:root{
+  --stage:#F2F1EE; --bg:#FFFFFF; --ink:#17181B; --indigo:#2E3F66; --red:#B0302A;
+  --sub:#62646B; --line:#E4E3DF; --line-strong:#C9C8C3; --tint:#EEF1F7; --red-tint:#FBEDEC;
+  --scrim:rgba(18,19,23,.42); --shadow:0 10px 40px rgba(20,22,30,.16), 0 1px 3px rgba(20,22,30,.08);
+  --jp:"M PLUS 2", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --num:"Archivo", "M PLUS 2", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --ease:cubic-bezier(0.2,0,0,1); --ease-in:cubic-bezier(0.3,0,1,1); --ease-out:cubic-bezier(0.05,0.7,0.1,1);
+  --hh:60px; color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --stage:#23242A; --bg:#18191D; --ink:#E9E9EC; --indigo:#9DB0D9; --red:#E0786F;
+    --sub:#A3A5AD; --line:#2E3037; --line-strong:#464851; --tint:#232A3A; --red-tint:#3A2524;
+    --scrim:rgba(0,0,0,.6); --shadow:0 10px 40px rgba(0,0,0,.5); }
+  .ph img{filter:drop-shadow(0 0 .6px rgba(255,255,255,.45))}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--jp);overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.num{font-family:var(--num);font-stretch:87%;font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.01em}
+[hidden]{display:none !important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:1440px;margin:0 auto;height:var(--hh);display:flex;align-items:center;gap:28px;padding:0 28px}
+.logo{font-weight:700;font-size:18px;letter-spacing:.06em;margin:0;white-space:nowrap}
+.tabs{display:flex;gap:4px;height:100%}
+.tabs button{border:0;background:none;padding:0 14px;height:100%;font-size:15px;color:var(--sub);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 90ms}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--indigo)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--line-strong);background:var(--bg);border-radius:2px;font-size:14px;white-space:nowrap;transition:background-color 90ms,border-color 90ms}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{border:1.5px solid var(--indigo);color:var(--indigo);font-weight:700}
+.btn.primary:hover{background:var(--tint)}
+.btn.ghost{border-color:transparent;background:none}
+.btn.ghost:hover{background:var(--stage)}
+.btn.danger{color:var(--red);border-color:transparent;background:none;padding:0 8px}
+.btn.danger:hover{background:var(--red-tint)}
+.iconbtn{width:40px;padding:0}
+.menuwrap{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 6px);min-width:260px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow);padding:6px 0;z-index:40;transform-origin:top right}
+.menu[hidden]{display:none}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 16px;font-size:14px}
+.menu button:hover{background:var(--stage)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.menu.open{animation:pop 140ms var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+
+/* ---------- stats ---------- */
+.page{max-width:1440px;margin:0 auto;padding:0 28px 80px}
+.stats{display:grid;grid-template-columns:repeat(3,auto) minmax(180px,1fr);gap:0;border-bottom:1px solid var(--line);margin:0 0 0}
+.stat{padding:14px 28px 14px 0;margin-right:28px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.stat b{font-size:24px;line-height:1.15;font-weight:700}
+.stat b small{font-size:14px;font-weight:500;color:var(--sub);margin:0 3px}
+.stat span{font-size:12px;color:var(--sub)}
+.colorbar{display:flex;height:8px;margin-top:8px;outline:1px solid var(--line);outline-offset:0}
+.colorbar i{display:block;height:100%}
+
+/* ---------- layout ---------- */
+.shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-top:24px}
+.side{position:sticky;top:calc(var(--hh) + 20px);align-self:start;max-height:calc(100vh - var(--hh) - 40px);overflow:auto;padding-right:4px;scrollbar-width:thin}
+.side h2{font-size:15px;font-weight:700;margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-strong);border-radius:2px;margin-bottom:8px}
+.seg button{border:0;background:none;min-height:36px;font-size:13px;color:var(--sub);border-right:1px solid var(--line-strong);padding:0 4px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{color:var(--indigo);font-weight:700;box-shadow:inset 0 -2px 0 var(--indigo)}
+.facet{border-top:1px solid var(--line)}
+.facet summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 0;font-size:14px;font-weight:700;cursor:pointer}
+.facet summary::-webkit-details-marker{display:none}
+.facet summary .on{font-weight:400;color:var(--indigo);font-size:12px;margin-left:8px}
+.facet summary svg{transition:transform 160ms var(--ease);width:16px;height:16px}
+.facet[open] summary svg{transform:rotate(180deg)}
+.opts{display:flex;flex-direction:column;padding:0 0 14px}
+.opt{display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px 0;font-size:14px;text-align:left;min-height:36px}
+.opt .box{width:16px;height:16px;border:1px solid var(--line-strong);flex:none;display:grid;place-items:center;transition:background-color 120ms,border-color 120ms}
+.opt[aria-pressed="true"] .box{background:var(--indigo);border-color:var(--indigo)}
+.opt[aria-pressed="true"] .box::after{content:"";width:8px;height:4px;border:solid var(--bg);border-width:0 0 1.6px 1.6px;transform:translateY(-1px) rotate(-45deg)}
+.opt[aria-pressed="true"]{color:var(--indigo);font-weight:700}
+.opt .lab{flex:1;min-width:0}
+.opt .n{color:var(--sub);font-size:13px;font-weight:500}
+.opt:disabled{opacity:.4;cursor:default}
+.opt:not(:disabled):hover .lab{text-decoration:underline;text-underline-offset:3px}
+.colors{display:flex;flex-direction:column;padding:0 0 14px}
+.colors .opt{min-height:34px;padding:4px 0}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+@media (prefers-color-scheme: dark){ .dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)} }
+.colors .opt .dot{width:18px;height:18px}
+.colors .opt[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--indigo)}
+
+/* ---------- results header ---------- */
+.rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:40px;margin-bottom:20px}
+.count{font-size:15px;white-space:nowrap}
+.count b{font-family:var(--num);font-stretch:87%;font-size:24px;font-weight:700;margin-right:2px;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--indigo);color:var(--indigo);background:none;border-radius:2px;padding:0 6px 0 10px;min-height:32px;font-size:13px}
+.chip svg{width:14px;height:14px}
+.chip:hover{background:var(--tint)}
+.chip .dot{width:12px;height:12px}
+.clear{border:0;background:none;font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+.clear:hover{color:var(--ink)}
+.sortsel{position:relative;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.sortsel select{appearance:none;border:1px solid var(--line-strong);background:var(--bg);border-radius:2px;min-height:36px;padding:0 32px 0 12px;font-size:14px;color:var(--ink)}
+.sortsel svg{position:absolute;right:10px;width:14px;height:14px;pointer-events:none;color:var(--ink)}
+.views{display:inline-flex;border:1px solid var(--line-strong);border-radius:2px}
+.views button{width:38px;height:36px;border:0;background:none;color:var(--sub);display:grid;place-items:center;border-right:1px solid var(--line-strong);transition:color 120ms}
+.views button:last-child{border-right:0}
+.views button[aria-pressed="true"]{color:var(--indigo);box-shadow:inset 0 -2px 0 var(--indigo)}
+.views svg{width:18px;height:18px}
+
+/* ---------- grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:36px 20px;--cols:3}
+.grid[data-view="small"]{--cols:6;gap:24px 12px}
+.grid[data-view="list"]{grid-template-columns:1fr;gap:0}
+.card{position:relative;min-width:0}
+.card a{display:block;text-decoration:none;color:inherit}
+.ph{position:relative;aspect-ratio:3/4;background:var(--stage);overflow:hidden}
+.ph img{position:absolute;inset:6% 8%;width:84%;height:88%;object-fit:contain}
+.qty{position:absolute;left:0;top:0;background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;padding:2px 8px}
+.gonetag{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px}
+@media (prefers-color-scheme: dark){ .gonetag{color:#1b1213} }
+.card.gone .ph img{opacity:.45}
+.meta{padding:10px 0 0;font-size:14px;line-height:1.45}
+.nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card a:hover .nm{text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--sub);min-width:0}
+.row .cl{display:flex;align-items:center;gap:6px;min-width:0}
+.row .cn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.size{margin-left:auto;border:1px solid var(--line-strong);color:var(--ink);padding:0 7px;font-size:13px;line-height:20px;white-space:nowrap}
+.when{font-size:12px;color:var(--sub);margin-top:4px}
+.grid[data-view="small"] .meta{font-size:12.5px;padding-top:6px}
+.grid[data-view="small"] .cn,.grid[data-view="small"] .when{display:none}
+.grid[data-view="small"] .row{margin-top:4px}
+.grid[data-view="small"] .size{font-size:12px;line-height:18px;padding:0 5px}
+.grid[data-view="list"] .card{border-bottom:1px solid var(--line)}
+.grid[data-view="list"] .card a{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0}
+.grid[data-view="list"] .meta{padding:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 80px 170px;align-items:center;gap:16px}
+.grid[data-view="list"] .nm{-webkit-line-clamp:1}
+.grid[data-view="list"] .row{display:contents}
+.grid[data-view="list"] .size{margin-left:0;justify-self:start}
+.grid[data-view="list"] .when{margin:0;text-align:right;font-size:13px;white-space:nowrap}
+.grid[data-view="list"] .qty{font-size:10px;padding:0 4px}
+.grid[data-view="list"] .gonetag{font-size:9px;padding:0 4px}
+.empty{grid-column:1/-1;padding:64px 16px;text-align:center;color:var(--sub);border:1px dashed var(--line-strong)}
+.empty p{margin:0 0 16px}
+
+/* ---------- mobile toolbar / tabbar ---------- */
+.mbar,.tabbar,.fab{display:none}
+.other{padding:64px 0;color:var(--sub)}
+
+/* ---------- dialogs ---------- */
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;max-height:none}
+dialog::backdrop{background:var(--scrim)}
+dialog[open]{animation:dIn 320ms var(--ease-out)}
+dialog[open]::backdrop{animation:fadeIn 320ms var(--ease-out)}
+dialog.closing{animation:dOut 200ms var(--ease-in) forwards}
+dialog.closing::backdrop{animation:fadeOut 200ms var(--ease-in) forwards}
+@keyframes dIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes dOut{to{opacity:0;transform:translateY(12px)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+
+.detail{width:min(1080px,calc(100vw - 64px));height:min(720px,calc(100vh - 64px));box-shadow:var(--shadow);overflow:hidden}
+.dwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"photo nav" "photo body" "photo acts";height:100%}
+.dphoto{grid-area:photo}.dnav{grid-area:nav}.dscroll{grid-area:body}.dacts{grid-area:acts}
+dialog:focus-visible{outline:none}
+.dphoto{position:relative;background:var(--stage);min-height:0}
+.dphoto img{position:absolute;inset:8% 10%;width:80%;height:84%;object-fit:contain}
+.dnav{display:flex;align-items:center;gap:4px;padding:12px 16px 12px 32px;border-bottom:1px solid var(--line)}
+.dnav .pos{font-size:14px;color:var(--sub);margin-right:auto}
+.dnav .pos b{color:var(--ink);font-weight:700}
+.dscroll{overflow:auto;padding:28px 32px 24px;flex:1}
+.dbrand{font-size:13px;color:var(--sub);margin:0}
+.dname{font-size:26px;line-height:1.35;font-weight:700;margin:4px 0 6px;letter-spacing:.01em}
+.dcat{font-size:13px;color:var(--sub);margin:0 0 24px}
+.spec{display:grid;grid-template-columns:72px 1fr;gap:14px 12px;margin:0 0 28px;font-size:14px;align-items:center}
+.spec dt{color:var(--sub)}
+.spec dd{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sizebox{min-width:48px;height:40px;padding:0 12px;display:inline-grid;place-items:center;border:1.5px solid var(--ink);font-size:18px;font-weight:700}
+.units h3{font-size:14px;margin:0 0 4px;font-weight:700}
+.unit{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:10px}
+.unit:last-child{border-bottom:1px solid var(--line)}
+.uhead{display:flex;align-items:center;gap:10px;font-size:14px;flex-wrap:wrap}
+.uhead .st{color:var(--sub);font-size:13px}
+.uhead .gone{color:var(--red);font-weight:700;font-size:13px;border:1px solid var(--red);padding:0 6px;line-height:20px}
+.ucontrols{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fit{display:inline-grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line-strong);border-radius:2px}
+.fit button{border:0;background:none;min-height:36px;padding:0 14px;font-size:13px;color:var(--sub);border-right:1px solid var(--line-strong);transition:color 120ms}
+.fit button:last-child{border-right:0}
+.fit button[aria-pressed="true"]{color:var(--indigo);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--indigo)}
+.fitlab{font-size:12px;color:var(--sub)}
+.gonebtn{border:1px solid var(--line-strong);background:none;min-height:36px;padding:0 12px;font-size:13px;border-radius:2px;display:inline-flex;align-items:center;gap:6px}
+.gonebtn[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+.gonebtn:hover{border-color:var(--ink)}
+.dacts{display:flex;gap:8px;align-items:center;padding:16px 32px;border-top:1px solid var(--line)}
+.dbody.swapL{animation:swapL 180ms var(--ease)}
+.dbody.swapR{animation:swapR 180ms var(--ease)}
+@keyframes swapL{from{opacity:0;transform:translateX(-16px)}}
+@keyframes swapR{from{opacity:0;transform:translateX(16px)}}
+
+.sheet{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-height:86vh;display:flex;flex-direction:column;border-radius:8px 8px 0 0}
+.sheet:not([open]){display:none}
+.sheet[open]{animation:sheetIn 340ms var(--ease-out)}
+.sheet.closing{animation:sheetOut 220ms var(--ease-in) forwards}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+@keyframes sheetOut{to{transform:translateY(100%)}}
+.shead{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 20px;border-bottom:1px solid var(--line)}
+.shead h2{font-size:16px;margin:0}
+.sbody{overflow:auto;padding:16px 20px;flex:1}
+.sfoot{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sortlist{display:flex;flex-direction:column}
+.sortlist button{border:0;background:none;text-align:left;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.sortlist button[aria-pressed="true"]{color:var(--indigo);font-weight:700}
+
+.small-dlg{width:min(520px,calc(100vw - 32px));box-shadow:var(--shadow)}
+.small-dlg .in{padding:24px}
+.small-dlg h2{font-size:18px;margin:0 0 6px}
+.small-dlg p{font-size:14px;color:var(--sub);margin:0 0 16px}
+.drop{border:1.5px dashed var(--line-strong);padding:32px 16px;text-align:center;display:grid;gap:12px;justify-items:center;transition:border-color 120ms,background-color 120ms}
+.drop.over{border-color:var(--indigo);background:var(--tint)}
+.drop svg{width:32px;height:32px;color:var(--sub)}
+.drop .fn{font-size:14px;color:var(--indigo);font-weight:700}
+.small-dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--ink);color:var(--bg);padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:opacity 160ms var(--ease-in),transform 160ms var(--ease-in);z-index:100;border-radius:2px;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0);transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .grid{--cols:2}
+  .grid[data-view="small"]{--cols:4}
+  .stats{grid-template-columns:repeat(3,auto) minmax(120px,1fr)}
+  .stat{padding-right:18px;margin-right:18px}
+  .grid[data-view="list"] .meta{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 64px;}
+  .grid[data-view="list"] .when{display:none}
+}
+/* ---------- phone ---------- */
+@media (max-width:767px){
+  :root{--hh:52px}
+  .top .in{padding:0 8px 0 16px;gap:8px}
+  .logo{font-size:17px}
+  .top .tabs,.top .addbtn{display:none}
+  .page{padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+  .stats{grid-template-columns:repeat(3,auto);row-gap:0;padding:10px 0 12px}
+  .stat{padding:0 14px 0 0;margin-right:14px}
+  .stat:nth-child(3){border-right:0;margin-right:0}
+  .stat:last-child{grid-column:1/-1;padding-top:10px}
+  .stat b{font-size:20px}
+  .stat span{font-size:11px}
+  .shop{display:block;padding-top:0}
+  .side{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;top:var(--hh);z-index:15;background:var(--bg);padding:10px 0;margin:0 -16px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line)}
+  .mbar .btn{min-height:42px;font-size:14px}
+  .mbar .badge{font-family:var(--num);font-stretch:87%;font-weight:700;background:var(--indigo);color:var(--bg);font-size:12px;min-width:18px;height:18px;border-radius:9px;display:inline-grid;place-items:center;padding:0 5px}
+  .mbar .sval{color:var(--sub);font-size:13px}
+  .rhead{margin:12px 0 14px;gap:8px 10px}
+  .rhead .sortsel{display:none}
+  .views{margin-left:auto}
+  .chips{order:3;width:100%}
+  .chips:empty{display:none}
+  .grid{--cols:1;gap:28px}
+  .grid[data-view="small"]{--cols:3;gap:18px 8px}
+  .grid[data-view="small"] .meta{font-size:12px}
+  .grid[data-view="small"] .size{font-size:11px;padding:0 4px;line-height:16px}
+  .grid[data-view="list"] .card a{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:8px 0}
+  .grid[data-view="list"] .meta{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+  .grid[data-view="list"] .nm{grid-column:1/2}
+  .grid[data-view="list"] .size{grid-row:1/3;grid-column:2}
+  .grid[data-view="list"] .when{display:block;text-align:left;font-size:12px;grid-column:1}
+  .grid[data-view="list"] .cl{display:none}
+  .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{border:0;background:none;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--sub)}
+  .tabbar button[aria-current="page"]{color:var(--indigo);font-weight:700}
+  .tabbar svg{width:22px;height:22px}
+  .fab{display:inline-flex;position:fixed;right:16px;bottom:calc(56px + 16px + env(safe-area-inset-bottom));z-index:29;min-height:48px;padding:0 18px;background:var(--bg);box-shadow:0 4px 16px rgba(10,12,20,.18)}
+  .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .detail{width:100vw;height:100dvh;max-height:100dvh;margin:0;inset:0}
+  .detail[open]{animation:sheetIn 360ms var(--ease-out)}
+  .detail.closing{animation:sheetOut 240ms var(--ease-in) forwards}
+  .dwrap{display:flex;flex-direction:column;height:100%}
+  .dinfo{display:contents}
+  .dnav{order:-2;padding:4px 4px 4px 8px}
+  .dnav .pos{order:1;margin:0 auto}
+  .dnav .closebtn{order:0}
+  .dnav .prev{order:2}.dnav .next{order:3}
+  .dmain{order:-1;flex:1;overflow:auto}
+  .dmain:focus{outline:none}
+  .dphoto{aspect-ratio:4/3;max-height:40vh;width:100%}
+  .dscroll{overflow:visible;padding:20px 16px 8px}
+  .dname{font-size:22px}
+  .dacts{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .dacts .btn{flex:1;padding:0 10px}
+  .dacts .btn.danger{flex:none}
+}
+@media (min-width:768px){ .dmain,.dinfo{display:contents} }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after,::backdrop{animation-duration:1ms !important;animation-delay:0ms !important;transition-duration:1ms !important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-big" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="14"/><rect x="11" y="3" width="6" height="14"/></symbol>
+  <symbol id="i-small" viewBox="0 0 20 20"><rect x="3" y="3" width="3.5" height="5.5"/><rect x="8.25" y="3" width="3.5" height="5.5"/><rect x="13.5" y="3" width="3.5" height="5.5"/><rect x="3" y="11.5" width="3.5" height="5.5"/><rect x="8.25" y="11.5" width="3.5" height="5.5"/><rect x="13.5" y="11.5" width="3.5" height="5.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 20 20"><rect x="3" y="3.5" width="3.5" height="4"/><rect x="3" y="12.5" width="3.5" height="4"/><path d="M9.5 5.5h7.5M9.5 14.5h7.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></symbol>
+  <symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></symbol>
+  <symbol id="i-more" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/><circle cx="15.5" cy="10" r=".9" fill="currentColor"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3 5.5h14M5.5 10h9M8 14.5h4"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 20 20"><path d="M6.5 4v12M3.5 13l3 3 3-3M13.5 16V4M10.5 7l3-3 3 3"/></symbol>
+  <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 8.5a2 2 0 1 1 2-2c0 1-1 1.4-2 2v1.2L21 16a1.2 1.2 0 0 1-.7 2.2H3.7A1.2 1.2 0 0 1 3 16l9-6.3"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19.5h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="in">
+    <h1 class="logo">マイワードローブ</h1>
+    <nav class="tabs" aria-label="画面">
+      <button type="button" data-tab="wardrobe" aria-current="page">ワードローブ</button>
+      <button type="button" data-tab="size">適正サイズ</button>
+      <button type="button" data-tab="history">購入履歴</button>
+    </nav>
+    <span class="sp"></span>
+    <button type="button" class="btn primary addbtn" data-add>＋ 服を追加</button>
+    <div class="menuwrap">
+      <button type="button" class="btn ghost iconbtn" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu" title="メニュー"><svg class="i"><use href="#i-more"/></svg><span class="vh">メニュー</span></button>
+      <div class="menu" id="menu" hidden>
+        <button type="button" data-open="importDlg"><svg class="i"><use href="#i-pdf"/></svg>購入履歴 PDF を取り込む</button>
+        <hr>
+        <button type="button" data-toast="バックアップを書き出しました（モックアップ）"><svg class="i"><use href="#i-down"/></svg>バックアップを書き出す</button>
+        <button type="button" data-toast="モックアップでは読み込みは省略しています"><svg class="i"><use href="#i-up"/></svg>バックアップを読み込む</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <section id="tab-wardrobe">
+    <div class="stats" id="stats" aria-label="集計"></div>
+    <div class="mbar">
+      <button type="button" class="btn" id="mFilter"><svg class="i"><use href="#i-filter"/></svg>絞り込み<span class="badge" id="mBadge" hidden></span></button>
+      <button type="button" class="btn" id="mSort"><svg class="i"><use href="#i-sort"/></svg>並び順<span class="sval" id="mSortVal"></span></button>
+    </div>
+    <div class="shop">
+      <aside class="side" aria-label="絞り込み">
+        <h2>絞り込み</h2>
+        <div id="sideFacets"></div>
+      </aside>
+      <div class="results">
+        <div class="rhead">
+          <p class="count" style="margin:0" aria-live="polite"><b id="count">0</b>点</p>
+          <div class="chips" id="chips"></div>
+          <span class="sp"></span>
+          <label class="sortsel">並び順
+            <select id="sortSel"></select><svg class="i"><use href="#i-chev"/></svg>
+          </label>
+          <div class="views" role="group" aria-label="写真の大きさ">
+            <button type="button" data-view="large" title="大きい写真" aria-label="大きい写真"><svg class="i"><use href="#i-big"/></svg></button>
+            <button type="button" data-view="small" title="小さい写真" aria-label="小さい写真"><svg class="i"><use href="#i-small"/></svg></button>
+            <button type="button" data-view="list" title="リスト" aria-label="リスト"><svg class="i"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+        <div class="grid" id="grid" data-view="large"></div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-other" class="other" hidden>
+    <p id="otherMsg"></p>
+  </section>
+</main>
+
+<button type="button" class="btn primary fab" data-add>＋ 服を追加</button>
+<nav class="tabbar" aria-label="画面">
+  <button type="button" data-tab="wardrobe" aria-current="page"><svg class="i"><use href="#i-hanger"/></svg>ワードローブ</button>
+  <button type="button" data-tab="size"><svg class="i"><use href="#i-ruler"/></svg>適正サイズ</button>
+  <button type="button" data-tab="history"><svg class="i"><use href="#i-receipt"/></svg>購入履歴</button>
+</nav>
+
+<dialog class="detail" id="detail" aria-label="服の詳細">
+  <div class="dwrap">
+    <div class="dmain" tabindex="-1">
+      <div class="dphoto" id="dPhoto"></div>
+      <div class="dscroll dbody" id="dBody"></div>
+    </div>
+    <div class="dinfo">
+      <div class="dnav">
+        <span class="pos num" id="dPos"></span>
+        <button type="button" class="btn ghost iconbtn prev" id="dPrev" title="前の服（←）" aria-label="前の服"><svg class="i"><use href="#i-left"/></svg></button>
+        <button type="button" class="btn ghost iconbtn next" id="dNext" title="次の服（→）" aria-label="次の服"><svg class="i"><use href="#i-right"/></svg></button>
+        <button type="button" class="btn ghost iconbtn closebtn" data-close title="閉じる" aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="dacts">
+        <button type="button" class="btn danger" data-act="delete">削除</button>
+        <span class="sp"></span>
+        <button type="button" class="btn" data-act="dup">もう1着追加</button>
+        <button type="button" class="btn" data-act="edit">編集</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="filterSheet" aria-label="絞り込み">
+  <div class="shead"><h2>絞り込み</h2><button type="button" class="btn ghost iconbtn" data-close aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sbody" id="sheetFacets"></div>
+  <div class="sfoot"><button type="button" class="btn" data-clear>すべて解除</button><button type="button" class="btn primary" data-close id="sheetApply">表示する</button></div>
+</dialog>
+
+<dialog class="sheet" id="sortSheet" aria-label="並び順">
+  <div class="shead"><h2>並び順</h2><button type="button" class="btn ghost iconbtn" data-close aria-label="閉じる"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="sbody"><div class="sortlist" id="sortList"></div></div>
+</dialog>
+
+<dialog class="small-dlg" id="importDlg" aria-labelledby="impTitle">
+  <div class="in">
+    <h2 id="impTitle">購入履歴 PDF を取り込む</h2>
+    <p>ユニクロ・GU の「購入履歴」ページを PDF に保存して選んでください。服の名前・色・サイズ・購入日を読み取ってワードローブに足します。</p>
+    <label class="drop" id="drop">
+      <svg class="i"><use href="#i-pdf"/></svg>
+      <span>ここに PDF をドロップ</span>
+      <span class="btn">ファイルを選ぶ</span>
+      <input type="file" accept="application/pdf,.pdf" multiple class="vh" id="pdfInput">
+      <span class="fn" id="pdfName" hidden></span>
+    </label>
+    <div class="acts"><button type="button" class="btn" data-close>閉じる</button><button type="button" class="btn primary" id="impGo" disabled>取り込む</button></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../data.js"></script>
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 767px)');
+
+const ITEMS = window.DEMO.map(x => ({...x}));
+const CATS = ['アウター','ニット','スウェット','シャツ','Tシャツ・カットソー','インナー','ボトムス','セットアップ・ルームウェア','下着','靴下','靴','バッグ','小物','その他'];
+const TOPS = ['アウター','ニット','スウェット','シャツ','Tシャツ・カットソー'];
+const COLOR_ORDER = Object.keys(window.DEMO_HEX);
+const JA = { WHITE:'ホワイト','OFF WHITE':'オフホワイト',CREAM:'クリーム',BEIGE:'ベージュ',GRAY:'グレー','DARK GRAY':'ダークグレー',BLACK:'ブラック',NAVY:'ネイビー',BLUE:'ブルー',OLIVE:'オリーブ',BROWN:'ブラウン','DARK BROWN':'ダークブラウン' };
+const cname = c => JA[c] || c;
+const SORTS = [['new','新しい順'],['old','古い順'],['cat','カテゴリ順'],['color','色順']];
+const FACETS = [['cat','カテゴリ'],['color','色'],['brand','ブランド'],['size','サイズ']];
+const val = (it, f) => f === 'cat' ? it.category : f === 'color' ? it.colorName : f === 'brand' ? it.brand : it.size;
+const LETTER = ['XS','S','M','L','XL','XXL'];
+const sizeRank = s => { const i = LETTER.indexOf(s); if (i >= 0) return i; const n = parseFloat(s); return isNaN(n) ? 999 : (/-/.test(s) ? 500 + n : 100 + n); };
+const order = { cat: (a,b) => CATS.indexOf(a) - CATS.indexOf(b), color: (a,b) => COLOR_ORDER.indexOf(a) - COLOR_ORDER.indexOf(b),
+  brand: (a,b) => a.localeCompare(b,'ja'), size: (a,b) => sizeRank(a) - sizeRank(b) };
+const ym = d => d ? d.slice(0,7).replace('-','.') : '';
+const ymd = d => d ? d.replace(/-/g,'.') : '日付なし';
+
+const state = { status:'own', sort:'new', view: phone.matches ? 'small' : 'large',
+  f: { cat:new Set(), color:new Set(), brand:new Set(), size:new Set() }, groups:[], open:null };
+
+/* ---------- filtering ---------- */
+function pass(it, skip){
+  if (state.status !== 'all' && it.status !== state.status) return false;
+  for (const [f] of FACETS) if (f !== skip && state.f[f].size && !state.f[f].has(val(it,f))) return false;
+  return true;
+}
+const groupKey = it => [it.name, it.colorName, it.size, it.length, it.status].join('|');
+function buildGroups(){
+  const map = new Map();
+  for (const it of ITEMS.filter(i => pass(i))) { const k = groupKey(it); if (!map.has(k)) map.set(k, []); map.get(k).push(it); }
+  const arr = [...map.values()].map(g => g.sort((a,b) => (b.date||'').localeCompare(a.date||'')));
+  const latest = g => g[0].date || '';
+  const s = { new:(a,b)=>latest(b).localeCompare(latest(a)), old:(a,b)=>latest(a).localeCompare(latest(b)),
+    cat:(a,b)=>order.cat(a[0].category,b[0].category)||latest(b).localeCompare(latest(a)),
+    color:(a,b)=>order.color(a[0].colorName,b[0].colorName)||latest(b).localeCompare(latest(a)) };
+  return arr.sort(s[state.sort]);
+}
+
+/* ---------- render ---------- */
+function renderStats(){
+  const own = ITEMS.filter(i => i.status === 'own');
+  const tops = own.filter(i => TOPS.includes(i.category)).length, bottoms = own.filter(i => i.category === 'ボトムス').length;
+  const since = new Date(Date.now() - 365*864e5).toISOString().slice(0,10);
+  const recent = ITEMS.filter(i => i.date >= since).length;
+  const byColor = {}; for (const i of own) byColor[i.colorName] = (byColor[i.colorName]||0) + 1;
+  const cols = Object.entries(byColor).sort((a,b) => b[1]-a[1]);
+  $('#stats').innerHTML = `
+    <div class="stat"><b class="num">${own.length}</b><span>持っている服</span></div>
+    <div class="stat"><b class="num">${tops}<small>/</small>${bottoms}</b><span>トップス / ボトムス</span></div>
+    <div class="stat"><b class="num">${recent}</b><span>この1年で買った数</span></div>
+    <div class="stat"><span>色の割合</span><div class="colorbar" role="img" aria-label="${esc(cols.map(([c,n])=>cname(c)+' '+n+'点').join('、'))}">${cols.map(([c,n]) => `<i style="flex:${n};background:${window.DEMO_HEX[c]}" title="${esc(cname(c))} ${n}点"></i>`).join('')}</div></div>`;
+}
+
+function facetHTML(){
+  const st = [['own','持っている'],['gone','手放した'],['all','すべて']];
+    let h = `<div class="seg" role="group" aria-label="状態">${st.map(([v,l]) => `<button type="button" data-status="${v}" aria-pressed="${state.status===v}">${l}</button>`).join('')}</div>`;
+  for (const [f, label] of FACETS) {
+    const counts = {};
+    for (const it of ITEMS) { const v = val(it,f); if (!v) continue; counts[v] = counts[v] || 0; if (pass(it, f)) counts[v]++; }
+    const vals = Object.keys(counts).sort(order[f]);
+    const sel = state.f[f];
+    const onTxt = sel.size ? `<span class="on">${sel.size}件選択</span>` : '';
+    const opt = v => {
+      const on = sel.has(v), dis = !on && !counts[v];
+      const lead = f === 'color' ? `<span class="dot" style="background:${window.DEMO_HEX[v]}"></span>` : `<span class="box"></span>`;
+      return `<button type="button" class="opt" data-f="${f}" data-v="${esc(v)}" aria-pressed="${on}" ${dis?'disabled':''}>${lead}<span class="lab">${esc(f==='color'?cname(v):v)}</span><span class="n num">${counts[v]}</span></button>`;
+    };
+    h += `<details class="facet" data-facet="${f}" ${openState[f] ? 'open' : ''}><summary>${label}${onTxt}<svg class="i"><use href="#i-chev"/></svg></summary>
+      <div class="${f==='color'?'colors':'opts'}">${vals.map(opt).join('')}</div></details>`;
+  }
+  return h;
+}
+const openState = { cat:true, color:true, brand:true, size:true };
+
+function renderFacets(){
+  $('#sideFacets').innerHTML = facetHTML();
+  if ($('#filterSheet').open) { const sb = $('#sheetFacets'), y = sb.scrollTop; sb.innerHTML = facetHTML(); sb.scrollTop = y; }
+}
+
+function renderChips(){
+  const chips = [];
+  for (const [f] of FACETS) for (const v of state.f[f]) {
+    const lead = f === 'color' ? `<span class="dot" style="background:${window.DEMO_HEX[v]}"></span>` : '';
+    chips.push(`<button type="button" class="chip" data-f="${f}" data-v="${esc(v)}" aria-label="${esc((f==='color'?cname(v):v))} の条件を外す">${lead}${esc(f==='color'?cname(v):v)}<svg class="i"><use href="#i-x"/></svg></button>`);
+  }
+  $('#chips').innerHTML = chips.length ? chips.join('') + `<button type="button" class="clear" data-clear>すべて解除</button>` : '';
+  const n = FACETS.reduce((a,[f]) => a + state.f[f].size, 0);
+  $('#mBadge').hidden = !n; $('#mBadge').textContent = n;
+}
+
+function cardHTML(g){
+  const it = g[0], gone = it.status === 'gone';
+  return `<article class="card ${gone?'gone':''}" data-key="${esc(groupKey(it))}">
+    <a href="?detail=${esc(it.id)}" data-id="${esc(it.id)}" aria-label="${esc(`${it.name} ${cname(it.colorName)} ${it.size}${g.length>1?` ${g.length}着`:''}`)}">
+      <div class="ph"><img src="${it.image}" alt="" loading="lazy" decoding="async">${g.length>1?`<span class="qty num">×${g.length}</span>`:''}${gone?'<span class="gonetag">手放した</span>':''}</div>
+      <div class="meta">
+        <div class="nm">${esc(it.name)}</div>
+        <div class="row"><span class="cl"><span class="dot" style="background:${it.colorHex}"></span><span class="cn">${esc(cname(it.colorName))}</span></span><span class="size num">${esc(it.size)}${it.length?` <span style="color:var(--sub)">/${esc(it.length)}</span>`:''}</span></div>
+        <div class="when"><span class="num">${ym(it.date)}</span> 購入・${esc(it.brand)}</div>
+      </div>
+    </a></article>`;
+}
+
+function renderGrid(){
+  state.groups = buildGroups();
+  const pieces = state.groups.reduce((a,g) => a + g.length, 0);
+  $('#count').textContent = pieces;
+  $('#sheetApply').textContent = `${pieces}点を表示`;
+  $('#grid').innerHTML = state.groups.length ? state.groups.map(cardHTML).join('')
+    : `<div class="empty"><p>条件に合う服がありません</p><button type="button" class="btn" data-clear>条件をすべて解除</button></div>`;
+}
+
+function render(){ renderStats(); renderFacets(); renderChips(); renderGrid(); renderSort(); }
+
+function renderSort(){
+  $('#sortSel').innerHTML = SORTS.map(([v,l]) => `<option value="${v}" ${state.sort===v?'selected':''}>${l}</option>`).join('');
+  $('#sortList').innerHTML = SORTS.map(([v,l]) => `<button type="button" data-sort="${v}" aria-pressed="${state.sort===v}">${l}${state.sort===v?'<svg class="i"><use href="#i-check"/></svg>':''}</button>`).join('');
+  $('#mSortVal').textContent = SORTS.find(s => s[0]===state.sort)[1];
+}
+
+/* ---------- view toggle with FLIP ---------- */
+function syncViewButtons(){ $$('.views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === state.view)); }
+function setView(v){
+  if (v === state.view) return;
+  const grid = $('#grid');
+  const cards = [...grid.querySelectorAll('.card')];
+  const vis = r => r.bottom > -200 && r.top < innerHeight + 200;
+  const first = new Map(cards.map(c => [c, { ph: c.querySelector('.ph').getBoundingClientRect(), card: c.getBoundingClientRect() }]));
+  state.view = v; grid.dataset.view = v; syncViewButtons();
+  if (reduce.matches) return;
+  for (const c of cards) {
+    const f = first.get(c), ph = c.querySelector('.ph'), meta = c.querySelector('.meta');
+    const l = ph.getBoundingClientRect(), lc = c.getBoundingClientRect();
+    if (!vis(f.ph) && !vis(l)) continue;
+    const s = f.ph.width / l.width;
+    ph.animate([{ transformOrigin:'0 0', transform:`translate(${f.ph.left-l.left}px,${f.ph.top-l.top}px) scale(${s})` }, { transformOrigin:'0 0', transform:'none' }],
+      { duration: 300, easing: 'cubic-bezier(0.2,0,0,1)' });
+    meta.animate([{ opacity:0, transform:`translate(${f.card.left-lc.left}px,${f.card.top-lc.top}px)` }, { opacity:1, transform:'none' }],
+      { duration: 300, easing: 'cubic-bezier(0.2,0,0,1)' });
+  }
+}
+
+/* ---------- dialogs ---------- */
+function openDlg(d){ if (!d.open) { d.classList.remove('closing'); d.showModal(); if (d.id === 'detail') { d.tabIndex = -1; d.focus(); } } }
+function closeDlg(d, done){
+  if (!d.open) return;
+  if (reduce.matches) { d.close(); done && done(); return; }
+  d.classList.add('closing');
+  d.addEventListener('animationend', function h(e){ if (e.target !== d) return; d.removeEventListener('animationend', h); d.classList.remove('closing'); d.close(); done && done(); });
+}
+$$('dialog').forEach(d => {
+  d.addEventListener('cancel', e => { e.preventDefault(); d === $('#detail') ? closeDetail() : closeDlg(d); });
+  d.addEventListener('click', e => {
+    if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d === $('#detail') ? closeDetail() : closeDlg(d); }
+    if (e.target.closest('[data-close]')) d === $('#detail') ? closeDetail() : closeDlg(d);
+  });
+});
+
+/* ---------- detail ---------- */
+const FIT = [['ok','ぴったり'],['small','小さい'],['big','大きい']];
+function groupOf(id){
+  const g = state.groups.find(g => g.some(i => i.id === id));
+  if (g) return g;
+  const it = ITEMS.find(i => i.id === id); if (!it) return null;
+  return ITEMS.filter(i => groupKey(i) === groupKey(it));
+}
+function openDetail(id, dir){
+  const g = groupOf(id); if (!g) return;
+  const it = g[0]; state.open = it.id;
+  const idx = state.groups.findIndex(x => x.some(i => i.id === it.id));
+  $('#dPos').innerHTML = idx >= 0 ? `<b>${idx+1}</b> / ${state.groups.length}` : '';
+  $('#dPrev').disabled = !(idx > 0); $('#dNext').disabled = !(idx >= 0 && idx < state.groups.length - 1);
+  $('#dPhoto').innerHTML = `<img src="${it.image}" alt="${esc(it.name)}（${esc(cname(it.colorName))}）">${g.length>1?`<span class="qty num" style="font-size:14px;padding:4px 12px">×${g.length}</span>`:''}`;
+  const b = $('#dBody');
+  b.innerHTML = `
+    <p class="dbrand">${esc(it.brand)}</p>
+    <h2 class="dname">${esc(it.name)}</h2>
+    <p class="dcat">${esc(it.category)}</p>
+    <dl class="spec">
+      <dt>カラー</dt><dd><span class="dot" style="background:${it.colorHex};width:20px;height:20px"></span>${esc(cname(it.colorName))} <span style="color:var(--sub);font-size:13px">${esc(it.colorName)}</span></dd>
+      <dt>サイズ</dt><dd><span class="sizebox num">${esc(it.size)}</span>${it.length?`<span style="font-size:13px;color:var(--sub)">股下 <span class="num" style="color:var(--ink);font-size:15px">${esc(it.length)}</span> cm</span>`:''}</dd>
+    </dl>
+    <div class="units"><h3>購入の記録 <span class="num" style="font-weight:500;color:var(--sub)">${g.length}着</span></h3>
+    ${g.map(u => `<div class="unit" data-id="${esc(u.id)}">
+      <div class="uhead"><span class="num" style="font-size:15px">${ymd(u.date)}</span><span class="st">${esc(u.store||'')}</span>${u.status==='gone'?'<span class="gone">手放した</span>':''}</div>
+      <div class="ucontrols">
+        <div class="fit" role="group" aria-label="サイズの評価">${FIT.map(([v,l]) => `<button type="button" data-fit="${v}" aria-pressed="${u.fit===v}">${l}</button>`).join('')}</div>
+        <button type="button" class="gonebtn" data-gone aria-pressed="${u.status==='gone'}">${u.status==='gone'?'持っているに戻す':'手放した'}</button>
+      </div></div>`).join('')}
+    </div>`;
+  if (dir && !reduce.matches) { b.classList.remove('swapL','swapR'); void b.offsetWidth; b.classList.add(dir < 0 ? 'swapL' : 'swapR'); }
+  const url = new URL(location); url.searchParams.set('detail', it.id); history.replaceState(null, '', url);
+  openDlg($('#detail'));
+}
+function closeDetail(){
+  closeDlg($('#detail'), () => { const url = new URL(location); url.searchParams.delete('detail'); history.replaceState(null, '', url); const a = document.querySelector(`.card a[data-id="${state.open}"]`); a && a.focus(); });
+}
+function step(d){
+  const idx = state.groups.findIndex(x => x.some(i => i.id === state.open));
+  const n = state.groups[idx + d]; if (idx < 0 || !n) return;
+  openDetail(n[0].id, d);
+}
+$('#dPrev').onclick = () => step(-1); $('#dNext').onclick = () => step(1);
+$('#detail').addEventListener('keydown', e => {
+  if (e.target.matches('input,select,textarea')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+});
+$('#detail').addEventListener('click', e => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  const row = btn.closest('.unit'), u = row && ITEMS.find(i => i.id === row.dataset.id);
+  if (btn.dataset.fit && u) { u.fit = u.fit === btn.dataset.fit ? '' : btn.dataset.fit; row.querySelectorAll('[data-fit]').forEach(x => x.setAttribute('aria-pressed', u.fit === x.dataset.fit)); toast(u.fit ? `「${FIT.find(f=>f[0]===u.fit)[1]}」と記録しました` : '評価を外しました'); return; }
+  if (btn.hasAttribute('data-gone') && u) {
+    u.status = u.status === 'gone' ? 'own' : 'gone'; const keep = u.id;
+    renderStats(); renderFacets(); renderChips(); renderGrid(); openDetail(keep);
+    toast(u.status === 'gone' ? '手放した服に移しました' : '持っている服に戻しました'); return;
+  }
+  const act = btn.dataset.act, g = groupOf(state.open); if (!act || !g) return;
+  const it = g[0];
+  if (act === 'edit') toast('編集画面はモックアップでは省略しています');
+  if (act === 'dup') { ITEMS.push({ ...it, id:'m-'+Date.now(), date:new Date().toISOString().slice(0,10), fit:'', status:'own', store:'手動で追加' }); render(); openDetail(it.id); toast('1着追加しました'); }
+  if (act === 'delete') {
+    if (!confirm(`「${it.name}」${g.length>1?`（${g.length}着すべて）`:''}を削除します。元に戻せません。\n持っていないだけなら「手放した」を使うと記録が残ります。`)) return;
+    for (const x of g) ITEMS.splice(ITEMS.indexOf(x), 1);
+    closeDetail(); render(); toast('削除しました');
+  }
+});
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const opt = t.closest('.opt[data-f], .chip[data-f]');
+  if (opt) { const s = state.f[opt.dataset.f], v = opt.dataset.v; s.has(v) ? s.delete(v) : s.add(v); renderFacets(); renderChips(); renderGrid();
+    if (opt.closest('#sheetFacets, #sideFacets')) { const sel = `[data-f="${opt.dataset.f}"][data-v="${CSS.escape(v)}"]`; const n = opt.closest('#sheetFacets, #sideFacets').querySelector(sel); n && n.focus(); }
+    return; }
+  if (t.closest('[data-clear]')) { FACETS.forEach(([f]) => state.f[f].clear()); renderFacets(); renderChips(); renderGrid(); return; }
+  const st = t.closest('[data-status]');
+  if (st) { state.status = st.dataset.status; renderFacets(); renderChips(); renderGrid(); const n = st.closest('#sheetFacets, #sideFacets').querySelector(`[data-status="${st.dataset.status}"]`); n && n.focus(); return; }
+  const card = t.closest('.card a');
+  if (card && !e.metaKey && !e.ctrlKey) { e.preventDefault(); openDetail(card.dataset.id); return; }
+  const vb = t.closest('.views button'); if (vb) { setView(vb.dataset.view); return; }
+  const so = t.closest('[data-sort]'); if (so) { state.sort = so.dataset.sort; renderSort(); renderGrid(); closeDlg($('#sortSheet')); return; }
+  const tab = t.closest('[data-tab]');
+  if (tab) {
+    $$('[data-tab]').forEach(b => b.dataset.tab === tab.dataset.tab ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+    const w = tab.dataset.tab === 'wardrobe'; $('#tab-wardrobe').hidden = !w; $('#tab-other').hidden = w;
+    $('#otherMsg').textContent = `「${tab.textContent.trim()}」の画面はこのモックアップでは省略しています（一覧と服の詳細の 2 画面だけ）。`; return; }
+  if (t.closest('[data-add]')) { toast('服を追加する画面はモックアップでは省略しています'); return; }
+  const mb = t.closest('#menuBtn'); const menu = $('#menu');
+  if (mb) { const open = menu.hidden; menu.hidden = !open; menu.classList.toggle('open', open); mb.setAttribute('aria-expanded', open); if (open) menu.querySelector('button').focus(); return; }
+  if (!menu.hidden && !t.closest('#menu')) { menu.hidden = true; $('#menuBtn').setAttribute('aria-expanded', false); }
+  const mi = t.closest('#menu button');
+  if (mi) { menu.hidden = true; $('#menuBtn').setAttribute('aria-expanded', false);
+    if (mi.dataset.open) openDlg($('#' + mi.dataset.open)); else toast(mi.dataset.toast); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#menu').hidden) { $('#menu').hidden = true; $('#menuBtn').setAttribute('aria-expanded', false); $('#menuBtn').focus(); } });
+document.addEventListener('toggle', e => { const d = e.target.closest && e.target.closest('details.facet'); if (d) openState[d.dataset.facet] = d.open; }, true);
+$('#sortSel').onchange = e => { state.sort = e.target.value; renderSort(); renderGrid(); };
+$('#mFilter').onclick = () => { $('#sheetFacets').innerHTML = facetHTML(); openDlg($('#filterSheet')); };
+$('#mSort').onclick = () => openDlg($('#sortSheet'));
+
+/* PDF 取り込み（見た目だけ） */
+const drop = $('#drop'), pdf = $('#pdfInput');
+const showFiles = files => { const n = [...files].filter(f => /pdf$/i.test(f.name)); if (!n.length) return; $('#pdfName').hidden = false; $('#pdfName').textContent = n.map(f => f.name).join('、'); $('#impGo').disabled = false; };
+pdf.onchange = () => showFiles(pdf.files);
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); if (t === 'drop') showFiles(e.dataTransfer.files); }));
+$('#impGo').onclick = () => { closeDlg($('#importDlg')); toast('モックアップのため取り込みは行いません'); };
+
+let tt; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200); }
+
+/* ---------- start ---------- */
+$('#grid').dataset.view = state.view; syncViewButtons();
+render();
+const q = new URL(location).searchParams.get('detail');
+if (q) openDetail(q);
+})();
+</script>
+</body>
+</html>
