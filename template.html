@@ -323,6 +323,7 @@ dialog:focus-visible{outline:none}
 .improw{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .impinfo{font-size:14px}
 .impinfo b{font-size:18px;margin:0 4px}
+.warn{background:var(--tint);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.6;margin:12px 0 0}
 .err{color:var(--red);background:var(--red-tint);border-radius:12px;padding:8px 12px;font-size:13px;margin:12px 0 0}
 code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--stage);padding:0 4px;border-radius:4px}
 
@@ -613,7 +614,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
     <h2 id="impTitle">購入履歴を取り込む</h2>
     <p class="lead">ユニクロ・GU の購入履歴を読み取り、まだ入っていない服だけを足します。読み取った内容はこのブラウザの中だけを通り、どこにも送りません。</p>
     <ol class="steps">
-      <li><div>下のボタンを<b>ブックマークバーへドラッグ</b>して登録します（はじめの 1 回だけ）。
+      <li><div>下のボタンを<b>ブックマークバーへドラッグ</b>して登録します（はじめの 1 回と、「ブックマークが古い」と出たとき）。
         <div class="bmrow"><a class="bm" id="bmLink" href="#" draggable="true"><svg class="i"><use href="#i-bookmark"/></svg>ワードローブに取り込む</a><button type="button" class="btn sm" id="bmCopy">コードをコピー</button></div>
         <p class="fine">スマホでは、好きなページをブックマークに登録し、その URL を「コードをコピー」でコピーした文字に書き換えます。</p></div></li>
       <li><div>ユニクロ／GU の<b>購入履歴のページ</b>をログインした状態で開き、登録したブックマークを押します。</div></li>
@@ -626,6 +627,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
       <span class="impinfo" id="impInfo" aria-live="polite"></span>
     </div>
     <p class="err" id="impErr" role="alert" hidden></p>
+    <p class="warn" id="impOld" role="status" hidden>ブックマークが古いため、金額を読み取れていません。上の「ワードローブに取り込む」をブックマークバーへドラッグし直し、古いブックマークを消してから、購入履歴のページでもう一度押してください。</p>
     <p class="fine">ブックマークが動かないときは、購入履歴のページを PDF に保存し、<code>wardrobe.py</code> でアプリに埋め込む方法も使えます（README を参照）。</p>
     <div class="acts"><button type="button" class="btn" data-close>閉じる</button><button type="button" class="btn primary" id="impGo" disabled>追加する</button></div>
   </div>
@@ -1478,6 +1480,7 @@ function parseImport(text){
     }
   }
   rows.sort((a,b)=>b.date.localeCompare(a.date));
+  rows.oldBookmark = data.items.every(it=>!Object.prototype.hasOwnProperty.call(it,'price'));
   const seen = {};
   for(const it of rows){
     const base = [it.brand,it.code,it.colorCode,it.size,it.length,it.date].join('|');
@@ -1490,7 +1493,7 @@ function previewImport(){
   const text = $('#impText').value.trim();
   const err = $('#impErr'), info = $('#impInfo');
   importRows = []; importFill = [];
-  err.hidden = true; err.textContent = ''; info.innerHTML = ''; $('#impGo').disabled = true;
+  err.hidden = true; err.textContent = ''; info.innerHTML = ''; $('#impOld').hidden = true; $('#impGo').disabled = true;
   if(!text) return;
   try{
     const rows = parseImport(text);
@@ -1499,6 +1502,7 @@ function previewImport(){
     importFill = rows.filter(r=>{ const h=have.get(r.id); return h && r.price!=null && h.price==null && !h.priceManual; });
     info.innerHTML = `新しく追加<b class="num">${importRows.length}</b>件／取り込み済み<b class="num">${rows.length-importRows.length}</b>件${importFill.length?`／金額を書き足す<b class="num">${importFill.length}</b>件`:''}`;
     $('#impGo').disabled = !importRows.length && !importFill.length;
+    $('#impOld').hidden = !rows.oldBookmark;
   }catch(e){ err.textContent = e.message; err.hidden = false; }
 }
 function openImport(){
