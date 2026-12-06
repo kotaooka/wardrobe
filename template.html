@@ -789,7 +789,7 @@ function writeURL(){
   if(state.status!=='own') u.searchParams.set('status',state.status);
   if(state.sort!=='new') u.searchParams.set('sort',state.sort);
   if(state.q.trim()) u.searchParams.set('q',state.q);
-  if(state.year) u.searchParams.set('year',state.year);
+  if(state.year && state.tab==='spend') u.searchParams.set('year',state.year);
   for(const [f] of FACETS) for(const v of state.f[f]) u.searchParams.append(f,v);
   if(u.href!==location.href) try{ history.replaceState(history.state,'',u.href); }catch{}
 }
@@ -1309,15 +1309,18 @@ function renderSpend(){
     const ys = years.length ? years : [];
     const all = [];
     if(ys.length) for(let n=+ys[0]; n<=+ys.at(-1); n++) all.push(String(n));
-    cols = all.map(k=>({ key:k, label:`${k}`, v:ITEMS.filter(i=>(i.date||'').startsWith(k) && toPrice(i.price)!=null).reduce((a,i)=>a+toPrice(i.price),0) }));
+    cols = all.map(k=>({ key:k, label:`${k}`, go:years.includes(k), v:ITEMS.filter(i=>(i.date||'').startsWith(k) && toPrice(i.price)!=null).reduce((a,i)=>a+toPrice(i.price),0) }));
+    const undated = priced.filter(i=>!/^\d{4}-\d{2}/.test(i.date||''));
+    if(undated.length) cols.push({ key:'none', label:'日付なし', v:undated.reduce((a,i)=>a+toPrice(i.price),0) });
     $('#spendChartTitle').textContent = '年ごとの金額';
   }
   const max = Math.max(1, ...cols.map(c=>c.v));
   $('#spendChart').dataset.mode = y ? 'month' : 'year';
   $('#spendChart').innerHTML = cols.map(c=>{
-    const tag = y ? 'div' : 'button type="button"';
-    const end = y ? 'div' : 'button';
-    return `<${tag} class="scol" data-bar data-key="${c.key}" data-value="${c.v}" title="${esc(c.label)} ${yen(c.v)}"${y?'':` aria-label="${esc(c.label)}年 ${yen(c.v)}"`}>
+    const btn = !y && c.go;
+    const tag = btn ? 'button type="button"' : 'div';
+    const end = btn ? 'button' : 'div';
+    return `<${tag} class="scol" data-bar data-key="${c.key}" data-value="${c.v}" title="${esc(c.label)} ${yen(c.v)}"${btn?` aria-label="${esc(c.label)}年 ${yen(c.v)}"`:''}>
       <span class="bv num">${c.v?yen(c.v):''}</span><span class="bt"><i style="height:${(c.v/max*100).toFixed(1)}%"></i></span><span class="bl num">${esc(c.label)}</span></${end}>`;
   }).join('');
   const byCat = new Map();
@@ -1345,7 +1348,7 @@ $('#restoreInput').addEventListener('change', async e=>{
     const data=JSON.parse(await file.text()); const items=data.items; if(!Array.isArray(items)) throw 0;
     if(!confirm(`${items.length} 件を読み込みます。同じIDの服は上書きされます。よろしいですか？`)) return;
     for(const it of items) if(it&&it.id) await save(it);
-    buildFilters(); render(); toast(`${items.length} 件を読み込みました`);
+    buildFilters(); render(); toast(savedMsg(`${items.length} 件を読み込みました`));
   }catch{ toast('バックアップファイルを読めませんでした'); }
 });
 

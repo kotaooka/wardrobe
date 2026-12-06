@@ -215,3 +215,26 @@ test('分析のグラフの見た目が、適正サイズの横棒の見た目�
   assert.notEqual(bar.h, '264px');
   await ctx.close();
 });
+
+test('買い物のない年の棒は押せず、日付のない服は「日付なし」の棒に入り、年は分析のタブでだけ URL に入る', async () => {
+  const ctx = await newContext(browser);
+  const page = await openApp(ctx, url);
+  await page.click('.top [data-tab="spend"]');
+  assert.equal(await page.$$eval('#spendChart button[data-bar]', bs => bs.map(b => b.dataset.key).join(',')), '2024,2025,2026');
+  await page.click('.top .addbtn');
+  await page.waitForSelector('#formDlg[open]');
+  await page.fill('#itemForm [name="name"]', '試しの日付なしシャツ');
+  await page.fill('#itemForm [name="date"]', '');
+  await page.fill('#itemForm [name="price"]', '1000');
+  await page.click('#saveForm');
+  await page.waitForSelector('#formDlg:not([open])', { state: 'attached' });
+  assert.match(await page.textContent('#spendSum'), /¥17,960/);
+  assert.deepEqual(await bars(page), [['2024', 0], ['2025', 6980], ['2026', 9980], ['none', 1000]]);
+  await page.click('#spendYears [data-year="2025"]');
+  assert.equal(new URL(page.url()).searchParams.get('year'), '2025');
+  await page.click('.top [data-tab="wardrobe"]');
+  assert.equal(new URL(page.url()).searchParams.get('year'), null);
+  await page.click('.top [data-tab="spend"]');
+  assert.equal(new URL(page.url()).searchParams.get('year'), '2025');
+  await ctx.close();
+});
