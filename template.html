@@ -200,7 +200,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .storenote{margin:0;padding:8px 16px 8px;font-size:12px;line-height:1.6;color:var(--sub)}
 .years{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;margin:0 0 16px;scrollbar-width:none}
 .years::-webkit-scrollbar{display:none}
-.ychip{flex:none;border:1px solid var(--line-strong);background:var(--bg);border-radius:999px;min-height:40px;padding:0 16px;font-size:13px;color:var(--ink);white-space:nowrap}
+.ychip{flex:none;border:1px solid var(--line-strong);background:var(--bg);border-radius:999px;min-height:44px;padding:0 16px;font-size:13px;color:var(--ink);white-space:nowrap}
 .ychip:hover{border-color:var(--ink)}
 .ychip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .ssum{display:grid;grid-template-columns:repeat(3,auto) 1fr;border-bottom:1px solid var(--line)}
@@ -209,16 +209,15 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .spempty{padding:48px 0;text-align:left}
 .spempty p{margin:0 0 8px}
 .spempty .btn{margin-top:16px}
-.bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;height:240px;align-items:stretch;padding-top:8px;border-bottom:1px solid var(--ink)}
-.bars[data-mode="year"]{grid-auto-columns:minmax(0,120px)}
-.bar{display:flex;flex-direction:column;align-items:stretch;border:0;background:none;padding:0;min-width:0;font:inherit;color:inherit}
-button.bar{cursor:pointer}
-button.bar:hover .bt i{background:var(--sub)}
+.schart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:264px;align-items:stretch;padding-top:8px}
+.schart[data-mode="year"]{grid-auto-columns:minmax(0,160px)}
+.scol{display:flex;flex-direction:column;align-items:stretch;border:0;background:none;padding:0;min-width:0;font:inherit;color:inherit}
+button.scol{cursor:pointer}
+button.scol:hover .bt i{background:var(--sub)}
 .bv{font-size:12px;text-align:center;white-space:nowrap;min-height:18px;overflow:visible}
-.bt{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:4px 0 0}
+.bt{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:4px 4px 0;border-bottom:1px solid var(--ink)}
 .bt i{display:block;width:min(100%,48px);background:var(--ink);border-radius:2px 2px 0 0;min-height:0;transition:height 220ms var(--ease-out)}
-.bl{font-size:12px;color:var(--sub);text-align:center;padding:8px 0 0;position:relative;top:calc(100% + 0px);white-space:nowrap}
-.bars .bl{order:3}
+.bl{font-size:12px;color:var(--sub);text-align:center;padding:8px 0 0;white-space:nowrap}
 .tbl.cats .r,.tbl.cats .p,.tbl.cats .n{text-align:right;white-space:nowrap}
 .tbl.cats .p,.tbl.cats .n{font-variant-numeric:tabular-nums}
 .tbl.cats .share{width:40%}
@@ -380,9 +379,10 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
   .ssum .stat{padding:0;margin:0;border:0}
   .ssum .stat:last-child{grid-column:auto;padding-top:0}
   .ssum .stat b{font-size:18px}
-  .bars{height:200px;gap:4px}
-  .bars[data-mode="month"] .bv{display:none}
-  .bars[data-mode="month"] .bl{font-size:10px}
+  .schart{height:224px}
+  .bt{padding:4px 2px 0}
+  .schart[data-mode="month"] .bv{display:none}
+  .schart[data-mode="month"] .bl{font-size:10px}
   .tbl.cats{display:table}
   .tbl.cats thead{display:table-header-group}
   .tbl.cats tbody{display:table-row-group}
@@ -558,7 +558,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
     <div class="years" id="spendYears" role="group" aria-label="年"></div>
     <div id="spendSum"></div>
     <h2 class="sec" id="spendChartTitle">年ごとの金額</h2>
-    <div class="bars" id="spendChart"></div>
+    <div class="schart" id="spendChart"></div>
     <h2 class="sec">種類ごとの金額</h2>
     <table class="tbl cats" id="spendCats"></table>
   </section>
@@ -1317,7 +1317,7 @@ function renderSpend(){
   $('#spendChart').innerHTML = cols.map(c=>{
     const tag = y ? 'div' : 'button type="button"';
     const end = y ? 'div' : 'button';
-    return `<${tag} class="bar" data-bar data-key="${c.key}" data-value="${c.v}" title="${esc(c.label)} ${yen(c.v)}"${y?'':` aria-label="${esc(c.label)}年 ${yen(c.v)}"`}>
+    return `<${tag} class="scol" data-bar data-key="${c.key}" data-value="${c.v}" title="${esc(c.label)} ${yen(c.v)}"${y?'':` aria-label="${esc(c.label)}年 ${yen(c.v)}"`}>
       <span class="bv num">${c.v?yen(c.v):''}</span><span class="bt"><i style="height:${(c.v/max*100).toFixed(1)}%"></i></span><span class="bl num">${esc(c.label)}</span></${end}>`;
   }).join('');
   const byCat = new Map();

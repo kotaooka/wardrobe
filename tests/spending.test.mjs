@@ -204,3 +204,14 @@ test('375px で分析のタブに横スクロールが出ず、タブバーに 4
   }
   await ctx.close();
 });
+
+test('分析のグラフの見た目が、適正サイズの横棒の見た目を変えない', async () => {
+  const ctx = await newContext(browser);
+  const page = await openApp(ctx, url);
+  await page.click('.top [data-tab="size"]');
+  const bar = await page.$eval('#sizeBoxes .bars .bar', el => ({ display: getComputedStyle(el).display, cols: getComputedStyle(el).gridTemplateColumns.split(' ').length, h: getComputedStyle(el.parentElement).height }));
+  assert.equal(bar.display, 'grid');
+  assert.equal(bar.cols, 3);
+  assert.notEqual(bar.h, '264px');
+  await ctx.close();
+});

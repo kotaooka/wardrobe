@@ -85,10 +85,14 @@
     ['ラウンジセット','CREAM','L','','2026-11-20','GU'],['ヒートテックTシャツ','BLACK','M','','2025-11-03','ユニクロ'],
     ['フランネルシャツ','BROWN','M','','2023-12-02','ユニクロ'],['スウェットパンツ','GRAY','S','','2021-04-10','ユニクロ'],
   ];
+  const PRICE = { 'クルーネックTシャツ':1500, 'オックスフォードシャツ':2490, 'ミラノリブセーター':3990, 'オーバーサイズスウェットシャツ':3990,
+    'フリースジャケット':2990, 'ダウンジャケット':7990, 'ワイドストレートパンツ':3990, 'イージーワイドパンツ':1990, 'チノパンツ':3990,
+    'スラックス':4990, 'ポロシャツ':2990, 'ボクサーブリーフ':990, 'パイルソックス':590, 'リブソックス':390, 'テーラードジャケット':6990,
+    'ラウンジセット':2490, 'ヒートテックTシャツ':1500, 'フランネルシャツ':2990 };
   memoryOnly = true;
   ITEMS = rows.map((r,i)=>{ const cat=guessCategory(r[0]); return { id:'demo-'+i, source:'purchase', brand:r[5], name:r[0], category:cat,
     colorName:r[1], colorCode:'', gender:'MEN', size:r[2], length:r[3], date:r[4], store:'オンラインストア', code:'', image:pic(r[0], cat, r[1]),
-    status:'own', fit:'', note:'' }; });
+    status:'own', fit:'', note:'', price:PRICE[r[0]] }; });
   ITEMS.find(i=>i.name==='スウェットパンツ').status='gone';
   buildFilters(); render();
   if (typeof closeDetail === 'function' && document.querySelector('#detail').open) closeDetail();
