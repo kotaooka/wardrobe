@@ -29,18 +29,17 @@ def detect_brand(pdf_path: Path, doc) -> str:
 def thumb(doc, xref: int) -> str | None:
     try:
         pix = pymupdf.Pixmap(doc, xref)
-        if pix.n - pix.alpha >= 4:  # CMYK → RGB
+        if pix.n - pix.alpha >= 4:
             pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
         if pix.alpha:
             pix = pymupdf.Pixmap(pix, 0)
         scale = THUMB_W / pix.width
         if scale < 1:
-            # 縮小は Pixmap から一度 PNG を作って描画し直すのが一番素直
             src = pymupdf.open("png", pix.tobytes("png"))
             pg = src[0]
             pix = pg.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
         return "data:image/jpeg;base64," + base64.b64encode(pix.tobytes("jpeg", jpg_quality=78)).decode()
-    except Exception as e:  # 画像が壊れていても本体の抽出は続ける
+    except Exception as e:
         print(f"  ! 画像 xref={xref} を読めませんでした: {e}", file=sys.stderr)
         return None
 
@@ -48,16 +47,15 @@ def thumb(doc, xref: int) -> str | None:
 def parse_pdf(path: Path) -> list[dict]:
     doc = pymupdf.open(path)
     brand = detect_brand(path, doc)
-    lines = []   # (page, y0, x0, text)
-    images = []  # (page, y0, x0, xref)
+    lines = []
+    images = []
     for pno, page in enumerate(doc):
-        # 同じ画像は PDF 内で共有されるので xref は重複しうる（重複除去しない）
         for info in page.get_image_info(xrefs=True):
             xref, bbox = info["xref"], info["bbox"]
             if not xref:
                 continue
             w, h = bbox[2] - bbox[0], bbox[3] - bbox[1]
-            if h > w * 1.1:  # 商品画像は縦長（バナーは横長）
+            if h > w * 1.1:
                 images.append((pno, bbox[1], bbox[0], xref))
         for b in page.get_text("dict")["blocks"]:
             if b["type"] != 0:
@@ -82,13 +80,11 @@ def parse_pdf(path: Path) -> list[dict]:
             cur[{"商品番号": "code", "カラー": "color", "サイズ": "size", "レングス": "length",
                  "購入日": "date", "購入場所": "store"}[key]] = val.strip()
             continue
-        # 次の行が「商品番号:」なら、この行は商品名
         nxt = lines[i + 1][3] if i + 1 < len(lines) else ""
         if nxt.startswith("商品番号"):
             cur = {"brand": brand, "name": t, "_pos": (pno, y)}
             items.append(cur)
 
-    # 商品名の行と上端がそろっている左側の画像を、その商品の画像とみなす
     for it in items:
         pno, y = it.pop("_pos")
         best = None
@@ -107,10 +103,8 @@ def parse_pdf(path: Path) -> list[dict]:
 
 
 def normalize(it: dict) -> dict:
-    # カラー "09 BLACK" → code/name
     cm = re.match(r"(\d+)\s+(.*)", it.get("color", ""))
     it["colorCode"], it["colorName"] = (cm.group(1), cm.group(2)) if cm else ("", it.get("color", ""))
-    # サイズ "MEN M" / "WOMEN 28" / "MEN 25-27"
     sm = re.match(r"(MEN|WOMEN|KIDS|BABY|UNISEX)\s+(.*)", it.get("size", ""))
     it["gender"], it["sizeLabel"] = (sm.group(1), sm.group(2)) if sm else ("", it.get("size", ""))
     d = re.match(r"(\d{4})/(\d{1,2})(?:/(\d{1,2}))?", it.get("date", ""))
@@ -127,7 +121,6 @@ def collect(pdfs: list[Path]) -> list[dict]:
         noimg = sum(1 for i in items if not i["image"])
         print(f"{p.name}: {items[0]['brand'] if items else '?'} {len(items)} 件 (画像なし {noimg})")
         all_items += items
-    # PDF 側で画像が読み込まれていなかった商品は、同じ商品（同色→別色）の画像で補う
     for it in all_items:
         if not it["image"]:
             for same_color in (True, False):
@@ -139,7 +132,6 @@ def collect(pdfs: list[Path]) -> list[dict]:
     all_items.sort(key=lambda i: i["date"], reverse=True)
     seen = {}
     for it in all_items:
-        # アプリ側で「取り込み済みか」を判定する安定ID（同じ日に同じ物を複数買った場合は連番）
         base = "|".join([it["brand"], it.get("code", ""), it["colorCode"], it["size"], it["length"], it["date"]])
         seen[base] = seen.get(base, 0) + 1
         it["id"] = f"{base}|{seen[base]}"
