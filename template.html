@@ -6,16 +6,13 @@
 <title>マイワードローブ</title>
 <meta name="description" content="ユニクロ・GU の購入履歴から、持っている服の一覧と適正サイズを出すアプリ">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
 <style>
 :root{
   --stage:#F4F4F4; --bg:#FFFFFF; --ink:#000000; --red:#E00000;
   --sub:#6B6B6B; --line:#E6E6E6; --line-strong:#DADADA; --tint:#F4F4F4; --red-tint:#FDECEC;
   --glass:rgba(255,255,255,.8); --scrim:rgba(0,0,0,.28); --spot:#FFFFFF; --pstage:#F4F4F4; --pspot:#FFFFFF;
   --shadow:0 24px 64px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06);
-  --jp:"Noto Sans JP", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+  --jp:"Hiragino Kaku Gothic Pro", "Hiragino Sans", Meiryo, "BIZ UDPGothic", "Helvetica Neue", Helvetica, Arial, -apple-system, system-ui, sans-serif;
   --ease:cubic-bezier(0.2,0,0,1); --ease-in:cubic-bezier(0.3,0,1,1); --ease-out:cubic-bezier(0.05,0.7,0.1,1);
   --hh:64px; color-scheme:light;
 }
@@ -130,6 +127,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .card a{display:block;text-decoration:none;color:inherit;border-radius:4px}
 .ph{position:relative;aspect-ratio:3/4;background:radial-gradient(120% 80% at 50% 30%, var(--pspot) 0%, var(--pstage) 62%);overflow:hidden}
 .ph img{position:absolute;inset:6% 8%;width:84%;height:88%;object-fit:contain;mix-blend-mode:multiply;transition:transform 420ms var(--ease)}
+.ph img.shop{inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 @media (hover:hover){ .card a:hover .ph img{transform:scale(1.045)} }
 .noimg{position:absolute;inset:0;display:grid;place-items:center;color:#6B6B6B;font-size:12px}
 .qty{position:absolute;left:0;top:0;background:#FFFFFF;color:#000000;font-size:12px;font-weight:700;padding:2px 8px;border-radius:0 0 12px 0}
@@ -219,6 +217,7 @@ dialog:focus-visible{outline:none}
 .dmain,.dinfo{display:contents}
 .dphoto{position:relative;background:radial-gradient(120% 80% at 50% 30%, var(--pspot) 0%, var(--pstage) 62%);min-height:0;overflow:hidden;touch-action:pan-y}
 .dphoto img{position:absolute;inset:8% 10%;width:80%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform 240ms var(--ease)}
+.dphoto img.shop{inset:0;width:100%;height:100%;mix-blend-mode:normal}
 .dphoto .qty{font-size:14px;padding:4px 12px}
 .dnav{display:flex;align-items:center;gap:4px;padding:12px 16px 12px 32px;border-bottom:1px solid var(--line)}
 .dnav .pos{font-size:14px;color:var(--sub);margin-right:auto}
@@ -681,7 +680,8 @@ const phone = matchMedia('(max-width: 767px)');
 let toastTimer;
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
 const groupKey = it=>[it.brand,it.name,it.colorName,it.size,it.length].join('|');
-const imgHTML = (it, alt='') => it.image ? `<img src="${esc(it.image)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : `<span class="noimg">写真なし</span>`;
+const shopCls = it => /^https:\/\/image\.uniqlo\.com\//.test(it.image||'') ? ' class="shop"' : '';
+const imgHTML = (it, alt='') => it.image ? `<img${shopCls(it)} src="${esc(it.image)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : `<span class="noimg">写真なし</span>`;
 const dotHTML = c => { const h=colorHex(c); return h?`<span class="dot" style="background:${h}"></span>`:''; };
 
 const FACETS = [['cat','カテゴリ'],['color','色'],['brand','ブランド'],['size','サイズ']];
@@ -910,7 +910,7 @@ function openDetailBase(id, dir){
   const idx = state.groups.findIndex(x=>x.some(i=>i.id===it.id));
   $('#dPos').innerHTML = idx>=0 ? `<b>${idx+1}</b> / ${state.groups.length}` : '';
   $('#dPrev').disabled = !(idx>0); $('#dNext').disabled = !(idx>=0 && idx<state.groups.length-1);
-  $('#dPhoto').innerHTML = `${it.image?`<img src="${esc(it.image)}" alt="${esc(it.name)}（${esc(it.colorName||'')}）">`:'<span class="noimg">写真なし</span>'}${g.length>1?`<span class="qty num">×${g.length}</span>`:''}`;
+  $('#dPhoto').innerHTML = `${it.image?`<img${shopCls(it)} src="${esc(it.image)}" alt="${esc(it.name)}（${esc(it.colorName||'')}）">`:'<span class="noimg">写真なし</span>'}${g.length>1?`<span class="qty num">×${g.length}</span>`:''}`;
   const b = $('#dBody');
   b.innerHTML = `
     <p class="dbrand">${esc(it.brand||'ブランドなし')}</p>

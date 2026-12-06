@@ -74,11 +74,12 @@ describe('PC 幅 1280px', () => {
     await ctx.close();
   });
 
-  test('Noto Sans JP を読み込み、SEED の行が残っている', async () => {
+  test('ユニクロと同じ端末の書体を使い、Web フォントは読み込まない。SEED の行が残っている', async () => {
     const fs = await import('node:fs');
     const src = fs.readFileSync(new URL('../template.html', import.meta.url), 'utf8');
     assert.ok(src.includes('const SEED = /*__DATA__*/[];'));
-    assert.match(src, /fonts\.googleapis\.com\/css2\?family=Noto\+Sans\+JP:wght@400;700/);
+    assert.match(src, /--jp:"Hiragino Kaku Gothic Pro", "Hiragino Sans", Meiryo,/);
+    assert.doesNotMatch(src, /fonts\.googleapis|@font-face/);
     assert.doesNotMatch(src.replace('accept="image/*"', ''), /\/\*(?!__DATA__\*\/)[\s\S]*?\*\//, 'コメントを書かない');
     assert.doesNotMatch(src, /<!--/, 'コメントを書かない');
   });

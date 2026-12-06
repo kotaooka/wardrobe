@@ -55,6 +55,9 @@ test('貼り付けた内容から wardrobe.py と同じ ID で服を追加する
   assert.equal(sweater.image, IMG);
   assert.equal(got.find(i => i.code === '900103').image, IMG);
   assert.equal(await page.locator('#grid .card img[src^="https://image.uniqlo.com/"]').count(), 2);
+  assert.equal(await page.locator('#grid .card img.shop').count(), 2, 'ユニクロ・GU の商品写真は枠いっぱいに出す');
+  const fill = await page.locator('#grid .card img.shop').first().evaluate(img => { const a = img.getBoundingClientRect(), b = img.parentElement.getBoundingClientRect(); return Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1; });
+  assert.ok(fill);
 
   await openImport(page);
   await page.fill('#impText', payload(ITEMS));

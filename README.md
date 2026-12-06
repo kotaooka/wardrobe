@@ -29,7 +29,7 @@
 |---|---|
 | ![適正サイズ](docs/size.jpg) | ![服の詳細](docs/detail.jpg) |
 
-<sub>スクリーンショットは架空のデータです（[docs/screenshot-demo.js](docs/screenshot-demo.js)）。</sub>
+<sub>スクリーンショットは架空のデータで、服の絵も描いたものです（[docs/screenshot-demo.js](docs/screenshot-demo.js)）。</sub>
 
 ## できること
 
@@ -77,7 +77,6 @@ PDF なしで `template.html` を開くと、空のワードローブとして�
 
 ## 外部への送信
 
-- 書体のため、Google Fonts から Noto Sans JP を読み込みます
 - ブックマークレットで取り込んだ服の写真は、ユニクロ・GU の画像サーバー（image.uniqlo.com）の URL から表示します（画像サーバーが別のサイトからの読み込みを許していないため、縮小して保存できません）
 - 服・写真・購入の記録などのデータは、どこにも送りません。ブックマークレットで集めた内容もクリップボードを通ってこのブラウザの中だけで扱います
 
@@ -101,7 +100,5 @@ PDF なしで `template.html` を開くと、空のワードローブとして�
 ## ライセンス
 
 [MIT](LICENSE)
-
-書体の [Noto Sans JP](https://fonts.google.com/noto/specimen/Noto+Sans+JP) は SIL Open Font License 1.1 です（Google Fonts から配信）。
 
 `wardrobe.py` が使う [PyMuPDF](https://github.com/pymupdf/PyMuPDF) は AGPL-3.0（または商用ライセンス）です。このリポジトリには含めておらず、`pip install` で各自入れる形です。
