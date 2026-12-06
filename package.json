@@ -1,0 +1,11 @@
+{
+  "name": "wardrobe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

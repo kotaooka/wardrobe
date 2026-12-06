@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>A案 ショーウィンドウ：書体の見本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 候補 1（index.html と同じ） -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<!-- 候補 2 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC&family=Noto+Sans+JP:wght@400;700&display=swap">
+<!-- 候補 3 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Zen+Kaku+Gothic+Antique:wght@400;700&display=swap">
+<style>
+:root{
+  --floor:#E7E3DC; --glass:rgba(250,248,244,.72); --glass-solid:#F3F0EB; --ink:#1B1A18; --ink-2:#5A5650;
+  --brass:#9C7A45; --on-brass:#100E0B; --stage:#D9D4CB; --surface:#F3F0EB; --line:rgba(27,26,24,.14);
+  --sys:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --floor:#16171A; --glass:rgba(28,30,34,.66); --glass-solid:#1E2024; --ink:#EDEAE4; --ink-2:#A9A59D;
+    --brass:#C9A66B; --on-brass:#16171A; --stage:#24262B; --surface:#1D1F23; --line:rgba(237,234,228,.14); }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--floor);color:var(--ink);font:400 16px/1.7 var(--sys)}
+.wrap{max-width:420px;margin:0 auto;padding:20px 0 40px;display:grid;gap:28px}
+.intro{padding:0 16px}
+.intro h1{margin:0 0 4px;font-size:20px}
+.intro p{margin:0;font-size:14px;color:var(--ink-2)}
+.cand{background:var(--surface);display:grid;gap:0}
+.c1{--d:"Bodoni Moda";--b:"Zen Kaku Gothic New"}
+.c2{--d:"Playfair Display SC";--b:"Noto Sans JP"}
+.c3{--d:"Italiana";--b:"Zen Kaku Gothic Antique"}
+.cand{font-family:var(--b),var(--sys)}
+.disp{font-family:var(--d),var(--b),serif;font-variant-numeric:lining-nums tabular-nums;font-weight:400}
+.head{padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.head h2{margin:0;font-size:15px;font-weight:700}
+.tag{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--brass);color:var(--on-brass);font-size:12px;font-weight:700;vertical-align:2px}
+.roles{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px}
+.roles dt{color:var(--ink-2)}
+.roles dd{margin:0;font-weight:700}
+.why{margin:8px 0 0;font-size:13px;line-height:1.6}
+.wt{margin:4px 0 0;font-size:12px;color:var(--ink-2)}
+.show{padding:18px 16px 4px}
+.mast{font-size:40px;line-height:1;margin:0}
+.jhead{margin:14px 0 6px;font-size:24px;line-height:1.4;font-weight:700}
+.body{margin:0;font-size:16px;line-height:1.75}
+.tile{margin:16px 0 0;position:relative;background:var(--stage);height:150px}
+.cap{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end;padding:10px 16px 12px;background:var(--glass)}
+.cap .nm{font-weight:700;font-size:15px}
+.cap .meta{font-size:13px;display:flex;gap:6px;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22)}
+.cap .sz{grid-column:2;grid-row:1/3;font-size:32px;line-height:.95;text-align:right}
+.cap .sz small{display:block;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:2px 0 0}
+.nums div{background:var(--floor);padding:10px 12px}
+.nums .disp{font-size:34px;line-height:1;display:block}
+.nums span:last-child{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.nums div{min-width:0;overflow:hidden}
+.ui{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 16px 18px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--brass);color:var(--on-brass);font:inherit;font-weight:700;font-size:15px}
+.chip{display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--brass);font-size:14px;font-weight:700}
+.nums .disp.date{font-size:22px;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>A案の書体の見本</h1>
+    <p>同じ色と部品のまま、書体の組み合わせだけを 3 通りに替えています。容量は、このページを開いたときに実際に読み込まれた woff2 の合計（Google Fonts は和文を文字の範囲ごとに分けて配信するので、使う文字が増えると増えます）。</p>
+  </div>
+
+  <!-- 候補 1 -->
+  <section class="cand c1" aria-labelledby="t1">
+    <div class="head">
+      <h2 id="t1">候補 1<span class="tag">index.html で使用</span></h2>
+      <dl class="roles"><dt>見出し・数字</dt><dd>Bodoni Moda 400・500</dd><dt>本文</dt><dd>Zen Kaku Gothic New 400・700</dd></dl>
+      <p class="why">雑誌の誌名のような細い縦線と太い横線で、サイズの「M」や件数が値札のように立つ。本文は細身で端正な角ゴシックで、写真の邪魔をしない。</p>
+      <p class="wt">容量（実測）：このページの文字で 和文 約 289 KiB（32 ファイル）＋欧文 約 45 KiB（1 ファイル、可変）。index.html 全体では 和文 約 182 KiB＋欧文 約 45 KiB</p>
+    </div>
+    <div class="show">
+      <p class="mast disp" lang="en">Wardrobe</p>
+      <p class="jhead">ミラノリブセーター</p>
+      <p class="body">最近買ったものほど重く数えて、次に買うサイズの目安を出します。合わなかった服は計算から外れます。</p>
+      <div class="tile"><div class="cap"><span class="nm">ワイドストレートパンツ</span><span class="meta"><span class="dot" style="--c:#26324f"></span>NAVY　ユニクロ</span><span class="sz disp">82<small>×2</small></span></div></div>
+    </div>
+    <div class="nums"><div><span class="disp">M</span><span>トップス</span></div><div><span class="disp">82</span><span>ウエスト</span></div><div><span class="disp">25-27</span><span>靴下</span></div></div>
+    <div class="nums"><div><span class="disp">25</span><span>持っている服</span></div><div><span class="disp">11/6</span><span>トップス／ボトムス</span></div><div><span class="disp date">2026.10.30</span><span>購入日</span></div></div>
+    <div class="ui"><button class="btn">＋ 服を追加</button><span class="chip">サイズ M</span><span class="chip">NAVY</span></div>
+  </section>
+
+  <!-- 候補 2 -->
+  <section class="cand c2" aria-labelledby="t2">
+    <div class="head">
+      <h2 id="t2">候補 2</h2>
+      <dl class="roles"><dt>見出し・数字</dt><dd>Playfair Display SC 400</dd><dt>本文</dt><dd>Noto Sans JP 400・700</dd></dl>
+      <p class="why">小文字もスモールキャップで組むので、誌名が店の看板のように揃う。数字はやや太く、小さくても読みやすい。本文は字種の揃った定番のゴシック。</p>
+      <p class="wt">容量（実測）：このページの文字で 和文 約 411 KiB（19 ファイル）＋欧文 約 24 KiB（1 ファイル）</p>
+    </div>
+    <div class="show">
+      <p class="mast disp" lang="en">Wardrobe</p>
+      <p class="jhead">ミラノリブセーター</p>
+      <p class="body">最近買ったものほど重く数えて、次に買うサイズの目安を出します。合わなかった服は計算から外れます。</p>
+      <div class="tile"><div class="cap"><span class="nm">ワイドストレートパンツ</span><span class="meta"><span class="dot" style="--c:#26324f"></span>NAVY　ユニクロ</span><span class="sz disp">82<small>×2</small></span></div></div>
+    </div>
+    <div class="nums"><div><span class="disp">M</span><span>トップス</span></div><div><span class="disp">82</span><span>ウエスト</span></div><div><span class="disp">25-27</span><span>靴下</span></div></div>
+    <div class="nums"><div><span class="disp">25</span><span>持っている服</span></div><div><span class="disp">11/6</span><span>トップス／ボトムス</span></div><div><span class="disp date">2026.10.30</span><span>購入日</span></div></div>
+    <div class="ui"><button class="btn">＋ 服を追加</button><span class="chip">サイズ M</span><span class="chip">NAVY</span></div>
+  </section>
+
+  <!-- 候補 3 -->
+  <section class="cand c3" aria-labelledby="t3">
+    <div class="head">
+      <h2 id="t3">候補 3</h2>
+      <dl class="roles"><dt>見出し・数字</dt><dd>Italiana 400（太さは 1 つだけ）</dd><dt>本文</dt><dd>Zen Kaku Gothic Antique 400・700</dd></dl>
+      <p class="why">細い線だけの軽い書体で、照明を落としたショーウィンドウの金文字のように静か。小さい数字は細すぎるので大きく使う。本文はやや古風で柔らかい角ゴシック。</p>
+      <p class="wt">容量（実測）：このページの文字で 和文 約 256 KiB（28 ファイル）＋欧文 約 10 KiB（1 ファイル）</p>
+    </div>
+    <div class="show">
+      <p class="mast disp" lang="en">Wardrobe</p>
+      <p class="jhead">ミラノリブセーター</p>
+      <p class="body">最近買ったものほど重く数えて、次に買うサイズの目安を出します。合わなかった服は計算から外れます。</p>
+      <div class="tile"><div class="cap"><span class="nm">ワイドストレートパンツ</span><span class="meta"><span class="dot" style="--c:#26324f"></span>NAVY　ユニクロ</span><span class="sz disp">82<small>×2</small></span></div></div>
+    </div>
+    <div class="nums"><div><span class="disp">M</span><span>トップス</span></div><div><span class="disp">82</span><span>ウエスト</span></div><div><span class="disp">25-27</span><span>靴下</span></div></div>
+    <div class="nums"><div><span class="disp">25</span><span>持っている服</span></div><div><span class="disp">11/6</span><span>トップス／ボトムス</span></div><div><span class="disp date">2026.10.30</span><span>購入日</span></div></div>
+    <div class="ui"><button class="btn">＋ 服を追加</button><span class="chip">サイズ M</span><span class="chip">NAVY</span></div>
+  </section>
+</div>
+</body>
+</html>

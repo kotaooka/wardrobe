@@ -4,8 +4,11 @@ data/
 *.pdf
 *.json
 !package.json
+!package-lock.json
 
 # ローカル環境
 .venv/
 .claude/
 __pycache__/
+node_modules/
+test-results/

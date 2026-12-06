@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C 案 ルックブック：書体の見本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@300;400;600&family=Zen+Kaku+Gothic+Antique:wght@300;400;700&family=Jost:wght@300;400;600&family=Sawarabi+Gothic&display=swap">
+<style>
+:root{ --paper:#F5F4F0; --ink:#1F1E1B; --thread:#6A7046; color-scheme:light dark;
+  --sys:system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+@media (prefers-color-scheme: dark){ :root{ --paper:#1A1A18; --ink:#E8E6E0; --thread:#A9B07A; } }
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0 auto;max-width:440px;padding:40px 20px 64px;font:400 16px/1.7 "IBM Plex Sans JP",var(--sys);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.intro h1{font-size:21px;font-weight:600;margin:0 0 8px}
+.intro p{margin:0;font-size:13px}
+.pair{margin-top:64px;display:grid;gap:16px}
+.no{font-size:13px;font-weight:600}
+.no b{display:inline-block;border:1px solid var(--ink);border-radius:999px;padding:0 10px;margin-left:8px;font-weight:600}
+.role{margin:0;font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.role dt{font-weight:600}.role dd{margin:0}
+.h{font-size:34px;line-height:1.35;margin:8px 0 0;letter-spacing:.04em}
+.body{margin:0}
+.nums{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.nums .size{font-size:34px;line-height:1.2}
+.nums .tag{font-size:13px}
+.count{font-size:13px}
+.count b{font-size:16px;margin:0 3px}
+.why,.kb{margin:0;font-size:13px}
+.kb{font-weight:600}
+/* 候補 1 */
+.p1{font-family:"IBM Plex Sans JP",var(--sys)}
+.p1 .h{font-weight:300}.p1 .size,.p1 .count b{font-weight:600}
+/* 候補 2 */
+.p2{font-family:"Zen Kaku Gothic Antique",var(--sys)}
+.p2 .h{font-weight:300}.p2 .size,.p2 .count b{font-weight:700}
+/* 候補 3：見出し・数字は Jost、本文は Sawarabi Gothic */
+.p3{font-family:"Sawarabi Gothic",var(--sys)}
+.p3 .h,.p3 .size,.p3 .count b,.p3 .tag{font-family:"Jost","Sawarabi Gothic",var(--sys)}
+.p3 .h{font-weight:400}.p3 .size,.p3 .count b{font-weight:600}
+.p3 .tag{font-weight:300}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>C 案「ルックブック」の書体</h1>
+  <p>色は C 案の紙・墨・縫い糸。同じ見出し・本文・数字を 3 つの組み合わせで並べています。容量は Google Fonts から実際に読み込んだ量で、和文は文字の範囲ごとに分かれたファイルのうち、画面で使う文字の分だけが届きます。</p>
+</header>
+
+<section class="pair p1">
+  <div class="no">候補 1<b>index.html で使用</b></div>
+  <dl class="role"><dt>見出し・本文・数字</dt><dd>IBM Plex Sans JP（300・400・600）</dd></dl>
+  <h2 class="h">ミラノリブセーター</h2>
+  <p class="body">洗濯表示のタグのように、名前・サイズ・色・購入日を同じ書き方で並べます。買い物の前に、何を何サイズで持っているかをすぐ確かめられます。</p>
+  <div class="nums"><span class="size">M</span><span class="size">82</span><span class="size">25-27</span><span class="tag">M ／ BEIGE ／ 2026.10</span></div>
+  <div class="count">持っている服<b>25</b>点　トップス<b>16</b>／ ボトムス<b>6</b>　×<b>2</b></div>
+  <p class="why">理由：服のタグに刷られた工業的な文字のように、細い字から太い字まで同じ骨格でそろい、太さの差だけで階層を作れる。</p>
+  <p class="kb">容量：一覧を開くと約 306 KiB（28 ファイル）、詳細も見ると計 約 406 KiB</p>
+</section>
+
+<section class="pair p2">
+  <div class="no">候補 2</div>
+  <dl class="role"><dt>見出し・本文・数字</dt><dd>Zen Kaku Gothic Antique（300・400・700）</dd></dl>
+  <h2 class="h">ミラノリブセーター</h2>
+  <p class="body">洗濯表示のタグのように、名前・サイズ・色・購入日を同じ書き方で並べます。買い物の前に、何を何サイズで持っているかをすぐ確かめられます。</p>
+  <div class="nums"><span class="size">M</span><span class="size">82</span><span class="size">25-27</span><span class="tag">M ／ BEIGE ／ 2026.10</span></div>
+  <div class="count">持っている服<b>25</b>点　トップス<b>16</b>／ ボトムス<b>6</b>　×<b>2</b></div>
+  <p class="why">理由：少し古風で手書きの名残がある角ゴシックで、紙の冊子に刷ったような柔らかさが出る。600 が無いので強調は 700。</p>
+  <p class="kb">容量：一覧を開くと約 243 KiB（28 ファイル）、詳細も見ると計 約 341 KiB</p>
+</section>
+
+<section class="pair p3">
+  <div class="no">候補 3</div>
+  <dl class="role"><dt>見出し・数字</dt><dd>Jost（300・400・600）</dd><dt>本文（和文）</dt><dd>Sawarabi Gothic（400 のみ）</dd></dl>
+  <h2 class="h">ミラノリブセーター</h2>
+  <p class="body">洗濯表示のタグのように、名前・サイズ・色・購入日を同じ書き方で並べます。買い物の前に、何を何サイズで持っているかをすぐ確かめられます。</p>
+  <div class="nums"><span class="size">M</span><span class="size">82</span><span class="size">25-27</span><span class="tag">M ／ BEIGE ／ 2026.10</span></div>
+  <div class="count">持っている服<b>25</b>点　トップス<b>16</b>／ ボトムス<b>6</b>　×<b>2</b></div>
+  <p class="why">理由：幾何学的な Jost でサイズや件数を服のブランドのロゴのように見せ、和文は太さ 1 つの Sawarabi で軽くする。和文の太字は合成になる。</p>
+  <p class="kb">容量：一覧を開くと約 175 KiB（18 ファイル）、詳細も見ると計 約 194 KiB</p>
+</section>
+</body>
+</html>
