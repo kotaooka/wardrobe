@@ -681,7 +681,7 @@ async function remove(it){
 const $ = s=>document.querySelector(s);
 const $$ = s=>[...document.querySelectorAll(s)];
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtDate = d=>d?d.replace(/-/g,'.'):'';
+const fmtDate = d=>d?esc(String(d).replace(/-/g,'.')):'';
 const sizeText = it=>[it.size, it.length?`丈${it.length}`:''].filter(Boolean).join(' / ');
 const today = ()=>new Date().toISOString().slice(0,10);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1049,7 +1049,9 @@ function openForm(base, units){
   $('#saveForm').onclick = async ()=>{
     if(!f.reportValidity()) return;
     const v = Object.fromEntries(new FormData(f));
-    const common = { name:v.name.trim(), category:v.category, brand:v.brand.trim(), colorName:v.colorName.trim(), size:v.size.trim(), length:v.length.trim(), note:v.note.trim(), image:pendingPhoto, imageApprox: pendingPhoto===it.image ? !!it.imageApprox : false };
+    const common = { name:v.name.trim(), category:v.category, brand:v.brand.trim(), colorName:v.colorName.trim(), size:v.size.trim(), length:v.length.trim(), note:v.note.trim() };
+    const photoChanged = pendingPhoto!==it.image;
+    if(!editing || photoChanged){ common.image = pendingPhoto; common.imageApprox = false; }
     if(!common.name){ f.name.focus(); return; }
     if(editing){
       for(const u of units){ Object.assign(u, common); if(units.length===1) u.date=v.date; await save(u); }
@@ -1149,7 +1151,7 @@ function renderSize(){
 function outerNote(tops){
   const fams = groupFamilies(tops).filter(f=>f.exchange);
   if(!fams.length) return '短期間に別サイズを買い直した服はありません。';
-  return fams.map(f=>`「${esc(f.name)}」は ${f.exchange}`).join('<br>');
+  return fams.map(f=>`「${esc(f.name)}」は ${esc(f.exchange)}`).join('<br>');
 }
 function trendText(bw){
   const pts=bw.map(i=>({t:new Date(i.date).getTime(),cm:waistCm(i).cm})).filter(p=>p.t).sort((a,b)=>a.t-b.t);
@@ -1186,7 +1188,7 @@ function groupFamilies(items){
     for(let a=0;a<f.list.length;a++) for(let b=a+1;b<f.list.length;b++){
       const A=f.list[a],B=f.list[b]; if(!A.date||!B.date||A.size===B.size) continue;
       const days=(new Date(B.date)-new Date(A.date))/864e5;
-      if(days<=14) f.exchange=`${fmtDate(A.date)} に ${A.size}、${days<1?'同じ日':Math.round(days)+'日後'}に ${B.size} を購入（交換していれば ${B.size} が合ったサイズ）`;
+      if(days<=14) f.exchange=`${String(A.date).replace(/-/g,'.')} に ${A.size}、${days<1?'同じ日':Math.round(days)+'日後'}に ${B.size} を購入（交換していれば ${B.size} が合ったサイズ）`;
     }
   }
   return fams;
