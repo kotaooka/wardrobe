@@ -8,12 +8,13 @@ after(async () => { await browser.close(); await server.close(); });
 
 const api = (items, total, next) => ({ status: 'ok', result: { items, pagination: { total, count: items.length, nextPageToken: next } } });
 const p = (o) => ({ ecName: '試しの商品', l1Id: '900301', color: { displayCode: '09', name: 'BLACK' }, size: { name: 'M' }, sizeGender: 'MEN',
-  pld: { name: '-' }, orderedAt: 1764500400, storeName: 'オンラインストア', quantity: 1, image: 'https://image.uniqlo.com/test/900301.jpg', ...o });
+  pld: { name: '-' }, orderedAt: 1764500400, storeName: 'オンラインストア', quantity: 1, image: 'https://image.uniqlo.com/test/900301.jpg',
+  price: { currency: { code: 'JPY', symbol: '¥' }, value: 1990 }, ...o });
 const PAGE1 = [
   p({}),
   p({ ecName: '試しのパンツ', l1Id: '900302', color: { displayCode: '69', name: 'NAVY' }, size: { name: '79' }, pld: { name: '73' }, orderedAt: 1735657200 }),
 ];
-const PAGE2 = [p({ ecName: '試しのソックス', l1Id: '900303', size: { name: '25-27' }, sizeGender: 'NO_GENDER', orderedAt: 1735650000, quantity: 3, storeName: '架空の町店' })];
+const PAGE2 = [p({ price: undefined, ecName: '試しのソックス', l1Id: '900303', size: { name: '25-27' }, sizeGender: 'NO_GENDER', orderedAt: 1735650000, quantity: 3, storeName: '架空の町店' })];
 
 async function bookmarkletCode(ctx) {
   const page = await openApp(ctx, appUrl);
@@ -65,7 +66,7 @@ test('ユニクロの購入履歴 API をたどって取り込みの JSON を作
   assert.equal(json.version, 1);
   assert.equal(json.brand, 'UNIQLO');
   assert.deepEqual(json.items[0], { brand: 'UNIQLO', name: '試しの商品', code: '900301', colorCode: '09', colorName: 'BLACK', size: 'MEN M', gender: 'MEN', sizeLabel: 'M',
-    length: '', date: '2025-11-30', store: 'オンラインストア', quantity: 1, image: 'https://image.uniqlo.com/test/900301.jpg?width=600' });
+    length: '', date: '2025-11-30', store: 'オンラインストア', quantity: 1, image: 'https://image.uniqlo.com/test/900301.jpg?width=600', price: 1990 });
   assert.equal(json.items[1].length, '73');
   assert.equal(json.items[1].size, 'MEN 79');
   assert.equal(json.items[1].date, '2025-01-01', '秒の時刻を日本時間の日付にする');
@@ -73,6 +74,7 @@ test('ユニクロの購入履歴 API をたどって取り込みの JSON を作
   assert.equal(json.items[2].gender, '');
   assert.equal(json.items[2].date, '2024-12-31');
   assert.equal(json.items[2].quantity, 3);
+  assert.equal(json.items[2].price, null, '金額が無ければ null');
 
   await popup.waitForLoadState();
   assert.equal(new URL(popup.url()).pathname, new URL(appUrl).pathname);

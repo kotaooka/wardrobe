@@ -197,6 +197,35 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sizepill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:0 12px;font-weight:700;white-space:nowrap}
 .fam .warnbox{margin-top:8px}
 
+.storenote{margin:0;padding:8px 16px 8px;font-size:12px;line-height:1.6;color:var(--sub)}
+.years{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;margin:0 0 16px;scrollbar-width:none}
+.years::-webkit-scrollbar{display:none}
+.ychip{flex:none;border:1px solid var(--line-strong);background:var(--bg);border-radius:999px;min-height:44px;padding:0 16px;font-size:13px;color:var(--ink);white-space:nowrap}
+.ychip:hover{border-color:var(--ink)}
+.ychip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.ssum{display:grid;grid-template-columns:repeat(3,auto) 1fr;border-bottom:1px solid var(--line)}
+.ssum .stat:last-child{border-right:0}
+#spendSum > .fine{margin-top:12px}
+.spempty{padding:48px 0;text-align:left}
+.spempty p{margin:0 0 8px}
+.spempty .btn{margin-top:16px}
+.schart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:264px;align-items:stretch;padding-top:8px}
+.schart[data-mode="year"]{grid-auto-columns:minmax(0,160px)}
+.scol{display:flex;flex-direction:column;align-items:stretch;border:0;background:none;padding:0;min-width:0;font:inherit;color:inherit}
+button.scol{cursor:pointer}
+button.scol:hover .bt i{background:var(--sub)}
+.bv{font-size:12px;text-align:center;white-space:nowrap;min-height:18px;overflow:visible}
+.bt{flex:1;display:flex;align-items:flex-end;justify-content:center;padding:4px 4px 0;border-bottom:1px solid var(--ink)}
+.bt i{display:block;width:min(100%,48px);background:var(--ink);border-radius:2px 2px 0 0;min-height:0;transition:height 220ms var(--ease-out)}
+.bl{font-size:12px;color:var(--sub);text-align:center;padding:8px 0 0;white-space:nowrap}
+.tbl.cats .r,.tbl.cats .p,.tbl.cats .n{text-align:right;white-space:nowrap}
+.tbl.cats .p,.tbl.cats .n{font-variant-numeric:tabular-nums}
+.tbl.cats .share{width:40%}
+.sbar{display:block;height:8px;background:var(--stage);border-radius:999px;overflow:hidden;margin-top:6px}
+.sbar i{display:block;height:100%;background:var(--ink)}
+.unit .pr{font-weight:700}
+.tbl .y{white-space:nowrap;text-align:right}
+
 .mbar,.tabbar,.fab{display:none}
 
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);max-width:none;max-height:none}
@@ -346,7 +375,22 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
   .grid[data-view="list"] .size{grid-row:1/3;grid-column:2}
   .grid[data-view="list"] .when{display:block;text-align:left;font-size:12px;grid-column:1}
   .grid[data-view="list"] .cl{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .ssum{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;padding:12px 0}
+  .ssum .stat{padding:0;margin:0;border:0}
+  .ssum .stat:last-child{grid-column:auto;padding-top:0}
+  .ssum .stat b{font-size:18px}
+  .schart{height:224px}
+  .bt{padding:4px 2px 0}
+  .schart[data-mode="month"] .bv{display:none}
+  .schart[data-mode="month"] .bl{font-size:10px}
+  .tbl.cats{display:table}
+  .tbl.cats thead{display:table-header-group}
+  .tbl.cats tbody{display:table-row-group}
+  .tbl.cats tr{display:table-row}
+  .tbl.cats td,.tbl.cats th{display:table-cell;border-bottom:1px solid var(--line);padding:12px 8px 12px 0}
+  .tbl.cats th{border-bottom-color:var(--ink)}
+  .tbl.cats .share{width:28%}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .tabbar button{border:0;background:none;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--sub)}
   .tabbar button[aria-current="page"]{color:var(--ink);font-weight:700}
   .tabbar svg{width:22px;height:22px}
@@ -418,6 +462,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
   <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5L17 17"/></symbol>
   <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M12 8.5a2 2 0 1 1 2-2c0 1-1 1.4-2 2v1.2L21 16a1.2 1.2 0 0 1-.7 2.2H3.7A1.2 1.2 0 0 1 3 16l9-6.3"/></symbol>
   <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5v-5M12 16.5V6M17 16.5v-8"/></symbol>
   <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
   <symbol id="i-import" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M12 7v7M9 11l3 3 3-3"/></symbol>
   <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></symbol>
@@ -433,6 +478,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
       <button type="button" data-tab="wardrobe" aria-current="page">ワードローブ</button>
       <button type="button" data-tab="size">適正サイズ</button>
       <button type="button" data-tab="history">購入履歴</button>
+      <button type="button" data-tab="spend">分析</button>
     </nav>
     <span class="sp"></span>
     <button type="button" class="btn primary addbtn" data-add>＋ 服を追加</button>
@@ -443,6 +489,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
         <hr>
         <button type="button" data-menu="export"><svg class="i"><use href="#i-down"/></svg>バックアップを書き出す</button>
         <button type="button" data-menu="restore"><svg class="i"><use href="#i-up"/></svg>バックアップを読み込む</button>
+        <hr>
+        <p class="storenote" id="storeNote"></p>
       </div>
     </div>
   </div>
@@ -501,6 +549,19 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
     </div>
     <div class="tscroll"><table class="tbl hist" id="histTable"></table></div>
   </section>
+
+  <section id="tab-spend" hidden>
+    <div class="phead">
+      <h2 class="ptitle">分析</h2>
+      <p class="lead">購入履歴の金額から、いつ・何にいくら使ったかをまとめています。手放した服も、買ったときの金額として数えます。</p>
+    </div>
+    <div class="years" id="spendYears" role="group" aria-label="年"></div>
+    <div id="spendSum"></div>
+    <h2 class="sec" id="spendChartTitle">年ごとの金額</h2>
+    <div class="schart" id="spendChart"></div>
+    <h2 class="sec">種類ごとの金額</h2>
+    <table class="tbl cats" id="spendCats"></table>
+  </section>
 </main>
 
 <button type="button" class="btn primary fab" data-add>＋ 服を追加</button>
@@ -508,6 +569,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(
   <button type="button" data-tab="wardrobe" aria-current="page"><svg class="i"><use href="#i-hanger"/></svg>ワードローブ</button>
   <button type="button" data-tab="size"><svg class="i"><use href="#i-ruler"/></svg>適正サイズ</button>
   <button type="button" data-tab="history"><svg class="i"><use href="#i-receipt"/></svg>購入履歴</button>
+  <button type="button" data-tab="spend"><svg class="i"><use href="#i-chart"/></svg>分析</button>
 </nav>
 
 <dialog class="detail" id="detail" aria-label="服の詳細">
@@ -659,7 +721,16 @@ function fromSeed(s){
   return { id:s.id, source:'purchase', brand:s.brand==='UNIQLO'?'ユニクロ':s.brand, name:s.name, category:guessCategory(s.name),
     colorName:s.colorName, colorCode:s.colorCode, gender:s.gender, size:s.sizeLabel, length:s.length||'',
     date:s.date, store:s.store||'', code:s.code||'', image:s.image||null, imageApprox:!!s.imageApprox,
-    status:'own', fit:'', note:'' };
+    status:'own', fit:'', note:'', ...(toPrice(s.price)==null?{}:{ price:toPrice(s.price) }) };
+}
+function toPrice(v){
+  const n = typeof v==='number' ? v : typeof v==='string' && v.trim() ? Number(v.replace(/[¥￥,，円\s]/g,'')) : NaN;
+  return Number.isFinite(n) && n>=0 && n<1e8 ? Math.round(n) : null;
+}
+const yen = n=>'¥'+Math.round(n).toLocaleString('ja-JP');
+const savedMsg = m=>memoryOnly ? m+'（このブラウザでは保存できないため、閉じると消えます）' : m+'。このブラウザに保存しました';
+function renderStoreNote(){
+  $('#storeNote').textContent = memoryOnly ? 'このブラウザでは保存できません。閉じると消えるので、バックアップを書き出してください' : `このブラウザに保存中：${ITEMS.length}点。次に開いたときも残ります`;
 }
 async function save(it){ it.updatedAt=Date.now(); if(!memoryOnly) await putItem(it); const i=ITEMS.findIndex(x=>x.id===it.id); if(i<0) ITEMS.push(it); else ITEMS[i]=it; }
 async function remove(it){
@@ -687,7 +758,7 @@ const dotHTML = c => { const h=colorHex(c); return h?`<span class="dot" style="b
 const FACETS = [['cat','カテゴリ'],['color','色'],['brand','ブランド'],['size','サイズ']];
 const SORTS = [['new','新しい順'],['old','古い順'],['cat','カテゴリ順'],['color','色順']];
 const STATUSES = [['own','持っている'],['gone','手放した'],['all','すべて']];
-const TABS = ['wardrobe','size','history'];
+const TABS = ['wardrobe','size','history','spend'];
 const VIEWS = ['large','small','list'];
 const VIEW_KEY = 'wardrobe-view';
 const val = (it,f)=> f==='cat'?it.category : f==='color'?colorFamily(it.colorName) : f==='brand'?(it.brand||'') : (it.size||'');
@@ -697,7 +768,7 @@ const facetOrder = { cat:(a,b)=>CATS.indexOf(a)-CATS.indexOf(b), color:(a,b)=>CO
   brand:(a,b)=>a.localeCompare(b,'ja'), size:(a,b)=>sizeRank(a)-sizeRank(b)||a.localeCompare(b,'ja',{numeric:true}) };
 
 function loadView(){ try{ const v=localStorage.getItem(VIEW_KEY); if(VIEWS.includes(v)) return v; }catch{} return phone.matches?'small':'large'; }
-const state = { tab:'wardrobe', status:'own', sort:'new', q:'', view:loadView(),
+const state = { tab:'wardrobe', status:'own', sort:'new', q:'', year:'', view:loadView(),
   f:{ cat:new Set(), color:new Set(), brand:new Set(), size:new Set() }, groups:[], open:null };
 const openState = { cat:true, color:true, brand:true, size:true };
 
@@ -707,16 +778,18 @@ function readURL(){
   if(STATUSES.some(s=>s[0]===p.get('status'))) state.status = p.get('status');
   if(SORTS.some(s=>s[0]===p.get('sort'))) state.sort = p.get('sort');
   state.q = p.get('q') || '';
+  state.year = /^\d{4}$/.test(p.get('year')||'') ? p.get('year') : '';
   for(const [f] of FACETS) state.f[f] = new Set(p.getAll(f).filter(Boolean));
   $$('.qin').forEach(i=>i.value=state.q);
 }
 function writeURL(){
   const u = new URL(location.href);
-  for(const k of ['tab','status','sort','q',...FACETS.map(f=>f[0])]) u.searchParams.delete(k);
+  for(const k of ['tab','status','sort','q','year',...FACETS.map(f=>f[0])]) u.searchParams.delete(k);
   if(state.tab!=='wardrobe') u.searchParams.set('tab',state.tab);
   if(state.status!=='own') u.searchParams.set('status',state.status);
   if(state.sort!=='new') u.searchParams.set('sort',state.sort);
   if(state.q.trim()) u.searchParams.set('q',state.q);
+  if(state.year && state.tab==='spend') u.searchParams.set('year',state.year);
   for(const [f] of FACETS) for(const v of state.f[f]) u.searchParams.append(f,v);
   if(u.href!==location.href) try{ history.replaceState(history.state,'',u.href); }catch{}
 }
@@ -749,6 +822,8 @@ function render(){
   renderStats(); renderFacets(); renderChips(); renderGrid(); renderSort();
   if(!$('#tab-size').hidden) renderSize();
   if(!$('#tab-history').hidden) renderHistory();
+  if(!$('#tab-spend').hidden) renderSpend();
+  renderStoreNote();
   writeURL();
 }
 function renderList(){ renderFacets(); renderChips(); renderGrid(); writeURL(); }
@@ -925,7 +1000,7 @@ function openDetailBase(id, dir){
     </dl>
     <div class="units"><h3>購入の記録<span class="num">${g.length}着</span></h3>
     ${g.map(u=>`<div class="unit" data-id="${esc(u.id)}">
-      <div class="uhead"><span class="num">${u.date?fmtDate(u.date):'日付なし'}</span><span class="st">${esc(u.store||(u.source==='manual'?'手動で追加':''))}</span>${u.status==='gone'?'<span class="gone">手放した</span>':''}</div>
+      <div class="uhead"><span class="num">${u.date?fmtDate(u.date):'日付なし'}</span><span class="st">${esc(u.store||(u.source==='manual'?'手動で追加':''))}</span>${toPrice(u.price)!=null?`<span class="pr num">${yen(toPrice(u.price))}</span>`:''}${u.status==='gone'?'<span class="gone">手放した</span>':''}</div>
       <div class="ucontrols">
         <div class="fit" role="group" aria-label="サイズの評価">${FIT.map(([v,l])=>`<button type="button" data-fit="${v}" aria-pressed="${(u.fit||'')===v}">${l}</button>`).join('')}</div>
         <button type="button" class="gonebtn" data-gone aria-pressed="${u.status==='gone'}">${u.status==='gone'?'持っているに戻す':'手放した'}</button>
@@ -1008,6 +1083,8 @@ function openForm(base, units){
   const editing = !!base;
   const it = base || { brand:'', name:'', category:'Tシャツ・カットソー', colorName:'', size:'', length:'', date:today(), note:'', image:null };
   pendingPhoto = it.image;
+  const ps = editing ? [...new Set(units.map(u=>toPrice(u.price)))] : [null];
+  const priceInit = ps.length===1 ? ps[0] : null;
   const uniq = k=>[...new Set(ITEMS.map(i=>i[k]).filter(Boolean))];
   $('#formBody').innerHTML = `
     <h2 id="formTitle">${editing?'服を編集':'服を追加'}</h2>
@@ -1024,6 +1101,7 @@ function openForm(base, units){
       <label>サイズ<input name="size" list="dlSize" value="${esc(it.size)}" placeholder="例: M / 82 / 25-27"></label>
       <label>丈（股下）<input name="length" value="${esc(it.length)}" placeholder="任意" inputmode="decimal"></label>
       <label>購入日<input type="date" name="date" value="${esc(it.date)}"></label>
+      <label>金額（円）<input name="price" value="${priceInit==null?'':priceInit}" placeholder="${editing&&units.length>1&&priceInit==null&&units.some(u=>u.price!=null)?'1着ごとに違います':'任意'}" inputmode="numeric" autocomplete="off"></label>
       <label class="full">メモ<textarea name="note" rows="2">${esc(it.note||'')}</textarea></label>
       <datalist id="dlBrand">${uniq('brand').map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
       <datalist id="dlColor">${uniq('colorName').map(b=>`<option value="${esc(b)}">`).join('')}</datalist>
@@ -1045,12 +1123,17 @@ function openForm(base, units){
     const photoChanged = pendingPhoto!==it.image;
     if(!editing || photoChanged){ common.image = pendingPhoto; common.imageApprox = false; }
     if(!common.name){ f.name.focus(); return; }
+    const priceText = v.price.trim(), price = toPrice(priceText);
+    if(priceText && price==null){ f.price.setCustomValidity('金額は数字で入れてください'); f.price.reportValidity(); f.price.addEventListener('input', ()=>f.price.setCustomValidity(''), { once:true }); return; }
+    const priceChanged = priceText !== (priceInit==null?'':String(priceInit));
+    const setPrice = u=>{ if(!priceChanged) return; if(price==null) delete u.price; else u.price = price; u.priceManual = true; };
     if(editing){
-      for(const u of units){ Object.assign(u, common); if(units.length===1) u.date=v.date; await save(u); }
-      closeDlg($('#formDlg')); buildFilters(); render(); openDetailBase(units[0].id); toast('保存しました');
+      for(const u of units){ Object.assign(u, common); if(units.length===1) u.date=v.date; setPrice(u); await save(u); }
+      closeDlg($('#formDlg')); buildFilters(); render(); openDetailBase(units[0].id); toast(savedMsg('保存しました'));
     } else {
-      await save({ id:'m-'+Date.now(), source:'manual', gender:'', code:'', store:'', status:'own', fit:'', date:v.date, ...common });
-      closeDlg($('#formDlg')); buildFilters(); render(); toast('追加しました');
+      const n = { id:'m-'+Date.now(), source:'manual', gender:'', code:'', store:'', status:'own', fit:'', date:v.date, ...common }; setPrice(n);
+      await save(n);
+      closeDlg($('#formDlg')); buildFilters(); render(); toast(savedMsg('追加しました'));
     }
   };
   openDlg($('#formDlg'));
@@ -1196,11 +1279,61 @@ function renderFamilies(all){
   }).join('') + '</tbody>';
 }
 
+function renderSpend(){
+  const dated = ITEMS.filter(i=>/^\d{4}-\d{2}/.test(i.date||''));
+  const years = [...new Set(dated.map(i=>i.date.slice(0,4)))].sort();
+  if(state.year && !years.includes(state.year)) state.year = '';
+  const y = state.year;
+  $('#spendYears').innerHTML = years.length>1 || y ? ['',...years].map(v=>`<button type="button" class="ychip" data-year="${v}" aria-pressed="${y===v}">${v?`<span class="num">${v}</span>年`:'すべての年'}</button>`).join('') : '';
+  const inYear = ITEMS.filter(i=>!y || (i.date||'').startsWith(y));
+  const priced = inYear.filter(i=>toPrice(i.price)!=null);
+  const total = priced.reduce((a,i)=>a+toPrice(i.price),0);
+  const none = inYear.length - priced.length;
+  if(!ITEMS.some(i=>toPrice(i.price)!=null)){
+    $('#spendSum').innerHTML = `<div class="empty spempty"><p>金額の入った服がまだありません。</p><p class="fine">購入履歴をもう一度取り込むと、前に取り込んだ服にも金額を書き足します。手で追加した服は、編集画面で金額を入れられます。</p><button type="button" class="btn primary" data-open-import>購入履歴を取り込む</button></div>`;
+    $('#spendChart').innerHTML = ''; $('#spendCats').innerHTML = ''; $('#spendChartTitle').hidden = true;
+    $('#spendCats').previousElementSibling.hidden = true;
+    return;
+  }
+  $('#spendChartTitle').hidden = false; $('#spendCats').previousElementSibling.hidden = false;
+  $('#spendSum').innerHTML = `<div class="ssum">
+      <div class="stat"><b class="num">${yen(total)}</b><span>${y?`${y}年の合計`:'合計'}</span></div>
+      <div class="stat"><b class="num">${priced.length}<small>点</small></b><span>金額の入った服</span></div>
+      <div class="stat"><b class="num">${priced.length?yen(total/priced.length):'—'}</b><span>1点あたり</span></div>
+    </div>${none?`<p class="fine">金額なし <span class="num">${none}</span>点（集計に入れていません）</p>`:''}`;
+  let cols;
+  if(y){
+    cols = Array.from({length:12},(_,m)=>{ const k=`${y}-${String(m+1).padStart(2,'0')}`; return { key:k, label:`${m+1}月`, v:priced.filter(i=>i.date.startsWith(k)).reduce((a,i)=>a+toPrice(i.price),0) }; });
+    $('#spendChartTitle').textContent = `${y}年の月ごとの金額`;
+  } else {
+    const ys = years.length ? years : [];
+    const all = [];
+    if(ys.length) for(let n=+ys[0]; n<=+ys.at(-1); n++) all.push(String(n));
+    cols = all.map(k=>({ key:k, label:`${k}`, go:years.includes(k), v:ITEMS.filter(i=>(i.date||'').startsWith(k) && toPrice(i.price)!=null).reduce((a,i)=>a+toPrice(i.price),0) }));
+    const undated = priced.filter(i=>!/^\d{4}-\d{2}/.test(i.date||''));
+    if(undated.length) cols.push({ key:'none', label:'日付なし', v:undated.reduce((a,i)=>a+toPrice(i.price),0) });
+    $('#spendChartTitle').textContent = '年ごとの金額';
+  }
+  const max = Math.max(1, ...cols.map(c=>c.v));
+  $('#spendChart').dataset.mode = y ? 'month' : 'year';
+  $('#spendChart').innerHTML = cols.map(c=>{
+    const btn = !y && c.go;
+    const tag = btn ? 'button type="button"' : 'div';
+    const end = btn ? 'button' : 'div';
+    return `<${tag} class="scol" data-bar data-key="${c.key}" data-value="${c.v}" title="${esc(c.label)} ${yen(c.v)}"${btn?` aria-label="${esc(c.label)}年 ${yen(c.v)}"`:''}>
+      <span class="bv num">${c.v?yen(c.v):''}</span><span class="bt"><i style="height:${(c.v/max*100).toFixed(1)}%"></i></span><span class="bl num">${esc(c.label)}</span></${end}>`;
+  }).join('');
+  const byCat = new Map();
+  for(const i of priced){ const c=byCat.get(i.category)||{v:0,n:0}; c.v+=toPrice(i.price); c.n++; byCat.set(i.category,c); }
+  const rows = [...byCat].sort((a,b)=>b[1].v-a[1].v || CATS.indexOf(a[0])-CATS.indexOf(b[0]));
+  $('#spendCats').innerHTML = `<thead><tr><th>種類</th><th class="r">金額</th><th class="r">点数</th><th class="share"><span class="vh">割合</span></th></tr></thead><tbody>${rows.map(([c,x])=>`<tr><td class="c">${esc(c)}</td><td class="p num">${yen(x.v)}</td><td class="n num">${x.n}点</td><td class="share"><span class="sbar"><i style="width:${(x.v/(total||1)*100).toFixed(1)}%"></i></span></td></tr>`).join('')}</tbody>`;
+}
+function setYear(v){ state.year = v; renderSpend(); writeURL(); }
 function renderHistory(){
   const list=[...ITEMS].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('#histCount').textContent = `${list.length}件`;
-  $('#histTable').innerHTML = `<thead><tr><th>日付</th><th>ブランド</th><th>商品</th><th>カラー</th><th>サイズ</th><th>購入場所</th><th>状態</th></tr></thead><tbody>`+
-    list.map(i=>`<tr><td class="d">${fmtDate(i.date)}</td><td class="b">${esc(i.brand)}</td><td class="n">${esc(i.name)}</td><td class="c">${esc(i.colorName)}</td><td class="s">${esc(sizeText(i))}</td><td class="p">${esc(i.store||(i.source==='manual'?'手動で追加':''))}</td><td class="stt${i.status==='gone'?' gone':''}">${i.status==='gone'?'手放した':'所有'}</td></tr>`).join('') + '</tbody>';
+  $('#histTable').innerHTML = `<thead><tr><th>日付</th><th>ブランド</th><th>商品</th><th>カラー</th><th>サイズ</th><th>金額</th><th>購入場所</th><th>状態</th></tr></thead><tbody>`+
+    list.map(i=>`<tr><td class="d">${fmtDate(i.date)}</td><td class="b">${esc(i.brand)}</td><td class="n">${esc(i.name)}</td><td class="c">${esc(i.colorName)}</td><td class="s">${esc(sizeText(i))}</td><td class="y num">${toPrice(i.price)!=null?yen(toPrice(i.price)):''}</td><td class="p">${esc(i.store||(i.source==='manual'?'手動で追加':''))}</td><td class="stt${i.status==='gone'?' gone':''}">${i.status==='gone'?'手放した':'所有'}</td></tr>`).join('') + '</tbody>';
 }
 
 function exportBackup(){
@@ -1215,7 +1348,7 @@ $('#restoreInput').addEventListener('change', async e=>{
     const data=JSON.parse(await file.text()); const items=data.items; if(!Array.isArray(items)) throw 0;
     if(!confirm(`${items.length} 件を読み込みます。同じIDの服は上書きされます。よろしいですか？`)) return;
     for(const it of items) if(it&&it.id) await save(it);
-    buildFilters(); render(); toast(`${items.length} 件を読み込みました`);
+    buildFilters(); render(); toast(savedMsg(`${items.length} 件を読み込みました`));
   }catch{ toast('バックアップファイルを読めませんでした'); }
 });
 
@@ -1274,7 +1407,8 @@ async function wardrobeBookmarklet(appUrl){
         const img = p.image ? String(p.image) + (String(p.image).includes('?') ? '&' : '?') + 'width=600' : null;
         items.push({ brand, name: String(p.ecName || ''), code: String(p.l1Id || ''), colorCode: String((p.color && p.color.displayCode) || ''),
           colorName: String((p.color && p.color.name) || ''), size: gender ? gender + ' ' + label : label, gender, sizeLabel: label,
-          length: len, date: jst(p.orderedAt), store: String(p.storeName || ''), quantity: Number(p.quantity) || 1, image: img });
+          length: len, date: jst(p.orderedAt), store: String(p.storeName || ''), quantity: Number(p.quantity) || 1, image: img,
+          price: p.price && p.price.value != null && Number.isFinite(Number(p.price.value)) ? Number(p.price.value) : null });
       }
       say(items.length + (total ? ' / ' + total : '') + ' 件を読み込みました…');
       const next = pg.nextPageToken;
@@ -1322,7 +1456,7 @@ async function wardrobeBookmarklet(appUrl){
 const appUrl = ()=>location.href.split(/[?#]/)[0];
 const bookmarkletHref = ()=>'javascript:' + encodeURIComponent(`void (${wardrobeBookmarklet.toString().replace(/\n\s*/g,'\n')})(${JSON.stringify(appUrl())})`);
 
-let importRows = [];
+let importRows = [], importFill = [];
 function parseImport(text){
   let data;
   try{ data = JSON.parse(text); }catch{ throw new Error('貼り付けた内容を読めませんでした。ブックマークの「コピーしてアプリを開く」でコピーした内容を、そのまま貼り付けてください。'); }
@@ -1334,7 +1468,7 @@ function parseImport(text){
   const str = v=>v==null?'':String(v);
   const rows = data.items.map(it=>({ brand:it.brand, name:it.name.trim(), code:str(it.code), colorCode:str(it.colorCode), colorName:str(it.colorName),
     gender:str(it.gender), sizeLabel:str(it.sizeLabel), size:str(it.size)||[str(it.gender),str(it.sizeLabel)].filter(Boolean).join(' '),
-    length:str(it.length), date:it.date, store:str(it.store), discontinued:false,
+    length:str(it.length), date:it.date, store:str(it.store), discontinued:false, price:toPrice(it.price),
     image: typeof it.image==='string' && /^(https:\/\/|data:image\/)/.test(it.image) ? it.image : null, imageApprox:false }));
   for(const it of rows){
     if(it.image) continue;
@@ -1355,15 +1489,16 @@ function parseImport(text){
 function previewImport(){
   const text = $('#impText').value.trim();
   const err = $('#impErr'), info = $('#impInfo');
-  importRows = [];
+  importRows = []; importFill = [];
   err.hidden = true; err.textContent = ''; info.innerHTML = ''; $('#impGo').disabled = true;
   if(!text) return;
   try{
     const rows = parseImport(text);
-    const have = new Set(ITEMS.map(i=>i.id));
+    const have = new Map(ITEMS.map(i=>[i.id,i]));
     importRows = rows.filter(r=>!have.has(r.id) && !REMOVED.has(r.id));
-    info.innerHTML = `新しく追加<b class="num">${importRows.length}</b>件／取り込み済み<b class="num">${rows.length-importRows.length}</b>件`;
-    $('#impGo').disabled = !importRows.length;
+    importFill = rows.filter(r=>{ const h=have.get(r.id); return h && r.price!=null && h.price==null && !h.priceManual; });
+    info.innerHTML = `新しく追加<b class="num">${importRows.length}</b>件／取り込み済み<b class="num">${rows.length-importRows.length}</b>件${importFill.length?`／金額を書き足す<b class="num">${importFill.length}</b>件`:''}`;
+    $('#impGo').disabled = !importRows.length && !importFill.length;
   }catch(e){ err.textContent = e.message; err.hidden = false; }
 }
 function openImport(){
@@ -1377,12 +1512,14 @@ $('#impPaste').onclick = async ()=>{
   catch{ toast('クリップボードを読めませんでした。欄に貼り付けてください'); $('#impText').focus(); }
 };
 $('#impGo').onclick = async ()=>{
-  const rows = importRows; if(!rows.length) return;
+  const rows = importRows, fill = importFill; if(!rows.length && !fill.length) return;
   $('#impGo').disabled = true;
   const fresh = rows.map(fromSeed);
   for(const it of fresh){ if(!memoryOnly) await putItem(it); ITEMS.push(it); }
-  importRows = [];
-  closeDlg($('#importDlg')); buildFilters(); render(); toast(`${fresh.length} 件を追加しました`);
+  for(const r of fill){ const it = ITEMS.find(i=>i.id===r.id); if(it && it.price==null && !it.priceManual){ it.price = r.price; await save(it); } }
+  importRows = []; importFill = [];
+  const msg = [fresh.length?`${fresh.length} 件を追加`:'', fill.length?`${fill.length} 件に金額を書き足`:''].filter(Boolean).join('、');
+  closeDlg($('#importDlg')); buildFilters(); render(); toast(savedMsg(msg+'しました'));
 };
 $('#bmLink').addEventListener('click', e=>{ e.preventDefault(); toast('このボタンはブックマークバーへドラッグして登録します'); });
 $('#bmCopy').onclick = async ()=>{
@@ -1415,8 +1552,12 @@ document.addEventListener('click', e=>{
   if(tab){ applyTab(tab.dataset.tab); render(); window.scrollTo(0,0); return; }
   if(t.closest('[data-add]')){ openForm(null, []); return; }
   if(t.closest('[data-open-import]')){ openImport(); return; }
+  const yb = t.closest('#spendYears [data-year]');
+  if(yb){ setYear(yb.dataset.year); return; }
+  const bar = t.closest('#spendChart button[data-bar]');
+  if(bar){ setYear(bar.dataset.key); return; }
   const mb = t.closest('#menuBtn'), menu = $('#menu');
-  if(mb){ const open=menu.hidden; menu.hidden=!open; menu.classList.toggle('open',open); mb.setAttribute('aria-expanded',open); if(open) menu.querySelector('button').focus(); return; }
+  if(mb){ renderStoreNote(); const open=menu.hidden; menu.hidden=!open; menu.classList.toggle('open',open); mb.setAttribute('aria-expanded',open); if(open) menu.querySelector('button').focus(); return; }
   const mi = t.closest('#menu button');
   if(mi){
     closeMenu(false);
