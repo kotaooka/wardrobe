@@ -1,11 +1,29 @@
-# マイワードローブ
+<div align="center">
 
-ユニクロ / GU の購入履歴 PDF から、持っている服の一覧と適正サイズを割り出すアプリ。
-後から写真付きで服を追加したり、手放した服を外したりできます。
+<h1>マイワードローブ</h1>
 
-**すぐ試す:** https://kotaooka.github.io/wardrobe/ （空のワードローブ。入力したデータはその端末のブラウザにだけ保存されます）
+<p><b>ユニクロ / GU の購入履歴 PDF から、持っている服の一覧と適正サイズを割り出すアプリ。</b><br>
+後から写真付きで服を追加したり、手放した服を外したりできます。</p>
 
-![ワードローブ一覧](docs/wardrobe.jpg)
+<p>
+<a href="https://kotaooka.github.io/wardrobe/"><b>すぐ試す</b></a> ·
+<a href="#できること"><b>できること</b></a> ·
+<a href="#使い方"><b>使い方</b></a>
+</p>
+
+<p>
+<img src="https://img.shields.io/badge/runs-in%20browser-555555?style=flat" alt="runs in browser">
+<img src="https://img.shields.io/badge/data-stays%20on%20device-555555?style=flat" alt="data stays on device">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/kotaooka/wardrobe?style=flat&color=555555" alt="License"></a>
+</p>
+
+<p>
+<img src="docs/wardrobe.jpg" width="720" alt="ワードローブ一覧">
+</p>
+
+</div>
+
+開くと空のワードローブから始まります。入力したデータはその端末のブラウザにだけ保存されます。
 
 | 適正サイズ | 服の詳細（評価・手放した・編集） |
 |---|---|
