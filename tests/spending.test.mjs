@@ -238,3 +238,23 @@ test('買い物のない年の棒は押せず、日付のない服は「日付�
   assert.equal(new URL(page.url()).searchParams.get('year'), '2025');
   await ctx.close();
 });
+
+test('金額の欄が 1 つも無い内容（古いブックマーク）を貼ると、登録し直すよう知らせる', async () => {
+  const ctx = await newContext(browser);
+  const page = await openApp(ctx, emptyUrl);
+  await openImport(page);
+  assert.ok(await page.isHidden('#impOld'));
+
+  await page.fill('#impText', payload([A, B]));
+  await page.waitForSelector('#impOld', { state: 'visible' });
+  assert.match(await page.textContent('#impOld'), /ブックマークが古い/);
+  assert.match(await page.textContent('#impOld'), /ドラッグし直/);
+  assert.ok(!(await page.isDisabled('#impGo')), '新しい服は古いブックマークでも足せる');
+
+  await page.fill('#impText', payload([{ ...A, price: 1990 }, { ...B, price: null }]));
+  await page.waitForSelector('#impOld', { state: 'hidden' });
+
+  await page.fill('#impText', '');
+  await page.waitForSelector('#impOld', { state: 'hidden' });
+  await ctx.close();
+});
