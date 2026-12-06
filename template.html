@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>マイワードローブ</title>
 <meta name="description" content="ユニクロ・GU の購入履歴から、持っている服の一覧と適正サイズを出すアプリ">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap">
@@ -18,12 +17,7 @@
   --shadow:0 24px 64px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.06);
   --jp:"Noto Sans JP", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
   --ease:cubic-bezier(0.2,0,0,1); --ease-in:cubic-bezier(0.3,0,1,1); --ease-out:cubic-bezier(0.05,0.7,0.1,1);
-  --hh:64px; color-scheme:light dark;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --stage:#1D1D1F; --bg:#111112; --ink:#F5F5F5; --red:#FF5C52;
-    --sub:#A3A3A8; --line:#2A2A2D; --line-strong:#3A3A3E; --tint:#1D1D1F; --red-tint:#3A1D1B;
-    --glass:rgba(17,17,18,.84); --scrim:rgba(0,0,0,.5); --spot:#2C2C30; --pstage:#D6D6D9; --pspot:#ECECEE; --shadow:0 24px 64px rgba(0,0,0,.6); }
+  --hh:64px; color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -107,7 +101,6 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .opt:not(:disabled):hover .lab{text-decoration:underline;text-underline-offset:3px}
 .dot{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);display:inline-block}
 .dot.none{background:conic-gradient(#e0823d,#e6c84a,#3e7a52,#3f6fae,#7b5aa6,#e8a6b5,#e0823d)}
-@media (prefers-color-scheme: dark){ .dot{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)} }
 .opts.colors .opt .dot{width:20px;height:20px}
 .opts.colors .opt[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 
@@ -141,7 +134,6 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .noimg{position:absolute;inset:0;display:grid;place-items:center;color:#6B6B6B;font-size:12px}
 .qty{position:absolute;left:0;top:0;background:#FFFFFF;color:#000000;font-size:12px;font-weight:700;padding:2px 8px;border-radius:0 0 12px 0}
 .gonetag{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:0 12px 0 0}
-@media (prefers-color-scheme: dark){ .gonetag{color:#1b1213} }
 .card.gone .ph img{opacity:.45}
 .meta{padding:12px 0 0;font-size:14px;line-height:1.45}
 .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}

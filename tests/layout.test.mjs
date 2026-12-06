@@ -11,10 +11,11 @@ const noHScroll = page => page.evaluate(() => document.documentElement.scrollWid
 
 describe('スマホ幅 375px', () => {
   for (const colorScheme of ['light', 'dark']) {
-    test(`横スクロールが出ない（${colorScheme}）`, async () => {
+    test(`横スクロールが出ない（端末が ${colorScheme}）`, async () => {
       const ctx = await newContext(browser, { width: 375, height: 812, colorScheme });
       const page = await openApp(ctx, url);
       assert.ok(await noHScroll(page), 'ワードローブ');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(255, 255, 255)', 'ダーク設定でもライトの見た目');
       for (const v of ['large', 'small', 'list']) { await page.click(`.views button[data-view="${v}"]`); assert.ok(await noHScroll(page), v); }
       await page.click('.tabbar [data-tab="size"]');
       assert.ok(await page.isVisible('#tab-size'));
